@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Government Benefits & Scheme Navigator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2545;--navy2:#13315C;--green:#2E7D5B;--green-bg:#E7F3ED;--bg:#F3F5F8;--card:#fff;--line:#DDE3EA;--text:#1B2733;--muted:#566474;--amber:#7A5200;--amber-bg:#FFF4DB;--red:#9F2427;--red-bg:#FCEBEB;--blue-bg:#E8EEF7;--r:10px;--shadow:0 1px 2px rgba(11,37,69,.06),0 4px 14px rgba(11,37,69,.05)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,"Noto Sans Devanagari","Noto Sans Kannada","Noto Sans Telugu","Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{line-height:1.25;margin:0;color:var(--navy);letter-spacing:-.01em}
+h1{font-size:clamp(1.7rem,4.4vw,2.6rem);font-weight:700}
+h2{font-size:1.3rem;font-weight:650}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+a{color:var(--navy2)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #3C7BD9;outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header */
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.bar{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:650;line-height:1.2;max-width:260px;font-size:.95rem}
+.brand .logo{width:36px;height:36px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
+nav.main{display:none;gap:2px;margin-left:auto}
+nav.main a{padding:8px 11px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.92rem}
+nav.main a:hover{background:var(--bg);color:var(--navy)}
+nav.main a.on{color:var(--navy);background:var(--blue-bg)}
+.lang{display:flex;align-items:center;gap:6px;margin-left:auto;color:var(--muted)}
+.lang select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;min-height:40px}
+.burger{background:none;border:1px solid var(--line);border-radius:8px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:var(--navy)}
+.mnav{display:none;border-top:1px solid var(--line);background:#fff;padding:8px 20px 14px}
+.mnav.open{display:block}
+.mnav a{display:block;padding:12px 4px;text-decoration:none;color:var(--text);border-bottom:1px solid var(--bg);font-weight:500}
+@media(min-width:960px){nav.main{display:flex}.lang{margin-left:8px}.burger{display:none}.mnav{display:none!important}}
+/* alerts */
+.alertbar{background:var(--amber-bg);border-bottom:1px solid #F0DDA8;color:var(--amber);font-size:.92rem}
+.alertbar .wrap{display:flex;gap:12px;align-items:center;padding-top:8px;padding-bottom:8px}
+.alertbar button{margin-left:auto;background:none;border:0;cursor:pointer;color:inherit}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 16px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:600;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--bg)}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.pri:hover{background:var(--navy2)}
+.btn.grn{background:var(--green);border-color:var(--green);color:#fff}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:.9rem}
+.btn.on{background:var(--green-bg);border-color:#BFDDCE;color:#1F6244}
+.btn.ghost{border-color:transparent;background:transparent}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:44px 0 90px}
+.hero h1{color:#fff;max-width:18ch}
+.hero p.lead{color:#C9D5E6;max-width:60ch;margin-top:14px;font-size:1.05rem}
+.sbox{display:flex;gap:8px;background:#fff;border-radius:12px;padding:6px;margin-top:26px;max-width:640px}
+.sbox input{flex:1;min-width:0;border:0;padding:10px 12px;font-size:1rem;background:transparent;color:var(--text)}
+.sbox input:focus{outline:none}
+.sbox:focus-within{outline:3px solid #7FB0F0}
+.aud{display:grid;gap:16px;margin-top:-56px}
+@media(min-width:720px){.aud{grid-template-columns:1fr 1fr}}
+.audc{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:border-color .15s}
+.audc:hover{border-color:var(--green)}
+.audc .ico{width:48px;height:48px;border-radius:12px;background:var(--green-bg);color:var(--green);display:grid;place-items:center;flex:none}
+.audc .ico svg{width:26px;height:26px}
+.audc p{color:var(--muted);margin-top:4px}
+section.blk{margin-top:44px}
+.qgrid{display:grid;gap:12px;margin-top:14px}
+@media(min-width:560px){.qgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.qgrid{grid-template-columns:repeat(4,1fr)}}
+.q{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;cursor:pointer;text-decoration:none;color:inherit}
+.q:hover{border-color:#B7C3D2}
+.q svg{color:var(--navy2);margin-top:2px}
+.q b{display:block;color:var(--navy);font-weight:600}
+.q span{color:var(--muted);font-size:.9rem}
+.steps3{display:grid;gap:16px;margin-top:14px}
+@media(min-width:720px){.steps3{grid-template-columns:repeat(3,1fr)}}
+.stp{border-left:3px solid var(--green);padding:2px 0 2px 14px}
+.stp p{color:var(--muted);margin-top:4px;font-size:.95rem}
+.notice{display:flex;gap:12px;background:var(--blue-bg);border-radius:var(--r);padding:14px 16px;color:var(--navy);font-size:.93rem;margin-top:30px}
+/* page */
+.page{padding:28px 0 90px}
+.ptitle{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.ptitle p{color:var(--muted);margin-top:4px;max-width:70ch}
+.layout{display:grid;gap:22px}
+@media(min-width:960px){.layout{grid-template-columns:340px 1fr;align-items:start}.layout .sticky{position:sticky;top:84px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card.flat{box-shadow:none}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:500;margin-bottom:5px;font-size:.93rem}
+.field input,.field select{width:100%;border:1px solid #C5CED9;border-radius:8px;padding:10px 12px;background:#fff;min-height:44px}
+.field input:focus,.field select:focus{border-color:var(--navy2)}
+.hint{color:var(--muted);font-size:.83rem;margin-top:4px}
+.err{background:var(--red-bg);color:var(--red);padding:10px 12px;border-radius:8px;font-size:.92rem;margin-bottom:12px}
+.row2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:.88rem;cursor:pointer;color:var(--text);min-height:34px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cards{display:grid;gap:14px}
+@media(min-width:720px){.cards.two{grid-template-columns:1fr 1fr}}
+.sc{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.sc .hd{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.sc h3 a{text-decoration:none;color:var(--navy)}
+.sc h3 a:hover{text-decoration:underline}
+.dept{color:var(--muted);font-size:.84rem}
+.sc .desc{color:#34414F;font-size:.95rem}
+.meta{display:grid;gap:6px;font-size:.9rem}
+.meta div{display:flex;gap:8px}
+.meta b{font-weight:600;min-width:74px;color:var(--navy)}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.b-elig{background:var(--green-bg);color:#1F6244}
+.b-may{background:var(--amber-bg);color:var(--amber)}
+.b-not{background:var(--red-bg);color:var(--red)}
+.b-miss{background:var(--blue-bg);color:var(--navy2)}
+.b-none{background:#EDF0F4;color:var(--muted)}
+.why{font-size:.9rem;background:var(--bg);border-radius:8px;padding:10px 12px;color:#34414F}
+.why ul{margin:6px 0 0;padding-left:18px}
+/* detail */
+.dgrid{display:grid;gap:18px}
+@media(min-width:960px){.dgrid{grid-template-columns:1fr 340px;align-items:start}}
+.sec{margin-bottom:18px}
+.sec h2{margin-bottom:10px;font-size:1.15rem}
+.rl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rl li{display:flex;gap:10px;align-items:flex-start}
+.mk{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:700;margin-top:1px}
+.mk.p{background:var(--green-bg);color:#1F6244}.mk.f{background:var(--red-bg);color:var(--red)}.mk.u{background:#EDF0F4;color:var(--muted)}.mk.c{background:var(--amber-bg);color:var(--amber)}
+.doc{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bg)}
+.doc:last-child{border-bottom:0}
+.doc input{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
+.doc .nm{font-weight:600;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.doc .ds{color:#34414F;font-size:.92rem}
+.doc .wh{color:var(--muted);font-size:.85rem}
+.prog{height:8px;background:#E6EBF1;border-radius:99px;overflow:hidden;margin:6px 0 8px}
+.prog i{display:block;height:100%;background:var(--green)}
+ol.ap{margin:0;padding-left:22px;display:grid;gap:8px}
+.gl{font-size:.9rem;color:#34414F;display:grid;gap:6px}
+.back{background:none;border:0;color:var(--navy2);cursor:pointer;font-weight:600;padding:0;margin-bottom:12px;display:inline-flex;gap:6px;align-items:center}
+.dash{display:grid;gap:16px}
+@media(min-width:800px){.dash{grid-template-columns:1fr 1fr}.dash .wide{grid-column:1/-1}}
+.li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bg)}
+.li:last-child{border-bottom:0}
+.li a{font-weight:600;text-decoration:none;color:var(--navy)}
+.li small{color:var(--muted);display:block}
+.empty{color:var(--muted);font-size:.93rem}
+.ctr{display:flex;gap:18px;flex-wrap:wrap}
+.ctr div{min-width:80px}.ctr b{display:block;font-size:1.5rem;color:var(--navy)}.ctr span{font-size:.82rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);background:#fff;padding:22px 0 90px;color:var(--muted);font-size:.88rem;margin-top:40px}
+/* assistant */
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;gap:8px;align-items:center;background:var(--green);color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(11,37,69,.28)}
+.panel{position:fixed;z-index:50;right:0;bottom:0;top:0;width:100%;max-width:420px;background:#fff;border-left:1px solid var(--line);display:none;flex-direction:column;box-shadow:-8px 0 30px rgba(11,37,69,.15)}
+.panel.open{display:flex}
+@media(max-width:520px){.panel{max-width:none}}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--navy);color:#fff}
+.ph b{font-weight:600}
+.ph button{background:none;border:0;color:#fff;cursor:pointer;padding:6px;border-radius:8px}
+.ph .sp{margin-left:auto;display:flex;gap:4px}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.m{max-width:88%;padding:10px 13px;border-radius:12px;font-size:.95rem;white-space:pre-wrap}
+.m.u{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.m.a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.m .lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.m .lk a{font-size:.82rem;background:var(--blue-bg);border-radius:99px;padding:4px 10px;text-decoration:none}
+.m .say{background:none;border:0;color:var(--muted);cursor:pointer;margin-top:6px;display:inline-flex;gap:4px;align-items:center;font-size:.82rem;padding:2px 0}
+.sug{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;border-top:1px solid var(--line);background:#fff}
+.sug .chip{white-space:nowrap;font-size:.82rem}
+.vrow{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#fff;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.vrow label{display:flex;gap:6px;align-items:center}
+.ibar{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:#fff;align-items:center}
+.ibar input{flex:1;min-width:0;border:1px solid #C5CED9;border-radius:22px;padding:10px 14px;min-height:44px}
+.mic{width:48px;height:48px;border-radius:50%;border:0;background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.mic.live{background:#B3261E;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(179,38,30,.4)}100%{box-shadow:0 0 0 14px rgba(179,38,30,0)}}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--green);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.live-t{color:#B3261E;font-weight:600}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:70;max-width:90vw;font-size:.92rem;box-shadow:var(--shadow)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="alerts"></div>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#/home" id="brand"></a>
+    <nav class="main" id="nav"></nav>
+    <div class="lang"><svg class="i" viewBox="0 0 24 24" id="gicon"></svg>
+      <select id="langSel" aria-label="Language"></select></div>
+    <button class="burger" id="burger" aria-label="Menu"></button>
+  </div>
+  <div class="mnav" id="mnav"></div>
+</header>
+<main id="app"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<button class="fab" id="fab"></button>
+<aside class="panel" id="panel" aria-label="Assistant"></aside>
+<div id="toastBox"></div>
+
+<script>
+/* ============ Storage (falls back to memory if the browser blocks localStorage) ============ */
+const mem={};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
+const ST={lang:'en',profiles:{farmer:null,student:null},saved:{},userDL:{},chk:{},recent:[],fired:{},autoRead:true};
+try{Object.assign(ST,JSON.parse(store.get('gbsn')||'{}'))}catch(e){}
+const persist=()=>store.set('gbsn',JSON.stringify(ST));
+
+/* ============ Translations: [English, Kannada, Hindi, Telugu, Tamil] ============ */
+const LANGS=[["en","English","en-IN"],["kn","ಕನ್ನಡ","kn-IN"],["hi","हिन्दी","hi-IN"],["te","తెలుగు","te-IN"],["ta","தமிழ்","ta-IN"]];
+const LI={en:0,kn:1,hi:2,te:3,ta:4};
+const S={
+app:["Government Benefits & Scheme Navigator","ಸರ್ಕಾರಿ ಸೌಲಭ್ಯ ಮತ್ತು ಯೋಜನೆ ಮಾರ್ಗದರ್ಶಿ","सरकारी लाभ और योजना मार्गदर्शक","ప్రభుత్వ ప్రయోజనాలు & పథకాల నావిగేటర్","அரசு நலன்கள் & திட்ட வழிகாட்டி"],
+nHome:["Home","ಮುಖಪುಟ","होम","హోమ్","முகப்பு"],
+nFarmer:["Farmer","ರೈತ","किसान","రైతు","விவசாயி"],
+nStudent:["Student","ವಿದ್ಯಾರ್ಥಿ","छात्र","విద్యార్థి","மாணவர்"],
+nSchemes:["Schemes","ಯೋಜನೆಗಳು","योजनाएँ","పథకాలు","திட்டங்கள்"],
+nCheck:["Eligibility","ಅರ್ಹತೆ","पात्रता","అర్హత","தகுதி"],
+nRemind:["Reminders","ಜ್ಞಾಪನೆಗಳು","अनुस्मारक","రిమైండర్లు","நினைவூட்டல்கள்"],
+nDash:["Dashboard","ಡ್ಯಾಶ್‌ಬೋರ್ಡ್","डैशबोर्ड","డాష్‌బోర్డ్","டாஷ்போர்டு"],
+heroT:["Find Government Schemes You Are Eligible For","ನೀವು ಅರ್ಹರಾಗಿರುವ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ","आप जिन सरकारी योजनाओं के पात्र हैं, उन्हें खोजें","మీరు అర్హులైన ప్రభుత్వ పథకాలను కనుగొనండి","நீங்கள் தகுதியுள்ள அரசு திட்டங்களைக் கண்டறியுங்கள்"],
+heroD:["Discover government benefits, scholarships, subsidies, and financial assistance based on your profile. Understand schemes easily and apply with confidence.","ನಿಮ್ಮ ವಿವರಗಳ ಆಧಾರದ ಮೇಲೆ ಸರ್ಕಾರಿ ಸೌಲಭ್ಯಗಳು, ವಿದ್ಯಾರ್ಥಿವೇತನ, ಸಹಾಯಧನ ಮತ್ತು ಆರ್ಥಿಕ ನೆರವನ್ನು ಹುಡುಕಿ. ಯೋಜನೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಂಡು ವಿಶ್ವಾಸದಿಂದ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.","अपनी जानकारी के आधार पर सरकारी लाभ, छात्रवृत्ति, सब्सिडी और आर्थिक सहायता खोजें। योजनाओं को आसानी से समझें और भरोसे के साथ आवेदन करें।","మీ వివరాల ఆధారంగా ప్రభుత్వ ప్రయోజనాలు, ఉపకార వేతనాలు, సబ్సిడీలు, ఆర్థిక సహాయాన్ని కనుగొనండి. పథకాలను సులభంగా అర్థం చేసుకుని నమ్మకంగా దరఖాస్తు చేయండి.","உங்கள் விவரங்களின் அடிப்படையில் அரசு நலன்கள், உதவித்தொகைகள், மானியங்கள், நிதி உதவிகளைக் கண்டறியுங்கள். திட்டங்களை எளிதாகப் புரிந்து நம்பிக்கையுடன் விண்ணப்பியுங்கள்."],
+searchPh:["Search schemes, scholarships, benefits...","ಯೋಜನೆ, ವಿದ್ಯಾರ್ಥಿವೇತನ, ಸೌಲಭ್ಯಗಳನ್ನು ಹುಡುಕಿ...","योजना, छात्रवृत्ति, लाभ खोजें...","పథకాలు, ఉపకార వేతనాలు, ప్రయోజనాలు వెతకండి...","திட்டங்கள், உதவித்தொகை, நலன்களைத் தேடுங்கள்..."],
+search:["Search","ಹುಡುಕಿ","खोजें","వెతకండి","தேடு"],
+farmerD:["Explore agricultural schemes, subsidies, crop insurance, and financial support.","ಕೃಷಿ ಯೋಜನೆಗಳು, ಸಹಾಯಧನ, ಬೆಳೆ ವಿಮೆ ಮತ್ತು ಆರ್ಥಿಕ ನೆರವನ್ನು ನೋಡಿ.","कृषि योजनाएँ, सब्सिडी, फसल बीमा और आर्थिक सहायता देखें।","వ్యవసాయ పథకాలు, సబ్సిడీలు, పంట బీమా, ఆర్థిక సహాయాన్ని చూడండి.","விவசாயத் திட்டங்கள், மானியங்கள், பயிர்க் காப்பீடு, நிதி உதவியைப் பாருங்கள்."],
+studentD:["Find scholarships, educational assistance, fee support, and student welfare schemes.","ವಿದ್ಯಾರ್ಥಿವೇತನ, ಶಿಕ್ಷಣ ನೆರವು, ಶುಲ್ಕ ಸಹಾಯ ಮತ್ತು ವಿದ್ಯಾರ್ಥಿ ಕಲ್ಯಾಣ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ.","छात्रवृत्ति, शिक्षा सहायता, फीस सहायता और छात्र कल्याण योजनाएँ खोजें।","ఉపకార వేతనాలు, విద్యా సహాయం, ఫీజు సహాయం, విద్యార్థి సంక్షేమ పథకాలను కనుగొనండి.","உதவித்தொகை, கல்வி உதவி, கட்டண உதவி, மாணவர் நலத் திட்டங்களைக் கண்டறியுங்கள்."],
+qaT:["Quick access","ತ್ವರಿತ ಪ್ರವೇಶ","त्वरित पहुँच","త్వరిత ప్రాప్యత","விரைவு அணுகல்"],
+qSearch:["Scheme search","ಯೋಜನೆ ಹುಡುಕಾಟ","योजना खोज","పథకాల శోధన","திட்டத் தேடல்"],
+qSearchD:["Search all schemes by name or keyword","ಹೆಸರು ಅಥವಾ ಪದದಿಂದ ಎಲ್ಲಾ ಯೋಜನೆ ಹುಡುಕಿ","नाम या शब्द से सभी योजनाएँ खोजें","పేరు లేదా పదంతో అన్ని పథకాలను వెతకండి","பெயர் அல்லது சொல்லால் அனைத்து திட்டங்களையும் தேடுங்கள்"],
+qCheck:["Eligibility checker","ಅರ್ಹತಾ ಪರಿಶೀಲನೆ","पात्रता जाँच","అర్హత తనిఖీ","தகுதி சரிபார்ப்பு"],
+qCheckD:["See which schemes match you","ನಿಮಗೆ ಹೊಂದುವ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ","देखें कौन सी योजनाएँ आपके लिए हैं","మీకు సరిపోయే పథకాలను చూడండి","உங்களுக்குப் பொருந்தும் திட்டங்களைப் பாருங்கள்"],
+qRem:["Deadline reminders","ಕೊನೆಯ ದಿನಾಂಕ ಜ್ಞಾಪನೆ","अंतिम तिथि अनुस्मारक","చివరి తేదీ రిమైండర్లు","கடைசி தேதி நினைவூட்டல்"],
+qRemD:["Save schemes and get reminders","ಯೋಜನೆ ಉಳಿಸಿ, ಜ್ಞಾಪನೆ ಪಡೆಯಿರಿ","योजनाएँ सहेजें और अनुस्मारक पाएँ","పథకాలను సేవ్ చేసి రిమైండర్లు పొందండి","திட்டங்களைச் சேமித்து நினைவூட்டல் பெறுங்கள்"],
+qVoice:["Voice assistant","ಧ್ವನಿ ಸಹಾಯಕ","वॉइस असिस्टेंट","వాయిస్ అసిస్టెంట్","குரல் உதவியாளர்"],
+qVoiceD:["Ask questions by speaking","ಮಾತನಾಡಿ ಪ್ರಶ್ನೆ ಕೇಳಿ","बोलकर सवाल पूछें","మాట్లాడి ప్రశ్నలు అడగండి","பேசி கேள்வி கேளுங்கள்"],
+howT:["How it works","ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ","यह कैसे काम करता है","ఇది ఎలా పనిచేస్తుంది","இது எப்படி செயல்படுகிறது"],
+h1:["Tell us about yourself","ನಿಮ್ಮ ಬಗ್ಗೆ ಹೇಳಿ","अपने बारे में बताएँ","మీ గురించి చెప్పండి","உங்களைப் பற்றி சொல்லுங்கள்"],
+h1d:["Answer a few simple questions.","ಕೆಲವು ಸರಳ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.","कुछ आसान सवालों के जवाब दें।","కొన్ని సులభమైన ప్రశ్నలకు సమాధానం ఇవ్వండి.","சில எளிய கேள்விகளுக்குப் பதிலளியுங்கள்."],
+h2:["See matching schemes","ಹೊಂದುವ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ","मेल खाती योजनाएँ देखें","సరిపోయే పథకాలను చూడండి","பொருந்தும் திட்டங்களைப் பாருங்கள்"],
+h2d:["We show if you are eligible, and why.","ನೀವು ಅರ್ಹರೇ ಮತ್ತು ಏಕೆ ಎಂದು ತೋರಿಸುತ್ತೇವೆ.","हम बताते हैं कि आप पात्र हैं या नहीं, और क्यों।","మీరు అర్హులా కాదా, ఎందుకో చూపిస్తాము.","நீங்கள் தகுதியா, ஏன் என்று காட்டுகிறோம்."],
+h3:["Get papers ready and apply","ದಾಖಲೆ ಸಿದ್ಧಪಡಿಸಿ, ಅರ್ಜಿ ಸಲ್ಲಿಸಿ","कागज़ तैयार करें और आवेदन करें","పత్రాలు సిద్ధం చేసి దరఖాస్తు చేయండి","ஆவணங்களைத் தயாரித்து விண்ணப்பியுங்கள்"],
+h3d:["Use the checklist and set a reminder.","ಪರಿಶೀಲನಾ ಪಟ್ಟಿ ಬಳಸಿ, ಜ್ಞಾಪನೆ ಹೊಂದಿಸಿ.","चेकलिस्ट का उपयोग करें और अनुस्मारक लगाएँ।","చెక్‌లిస్ట్ వాడండి, రిమైండర్ పెట్టండి.","சரிபார்ப்புப் பட்டியலைப் பயன்படுத்தி நினைவூட்டல் அமையுங்கள்."],
+trust:["Scheme details here follow official government sources. Amounts, rules and dates can change, so always confirm on the official website before you apply.","ಇಲ್ಲಿನ ವಿವರಗಳು ಸರ್ಕಾರದ ಅಧಿಕೃತ ಮೂಲಗಳನ್ನು ಆಧರಿಸಿವೆ. ಮೊತ್ತ, ನಿಯಮ, ದಿನಾಂಕ ಬದಲಾಗಬಹುದು. ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","यहाँ की जानकारी सरकारी स्रोतों पर आधारित है। राशि, नियम और तारीखें बदल सकती हैं, इसलिए आवेदन से पहले आधिकारिक वेबसाइट पर पुष्टि करें।","ఇక్కడి వివరాలు అధికారిక ప్రభుత్వ మూలాల ఆధారంగా ఉన్నాయి. మొత్తాలు, నియమాలు, తేదీలు మారవచ్చు. దరఖాస్తు చేసే ముందు అధికారిక వెబ్‌సైట్‌లో నిర్ధారించుకోండి.","இங்குள்ள விவரங்கள் அரசின் அதிகாரப்பூர்வ ஆதாரங்களை அடிப்படையாகக் கொண்டவை. தொகை, விதிகள், தேதிகள் மாறலாம். விண்ணப்பிக்கும் முன் அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யுங்கள்."],
+fFarmerT:["Farmer details","ರೈತರ ವಿವರಗಳು","किसान की जानकारी","రైతు వివరాలు","விவசாயி விவரங்கள்"],
+fStudentT:["Student details","ವಿದ್ಯಾರ್ಥಿ ವಿವರಗಳು","छात्र की जानकारी","విద్యార్థి వివరాలు","மாணவர் விவரங்கள்"],
+fWhy:["We ask only what is needed to match schemes. Your details stay on this device.","ಯೋಜನೆ ಹೊಂದಿಸಲು ಬೇಕಾದ ವಿವರಗಳನ್ನು ಮಾತ್ರ ಕೇಳುತ್ತೇವೆ. ನಿಮ್ಮ ವಿವರಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ.","हम केवल वही पूछते हैं जो योजनाएँ मिलाने के लिए ज़रूरी है। आपकी जानकारी इसी डिवाइस पर रहती है।","పథకాలను సరిపోల్చడానికి అవసరమైనవి మాత్రమే అడుగుతాము. మీ వివరాలు ఈ పరికరంలోనే ఉంటాయి.","திட்டங்களைப் பொருத்த தேவையானதை மட்டுமே கேட்கிறோம். உங்கள் விவரங்கள் இந்தச் சாதனத்திலேயே இருக்கும்."],
+fState:["State","ರಾಜ್ಯ","राज्य","రాష్ట్రం","மாநிலம்"],
+fAge:["Age (years)","ವಯಸ್ಸು (ವರ್ಷ)","आयु (वर्ष)","వయస్సు (సంవత్సరాలు)","வயது (ஆண்டுகள்)"],
+fLand:["Land ownership","ಭೂಮಿ ಮಾಲೀಕತ್ವ","भूमि का स्वामित्व","భూమి యాజమాన్యం","நில உரிமை"],
+oOwner:["I own the land","ಭೂಮಿ ನನ್ನ ಹೆಸರಿನಲ್ಲಿದೆ","ज़मीन मेरे नाम पर है","భూమి నా పేరున ఉంది","நிலம் என் பெயரில் உள்ளது"],
+oTenant:["I farm rented or leased land","ನಾನು ಗುತ್ತಿಗೆ/ಬಾಡಿಗೆ ಭೂಮಿಯಲ್ಲಿ ಕೃಷಿ ಮಾಡುತ್ತೇನೆ","मैं किराये या पट्टे की ज़मीन पर खेती करता हूँ","నేను కౌలు/లీజు భూమిలో సాగు చేస్తాను","நான் குத்தகை/வாடகை நிலத்தில் விவசாயம் செய்கிறேன்"],
+oNone:["I have no land to farm","ನನ್ನ ಬಳಿ ಕೃಷಿ ಭೂಮಿ ಇಲ್ಲ","मेरे पास खेती की ज़मीन नहीं है","నాకు సాగు భూమి లేదు","என்னிடம் விவசாய நிலம் இல்லை"],
+fArea:["Land area (hectares)","ಭೂಮಿ ವಿಸ್ತೀರ್ಣ (ಹೆಕ್ಟೇರ್)","भूमि क्षेत्र (हेक्टेयर)","భూమి విస్తీర్ణం (హెక్టార్లు)","நில பரப்பு (ஹெக்டேர்)"],
+fAreaH:["1 acre is about 0.4 hectare.","1 ಎಕರೆ ಸುಮಾರು 0.4 ಹೆಕ್ಟೇರ್.","1 एकड़ लगभग 0.4 हेक्टेयर होता है।","1 ఎకరం సుమారు 0.4 హెక్టారు.","1 ஏக்கர் சுமார் 0.4 ஹெக்டேர்."],
+fFarming:["What do you mainly grow or do?","ನೀವು ಮುಖ್ಯವಾಗಿ ಏನು ಬೆಳೆಯುತ್ತೀರಿ/ಮಾಡುತ್ತೀರಿ?","आप मुख्य रूप से क्या उगाते/करते हैं?","మీరు ప్రధానంగా ఏమి పండిస్తారు/చేస్తారు?","நீங்கள் முக்கியமாக என்ன பயிரிடுகிறீர்கள்/செய்கிறீர்கள்?"],
+fm1:["Food crops or oilseeds","ಆಹಾರ ಬೆಳೆ ಅಥವಾ ಎಣ್ಣೆಬೀಜ","अनाज या तिलहन फसलें","ఆహార పంటలు లేదా నూనె గింజలు","உணவுப் பயிர்கள் அல்லது எண்ணெய் வித்துகள்"],
+fm2:["Fruits, vegetables or cash crops","ಹಣ್ಣು, ತರಕಾರಿ ಅಥವಾ ವಾಣಿಜ್ಯ ಬೆಳೆ","फल, सब्ज़ी या नकदी फसलें","పండ్లు, కూరగాయలు లేదా వాణిజ్య పంటలు","பழங்கள், காய்கறிகள் அல்லது பணப்பயிர்கள்"],
+fm3:["Animals or fish","ಜಾನುವಾರು ಅಥವಾ ಮೀನು","पशुपालन या मछली पालन","పశుపోషణ లేదా చేపల పెంపకం","கால்நடை அல்லது மீன் வளர்ப்பு"],
+fTax:["Does anyone in your family pay income tax?","ನಿಮ್ಮ ಕುಟುಂಬದಲ್ಲಿ ಯಾರಾದರೂ ಆದಾಯ ತೆರಿಗೆ ಪಾವತಿಸುತ್ತಾರೆಯೇ?","क्या आपके परिवार में कोई आयकर देता है?","మీ కుటుంబంలో ఎవరైనా ఆదాయపు పన్ను చెల్లిస్తారా?","உங்கள் குடும்பத்தில் யாராவது வருமான வரி செலுத்துகிறார்களா?"],
+yes:["Yes","ಹೌದು","हाँ","అవును","ஆம்"],
+no:["No","ಇಲ್ಲ","नहीं","కాదు","இல்லை"],
+select:["Select","ಆಯ್ಕೆಮಾಡಿ","चुनें","ఎంచుకోండి","தேர்ந்தெடுக்கவும்"],
+fLevel:["Education level","ಶಿಕ್ಷಣ ಮಟ್ಟ","शिक्षा स्तर","విద్యా స్థాయి","கல்வி நிலை"],
+lv_class9_10:["Class 9–10","9–10ನೇ ತರಗತಿ","कक्षा 9–10","9–10 తరగతి","9–10 ஆம் வகுப்பு"],
+lv_class11_12:["Class 11–12","11–12ನೇ ತರಗತಿ","कक्षा 11–12","11–12 తరగతి","11–12 ஆம் வகுப்பு"],
+lv_diploma:["Diploma","ಡಿಪ್ಲೊಮಾ","डिप्लोमा","డిప్లొమా","டிப்ளமோ"],
+lv_ug:["Undergraduate (degree)","ಪದವಿ","स्नातक (डिग्री)","డిగ్రీ","இளநிலை பட்டம்"],
+lv_pg:["Postgraduate","ಸ್ನಾತಕೋತ್ತರ","स्नातकोत्तर","పోస్ట్ గ్రాడ్యుయేట్","முதுநிலை பட்டம்"],
+lv_phd:["PhD / research","ಪಿಎಚ್‌ಡಿ / ಸಂಶೋಧನೆ","पीएचडी / शोध","పిహెచ్‌డి / పరిశోధన","முனைவர் பட்டம் / ஆராய்ச்சி"],
+fCtype:["Type of course","ಕೋರ್ಸ್ ಪ್ರಕಾರ","कोर्स का प्रकार","కోర్సు రకం","படிப்பு வகை"],
+ct1:["Technical (engineering, pharmacy, architecture, management)","ತಾಂತ್ರಿಕ (ಎಂಜಿನಿಯರಿಂಗ್, ಫಾರ್ಮಸಿ, ವಾಸ್ತುಶಿಲ್ಪ, ನಿರ್ವಹಣೆ)","तकनीकी (इंजीनियरिंग, फार्मेसी, आर्किटेक्चर, प्रबंधन)","సాంకేతిక (ఇంజనీరింగ్, ఫార్మసీ, ఆర్కిటెక్చర్, మేనేజ్‌మెంట్)","தொழில்நுட்பம் (பொறியியல், மருந்தியல், கட்டடக்கலை, மேலாண்மை)"],
+ct2:["Other (arts, science, commerce, medical, etc.)","ಇತರೆ (ಕಲೆ, ವಿಜ್ಞಾನ, ವಾಣಿಜ್ಯ, ವೈದ್ಯಕೀಯ ಇತ್ಯಾದಿ)","अन्य (कला, विज्ञान, वाणिज्य, चिकित्सा आदि)","ఇతర (ఆర్ట్స్, సైన్స్, కామర్స్, వైద్యం మొదలైనవి)","மற்றவை (கலை, அறிவியல், வணிகவியல், மருத்துவம் போன்றவை)"],
+fYear:["Current year of study","ಪ್ರಸ್ತುತ ಅಧ್ಯಯನ ವರ್ಷ","वर्तमान अध्ययन वर्ष","ప్రస్తుత చదువు సంవత్సరం","தற்போதைய படிப்பு ஆண்டு"],
+fIncome:["Family income per year (₹)","ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ (₹)","परिवार की वार्षिक आय (₹)","కుటుంబ వార్షిక ఆదాయం (₹)","குடும்ப ஆண்டு வருமானம் (₹)"],
+fCat:["Category","ವರ್ಗ","श्रेणी","వర్గం","பிரிவு"],
+catGen:["General","ಸಾಮಾನ್ಯ","सामान्य","జనరల్","பொது"],
+fGender:["Gender","ಲಿಂಗ","लिंग","లింగం","பாலினம்"],
+male:["Male","ಪುರುಷ","पुरुष","పురుషుడు","ஆண்"],
+female:["Female","ಮಹಿಳೆ","महिला","స్త్రీ","பெண்"],
+other:["Other","ಇತರೆ","अन्य","ఇతర","மற்றவர்"],
+fDis:["Disability of 40% or more?","40% ಅಥವಾ ಹೆಚ್ಚು ಅಂಗವೈಕಲ್ಯ ಇದೆಯೇ?","क्या 40% या अधिक दिव्यांगता है?","40% లేదా అంతకంటే ఎక్కువ వైకల్యం ఉందా?","40% அல்லது அதற்கு மேல் மாற்றுத்திறன் உள்ளதா?"],
+fMin:["Do you belong to a minority community?","ನೀವು ಅಲ್ಪಸಂಖ್ಯಾತ ಸಮುದಾಯಕ್ಕೆ ಸೇರಿದವರೇ?","क्या आप अल्पसंख्यक समुदाय से हैं?","మీరు మైనారిటీ వర్గానికి చెందినవారా?","நீங்கள் சிறுபான்மை சமூகத்தைச் சேர்ந்தவரா?"],
+fMinH:["Muslim, Christian, Sikh, Buddhist, Jain or Parsi.","ಮುಸ್ಲಿಂ, ಕ್ರೈಸ್ತ, ಸಿಖ್, ಬೌದ್ಧ, ಜೈನ ಅಥವಾ ಪಾರ್ಸಿ.","मुस्लिम, ईसाई, सिख, बौद्ध, जैन या पारसी।","ముస్లిం, క్రైస్తవ, సిక్కు, బౌద్ధ, జైన లేదా పార్సీ.","முஸ்லிம், கிறிஸ்தவர், சீக்கியர், பௌத்தர், சமணர் அல்லது பார்சி."],
+fMarks:["Marks in last exam (%)","ಕೊನೆಯ ಪರೀಕ್ಷೆಯ ಅಂಕ (%)","पिछली परीक्षा के अंक (%)","చివరి పరీక్షలో మార్కులు (%)","கடைசித் தேர்வு மதிப்பெண் (%)"],
+fOpt:["Needed only for some schemes. You can skip it.","ಕೆಲವು ಯೋಜನೆಗಳಿಗೆ ಮಾತ್ರ ಬೇಕು. ಬಿಟ್ಟುಬಿಡಬಹುದು.","कुछ योजनाओं के लिए ही चाहिए। छोड़ सकते हैं।","కొన్ని పథకాలకు మాత్రమే అవసరం. వదిలేయవచ్చు.","சில திட்டங்களுக்கு மட்டுமே தேவை. தவிர்க்கலாம்."],
+submit:["Find schemes","ಯೋಜನೆ ಹುಡುಕಿ","योजनाएँ खोजें","పథకాలను కనుగొనండి","திட்டங்களைக் கண்டறி"],
+clearD:["Clear details","ವಿವರ ಅಳಿಸಿ","जानकारी हटाएँ","వివరాలు తొలగించండి","விவரங்களை அழி"],
+errReq:["Please fill in: {0}","ದಯವಿಟ್ಟು ಭರ್ತಿ ಮಾಡಿ: {0}","कृपया भरें: {0}","దయచేసి నింపండి: {0}","தயவுசெய்து நிரப்பவும்: {0}"],
+resT:["Schemes for you","ನಿಮಗಾಗಿ ಯೋಜನೆಗಳು","आपके लिए योजनाएँ","మీ కోసం పథకాలు","உங்களுக்கான திட்டங்கள்"],
+all:["All","ಎಲ್ಲಾ","सभी","అన్నీ","அனைத்தும்"],
+stElig:["Eligible","ಅರ್ಹ","पात्र","అర్హులు","தகுதி உள்ளது"],
+stMay:["May be eligible","ಅರ್ಹರಾಗಿರಬಹುದು","पात्र हो सकते हैं","అర్హులు కావచ్చు","தகுதி இருக்கலாம்"],
+stNot:["Not eligible","ಅರ್ಹರಲ್ಲ","पात्र नहीं","అర్హులు కారు","தகுதி இல்லை"],
+stMiss:["Information required","ಮಾಹಿತಿ ಬೇಕು","जानकारी चाहिए","సమాచారం కావాలి","தகவல் தேவை"],
+stNone:["Check eligibility","ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ","पात्रता जाँचें","అర్హత తనిఖీ చేయండి","தகுதியைச் சரிபார்க்கவும்"],
+noRes:["No schemes found. Try a different word or filter.","ಯೋಜನೆ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಅಥವಾ ಫಿಲ್ಟರ್ ಪ್ರಯತ್ನಿಸಿ.","कोई योजना नहीं मिली। दूसरा शब्द या फ़िल्टर आज़माएँ।","పథకాలు కనబడలేదు. వేరే పదం లేదా ఫిల్టర్ ప్రయత్నించండి.","திட்டங்கள் இல்லை. வேறு சொல் அல்லது வடிகட்டியை முயற்சிக்கவும்."],
+emptyProf:["Fill in your details on the left to see which schemes match you.","ನಿಮಗೆ ಹೊಂದುವ ಯೋಜನೆಗಳನ್ನು ನೋಡಲು ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.","कौन सी योजनाएँ आपके लिए हैं, यह देखने के लिए अपनी जानकारी भरें।","మీకు సరిపోయే పథకాలను చూడటానికి మీ వివరాలు నింపండి.","உங்களுக்குப் பொருந்தும் திட்டங்களைப் பார்க்க விவரங்களை நிரப்புங்கள்."],
+whyElig:["You match all the conditions we can check.","ನಾವು ಪರಿಶೀಲಿಸಬಹುದಾದ ಎಲ್ಲಾ ಷರತ್ತುಗಳಿಗೆ ನೀವು ಹೊಂದುತ್ತೀರಿ.","आप उन सभी शर्तों को पूरा करते हैं जिन्हें हम जाँच सकते हैं।","మేము తనిఖీ చేయగల అన్ని షరతులకు మీరు సరిపోతారు.","நாங்கள் சரிபார்க்கக்கூடிய அனைத்து நிபந்தனைகளுக்கும் நீங்கள் பொருந்துகிறீர்கள்."],
+whyMay:["You match the conditions we checked. Please confirm these on the official website:","ನಾವು ಪರಿಶೀಲಿಸಿದ ಷರತ್ತುಗಳಿಗೆ ನೀವು ಹೊಂದುತ್ತೀರಿ. ಇವನ್ನು ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ:","आप जाँची गई शर्तों को पूरा करते हैं। कृपया इन्हें आधिकारिक वेबसाइट पर पुष्ट करें:","మేము తనిఖీ చేసిన షరతులకు మీరు సరిపోతారు. వీటిని అధికారిక వెబ్‌సైట్‌లో నిర్ధారించుకోండి:","நாங்கள் சரிபார்த்த நிபந்தனைகளுக்கு நீங்கள் பொருந்துகிறீர்கள். இவற்றை அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யுங்கள்:"],
+whyNot:["You are not eligible because:","ನೀವು ಅರ್ಹರಲ್ಲ ಏಕೆಂದರೆ:","आप पात्र नहीं हैं क्योंकि:","మీరు అర్హులు కారు ఎందుకంటే:","நீங்கள் தகுதியற்றவர் ஏனெனில்:"],
+whyMiss:["We cannot confirm yet. More information is needed: {0}","ಇನ್ನೂ ಖಚಿತಪಡಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಹೆಚ್ಚಿನ ಮಾಹಿತಿ ಬೇಕು: {0}","अभी पुष्टि नहीं हो सकती। और जानकारी चाहिए: {0}","ఇంకా నిర్ధారించలేము. మరింత సమాచారం కావాలి: {0}","இன்னும் உறுதிசெய்ய முடியவில்லை. கூடுதல் தகவல் தேவை: {0}"],
+addInfo:["Add details","ವಿವರ ಸೇರಿಸಿ","जानकारी जोड़ें","వివరాలు జోడించండి","விவரங்களைச் சேர்"],
+viewD:["View details","ವಿವರ ನೋಡಿ","विवरण देखें","వివరాలు చూడండి","விவரங்களைப் பார்"],
+save:["Save","ಉಳಿಸಿ","सहेजें","సేవ్ చేయండి","சேமி"],
+saved:["Saved","ಉಳಿಸಲಾಗಿದೆ","सहेजा गया","సేవ్ అయింది","சேமிக்கப்பட்டது"],
+benefit:["Benefit","ಲಾಭ","लाभ","ప్రయోజనం","பலன்"],
+lastDate:["Last date","ಕೊನೆಯ ದಿನಾಂಕ","अंतिम तिथि","చివరి తేదీ","கடைசி தேதி"],
+whoL:["Who","ಯಾರು","कौन","ఎవరు","யார்"],
+dlNone:["Deadline not announced. Check the official website.","ಕೊನೆಯ ದಿನಾಂಕ ಪ್ರಕಟಿಸಿಲ್ಲ. ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ.","अंतिम तिथि घोषित नहीं। आधिकारिक वेबसाइट देखें।","చివరి తేదీ ప్రకటించలేదు. అధికారిక వెబ్‌సైట్ చూడండి.","கடைசி தேதி அறிவிக்கப்படவில்லை. அதிகாரப்பூர்வ இணையதளத்தைப் பாருங்கள்."],
+dlOngoing:["No fixed last date (ongoing scheme). Confirm on the official website.","ನಿಗದಿತ ಕೊನೆಯ ದಿನಾಂಕ ಇಲ್ಲ (ನಡೆಯುತ್ತಿರುವ ಯೋಜನೆ). ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","तय अंतिम तिथि नहीं (चालू योजना)। आधिकारिक वेबसाइट पर पुष्टि करें।","నిర్ణీత చివరి తేదీ లేదు (కొనసాగుతున్న పథకం). అధికారిక వెబ్‌సైట్‌లో నిర్ధారించుకోండి.","நிர்ணயிக்கப்பட்ட கடைசி தேதி இல்லை (தொடரும் திட்டம்). அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யுங்கள்."],
+dlUser:["Last date you entered: {0}","ನೀವು ನಮೂದಿಸಿದ ಕೊನೆಯ ದಿನಾಂಕ: {0}","आपकी दर्ज की अंतिम तिथि: {0}","మీరు నమోదు చేసిన చివరి తేదీ: {0}","நீங்கள் உள்ளிட்ட கடைசி தேதி: {0}"],
+official:["Official website","ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್","आधिकारिक वेबसाइट","అధికారిక వెబ్‌సైట్","அதிகாரப்பூர்வ இணையதளம்"],
+openSite:["Open official website","ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ","आधिकारिक वेबसाइट खोलें","అధికారిక వెబ్‌సైట్ తెరవండి","அதிகாரப்பூர்வ இணையதளத்தைத் திற"],
+dept:["Department","ಇಲಾಖೆ","विभाग","శాఖ","துறை"],
+back:["Back","ಹಿಂದೆ","वापस","వెనుకకు","பின்"],
+dWhat:["What is this scheme?","ಈ ಯೋಜನೆ ಏನು?","यह योजना क्या है?","ఈ పథకం ఏమిటి?","இந்தத் திட்டம் என்ன?"],
+dBenefit:["What benefit will I get?","ನನಗೆ ಯಾವ ಲಾಭ ಸಿಗುತ್ತದೆ?","मुझे क्या लाभ मिलेगा?","నాకు ఏ ప్రయోజనం వస్తుంది?","எனக்கு என்ன பலன் கிடைக்கும்?"],
+dWho:["Who can apply?","ಯಾರು ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು?","कौन आवेदन कर सकता है?","ఎవరు దరఖాస్తు చేయవచ్చు?","யார் விண்ணப்பிக்கலாம்?"],
+dElig:["Your eligibility","ನಿಮ್ಮ ಅರ್ಹತೆ","आपकी पात्रता","మీ అర్హత","உங்கள் தகுதி"],
+dDocs:["What documents are needed?","ಯಾವ ದಾಖಲೆಗಳು ಬೇಕು?","कौन से दस्तावेज़ चाहिए?","ఏ పత్రాలు కావాలి?","என்ன ஆவணங்கள் தேவை?"],
+dApply:["How can I apply?","ನಾನು ಹೇಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಲಿ?","मैं आवेदन कैसे करूँ?","నేను ఎలా దరఖాస్తు చేయాలి?","நான் எப்படி விண்ணப்பிப்பது?"],
+dDeadline:["What is the last date?","ಕೊನೆಯ ದಿನಾಂಕ ಯಾವುದು?","अंतिम तिथि क्या है?","చివరి తేదీ ఏది?","கடைசி தேதி என்ன?"],
+dTerms:["Words explained","ಪದಗಳ ಅರ್ಥ","शब्दों का मतलब","పదాల అర్థం","சொற்களின் பொருள்"],
+dInfo:["How reliable is this information?","ಈ ಮಾಹಿತಿ ಎಷ್ಟು ನಂಬಲರ್ಹ?","यह जानकारी कितनी भरोसेमंद है?","ఈ సమాచారం ఎంత నమ్మదగినది?","இந்தத் தகவல் எவ்வளவு நம்பகமானது?"],
+vStable:["Key facts follow the official scheme guidelines. Still confirm amounts and dates on the official website.","ಮುಖ್ಯ ವಿವರಗಳು ಅಧಿಕೃತ ಮಾರ್ಗಸೂಚಿಗಳನ್ನು ಆಧರಿಸಿವೆ. ಆದರೂ ಮೊತ್ತ, ದಿನಾಂಕವನ್ನು ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","मुख्य तथ्य आधिकारिक दिशानिर्देशों पर आधारित हैं। फिर भी राशि और तारीख आधिकारिक वेबसाइट पर जाँचें।","ముఖ్యమైన వివరాలు అధికారిక మార్గదర్శకాల ఆధారంగా ఉన్నాయి. అయినా మొత్తాలు, తేదీలను అధికారిక వెబ్‌సైట్‌లో నిర్ధారించుకోండి.","முக்கிய தகவல்கள் அதிகாரப்பூர்வ வழிகாட்டுதல்களை அடிப்படையாகக் கொண்டவை. இருப்பினும் தொகை, தேதிகளை அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யுங்கள்."],
+vCheck:["Amounts and rules differ by state or year. Treat this as a guide and confirm on the official website.","ಮೊತ್ತ ಮತ್ತು ನಿಯಮ ರಾಜ್ಯ ಅಥವಾ ವರ್ಷಕ್ಕೆ ತಕ್ಕಂತೆ ಬದಲಾಗುತ್ತವೆ. ಇದನ್ನು ಮಾರ್ಗದರ್ಶಿಯಾಗಿ ಬಳಸಿ, ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","राशि और नियम राज्य या वर्ष के अनुसार बदलते हैं। इसे मार्गदर्शन मानें और आधिकारिक वेबसाइट पर पुष्टि करें।","మొత్తాలు, నియమాలు రాష్ట్రం లేదా సంవత్సరాన్ని బట్టి మారతాయి. దీన్ని మార్గదర్శిగా తీసుకుని అధికారిక వెబ్‌సైట్‌లో నిర్ధారించుకోండి.","தொகை, விதிகள் மாநிலம் அல்லது ஆண்டுக்கு ஏற்ப மாறும். இதை வழிகாட்டியாகக் கொண்டு அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யுங்கள்."],
+badgeStable:["Official guidelines","ಅಧಿಕೃತ ಮಾರ್ಗಸೂಚಿ","आधिकारिक दिशानिर्देश","అధికారిక మార్గదర్శకాలు","அதிகாரப்பூர்வ வழிகாட்டுதல்"],
+badgeCheck:["Confirm details","ವಿವರ ಖಚಿತಪಡಿಸಿ","विवरण पुष्ट करें","వివరాలు నిర్ధారించండి","விவரங்களை உறுதிசெய்"],
+checkYours:["Check my eligibility","ನನ್ನ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ","मेरी पात्रता जाँचें","నా అర్హతను తనిఖీ చేయండి","என் தகுதியைச் சரிபார்"],
+needs:["Conditions","ಷರತ್ತುಗಳು","शर्तें","షరతులు","நிபந்தனைகள்"],
+toConfirm:["To confirm on the official website","ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಲು","आधिकारिक वेबसाइट पर पुष्टि करने के लिए","అధికారిక వెబ్‌సైట్‌లో నిర్ధారించాల్సినవి","அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்ய வேண்டியவை"],
+listen:["Listen","ಕೇಳಿ","सुनें","వినండి","கேளுங்கள்"],
+stop:["Stop","ನಿಲ್ಲಿಸಿ","रोकें","ఆపండి","நிறுத்து"],
+mand:["Required","ಕಡ್ಡಾಯ","ज़रूरी","తప్పనిసరి","கட்டாயம்"],
+opt:["Optional","ಐಚ್ಛಿಕ","वैकल्पिक","ఐచ్ఛికం","விருப்பம்"],
+whereGet:["Where to get it","ಎಲ್ಲಿ ಸಿಗುತ್ತದೆ","कहाँ से मिलेगा","ఎక్కడ దొరుకుతుంది","எங்கே கிடைக்கும்"],
+docProg:["{0} of {1} documents ready","{1} ರಲ್ಲಿ {0} ದಾಖಲೆ ಸಿದ್ಧ","{1} में से {0} दस्तावेज़ तैयार","{1} లో {0} పత్రాలు సిద్ధం","{1} இல் {0} ஆவணங்கள் தயார்"],
+docNote:["The exact list can change. Check the official website before you apply.","ಪಟ್ಟಿ ಬದಲಾಗಬಹುದು. ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ.","सूची बदल सकती है। आवेदन से पहले आधिकारिक वेबसाइट देखें।","జాబితా మారవచ్చు. దరఖాస్తు చేసే ముందు అధికారిక వెబ్‌సైట్ చూడండి.","பட்டியல் மாறலாம். விண்ணப்பிக்கும் முன் அதிகாரப்பூர்வ இணையதளத்தைப் பாருங்கள்."],
+remT:["Deadline reminders","ಕೊನೆಯ ದಿನಾಂಕ ಜ್ಞಾಪನೆ","अंतिम तिथि अनुस्मारक","చివరి తేదీ రిమైండర్లు","கடைசி தேதி நினைவூட்டல்கள்"],
+remD:["Save a scheme, enter the official last date, and choose when to be reminded. We never guess a date.","ಯೋಜನೆ ಉಳಿಸಿ, ಅಧಿಕೃತ ಕೊನೆಯ ದಿನಾಂಕ ನಮೂದಿಸಿ, ಯಾವಾಗ ನೆನಪಿಸಬೇಕೆಂದು ಆರಿಸಿ. ನಾವು ದಿನಾಂಕವನ್ನು ಊಹಿಸುವುದಿಲ್ಲ.","योजना सहेजें, आधिकारिक अंतिम तिथि भरें और चुनें कि कब याद दिलाएँ। हम तारीख का अंदाज़ा नहीं लगाते।","పథకాన్ని సేవ్ చేసి, అధికారిక చివరి తేదీని నమోదు చేసి, ఎప్పుడు గుర్తు చేయాలో ఎంచుకోండి. మేము తేదీని ఊహించము.","திட்டத்தைச் சேமித்து, அதிகாரப்பூர்வ கடைசி தேதியை உள்ளிட்டு, எப்போது நினைவூட்ட வேண்டும் என்று தேர்ந்தெடுங்கள். தேதியை நாங்கள் ஊகிப்பதில்லை."],
+enterDate:["Official last date","ಅಧಿಕೃತ ಕೊನೆಯ ದಿನಾಂಕ","आधिकारिक अंतिम तिथि","అధికారిక చివరి తేదీ","அதிகாரப்பூர்வ கடைசி தேதி"],
+dateHint:["Copy it from the official website.","ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಿಂದ ನಕಲಿಸಿ.","इसे आधिकारिक वेबसाइट से देखकर भरें।","అధికారిక వెబ్‌సైట్ నుండి చూసి నమోదు చేయండి.","அதிகாரப்பூர்வ இணையதளத்திலிருந்து பார்த்து உள்ளிடுங்கள்."],
+remBefore:["Remind me before the last date","ಕೊನೆಯ ದಿನಾಂಕಕ್ಕೆ ಮೊದಲು ನೆನಪಿಸಿ","अंतिम तिथि से पहले याद दिलाएँ","చివరి తేదీకి ముందు గుర్తు చేయండి","கடைசி தேதிக்கு முன் நினைவூட்டு"],
+dBefore:["{0} days before","{0} ದಿನ ಮೊದಲು","{0} दिन पहले","{0} రోజుల ముందు","{0} நாட்களுக்கு முன்"],
+dBefore1:["1 day before","1 ದಿನ ಮೊದಲು","1 दिन पहले","1 రోజు ముందు","1 நாள் முன்"],
+remOn:["Reminder on {0}","{0} ರಂದು ಜ್ಞಾಪನೆ","{0} को अनुस्मारक","{0} న రిమైండర్","{0} அன்று நினைவூட்டல்"],
+daysLeft:["{0} days left","{0} ದಿನ ಬಾಕಿ","{0} दिन बाकी","{0} రోజులు మిగిలి ఉన్నాయి","{0} நாட்கள் மீதம்"],
+dlToday:["Last date is today","ಇಂದೇ ಕೊನೆಯ ದಿನ","आज अंतिम तिथि है","ఈ రోజే చివరి తేదీ","இன்றே கடைசி நாள்"],
+dlPassed:["Deadline passed","ಗಡುವು ಮುಗಿದಿದೆ","समय सीमा बीत चुकी","గడువు ముగిసింది","காலக்கெடு முடிந்தது"],
+notifT:["Notifications","ಅಧಿಸೂಚನೆಗಳು","सूचनाएँ","నోటిఫికేషన్లు","அறிவிப்புகள்"],
+notifEnable:["Allow notifications","ಅಧಿಸೂಚನೆ ಅನುಮತಿಸಿ","सूचनाएँ अनुमति दें","నోటిఫికేషన్లను అనుమతించండి","அறிவிப்புகளை அனுமதி"],
+notifOn:["Notifications are on.","ಅಧಿಸೂಚನೆಗಳು ಆನ್ ಇವೆ.","सूचनाएँ चालू हैं।","నోటిఫికేషన్లు ఆన్‌లో ఉన్నాయి.","அறிவிப்புகள் இயக்கத்தில் உள்ளன."],
+notifOff:["Notifications are off. Reminders will show inside this website.","ಅಧಿಸೂಚನೆ ಆಫ್ ಇದೆ. ಜ್ಞಾಪನೆಗಳು ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲೇ ಕಾಣುತ್ತವೆ.","सूचनाएँ बंद हैं। अनुस्मारक इसी वेबसाइट में दिखेंगे।","నోటిఫికేషన్లు ఆఫ్‌లో ఉన్నాయి. రిమైండర్లు ఈ వెబ్‌సైట్‌లో కనిపిస్తాయి.","அறிவிப்புகள் அணைந்துள்ளன. நினைவூட்டல்கள் இந்த இணையதளத்தில் தெரியும்."],
+notifBlocked:["Notifications are blocked in your browser. Reminders will show inside this website.","ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಅಧಿಸೂಚನೆ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ಜ್ಞಾಪನೆಗಳು ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲೇ ಕಾಣುತ್ತವೆ.","आपके ब्राउज़र में सूचनाएँ बंद हैं। अनुस्मारक इसी वेबसाइट में दिखेंगे।","మీ బ్రౌజర్‌లో నోటిఫికేషన్లు బ్లాక్ అయ్యాయి. రిమైండర్లు ఈ వెబ్‌సైట్‌లో కనిపిస్తాయి.","உங்கள் உலாவியில் அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. நினைவூட்டல்கள் இந்த இணையதளத்தில் தெரியும்."],
+notifNo:["This browser does not support notifications. Reminders will show inside this website.","ಈ ಬ್ರೌಸರ್ ಅಧಿಸೂಚನೆ ಬೆಂಬಲಿಸುವುದಿಲ್ಲ. ಜ್ಞಾಪನೆಗಳು ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲೇ ಕಾಣುತ್ತವೆ.","यह ब्राउज़र सूचनाएँ समर्थित नहीं करता। अनुस्मारक इसी वेबसाइट में दिखेंगे।","ఈ బ్రౌజర్ నోటిఫికేషన్లను సపోర్ట్ చేయదు. రిమైండర్లు ఈ వెబ్‌సైట్‌లో కనిపిస్తాయి.","இந்த உலாவி அறிவிப்புகளை ஆதரிக்கவில்லை. நினைவூட்டல்கள் இந்த இணையதளத்தில் தெரியும்."],
+notifNote:["Alerts appear while this website is open. For alerts at other times, use Add to calendar.","ಈ ವೆಬ್‌ಸೈಟ್ ತೆರೆದಿರುವಾಗ ಎಚ್ಚರಿಕೆ ಕಾಣುತ್ತದೆ. ಇತರ ಸಮಯಕ್ಕೆ ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ.","ये अलर्ट तभी दिखते हैं जब वेबसाइट खुली हो। अन्य समय के लिए कैलेंडर में जोड़ें।","ఈ వెబ్‌సైట్ తెరిచి ఉన్నప్పుడు అలర్ట్‌లు కనిపిస్తాయి. ఇతర సమయాల కోసం క్యాలెండర్‌కు జోడించండి.","இந்த இணையதளம் திறந்திருக்கும்போது எச்சரிக்கைகள் தெரியும். மற்ற நேரங்களுக்கு நாட்காட்டியில் சேர்க்கவும்."],
+addCal:["Add to calendar","ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ","कैलेंडर में जोड़ें","క్యాలెండర్‌కు జోడించండి","நாட்காட்டியில் சேர்"],
+testNotif:["Send a test","ಪರೀಕ್ಷೆ ಕಳುಹಿಸಿ","टेस्ट भेजें","టెస్ట్ పంపండి","சோதனை அனுப்பு"],
+remMsg:["{0}: your application deadline is in {1} days.","{0}: ನಿಮ್ಮ ಅರ್ಜಿಯ ಕೊನೆಯ ದಿನಾಂಕಕ್ಕೆ {1} ದಿನ ಬಾಕಿ.","{0}: आपके आवेदन की अंतिम तिथि में {1} दिन बाकी हैं।","{0}: మీ దరఖాస్తు చివరి తేదీకి {1} రోజులు ఉన్నాయి.","{0}: உங்கள் விண்ணப்பத்தின் கடைசி தேதிக்கு {1} நாட்கள் உள்ளன."],
+remMsg1:["{0}: your saved scheme application closes tomorrow.","{0}: ನೀವು ಉಳಿಸಿದ ಯೋಜನೆಯ ಅರ್ಜಿ ನಾಳೆ ಮುಗಿಯುತ್ತದೆ.","{0}: आपकी सहेजी योजना का आवेदन कल बंद हो रहा है।","{0}: మీరు సేవ్ చేసిన పథకం దరఖాస్తు రేపు ముగుస్తుంది.","{0}: நீங்கள் சேமித்த திட்டத்தின் விண்ணப்பம் நாளை முடிகிறது."],
+remMsg0:["{0}: today is the last date. Complete your application.","{0}: ಇಂದು ಕೊನೆಯ ದಿನ. ಅರ್ಜಿ ಪೂರ್ಣಗೊಳಿಸಿ.","{0}: आज अंतिम तिथि है। अपना आवेदन पूरा करें।","{0}: ఈ రోజే చివరి తేదీ. దరఖాస్తు పూర్తి చేయండి.","{0}: இன்றே கடைசி தேதி. விண்ணப்பத்தை முடியுங்கள்."],
+noSaved:["You have not saved any schemes yet.","ನೀವು ಇನ್ನೂ ಯಾವುದೇ ಯೋಜನೆ ಉಳಿಸಿಲ್ಲ.","आपने अभी कोई योजना नहीं सहेजी है।","మీరు ఇంకా ఏ పథకాన్నీ సేవ్ చేయలేదు.","நீங்கள் இன்னும் எந்தத் திட்டத்தையும் சேமிக்கவில்லை."],
+remove:["Remove","ತೆಗೆದುಹಾಕಿ","हटाएँ","తొలగించండి","நீக்கு"],
+needDate:["Enter the official last date to turn on reminders.","ಜ್ಞಾಪನೆ ಆನ್ ಮಾಡಲು ಅಧಿಕೃತ ಕೊನೆಯ ದಿನಾಂಕ ನಮೂದಿಸಿ.","अनुस्मारक चालू करने के लिए आधिकारिक अंतिम तिथि भरें।","రిమైండర్ ఆన్ చేయడానికి అధికారిక చివరి తేదీని నమోదు చేయండి.","நினைவூட்டலை இயக்க அதிகாரப்பூர்வ கடைசி தேதியை உள்ளிடுங்கள்."],
+dashT:["My dashboard","ನನ್ನ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್","मेरा डैशबोर्ड","నా డాష్‌బోర్డ్","என் டாஷ்போர்டு"],
+recT:["Recommended for you","ನಿಮಗಾಗಿ ಶಿಫಾರಸು","आपके लिए सुझाव","మీ కోసం సిఫార్సులు","உங்களுக்கான பரிந்துரைகள்"],
+savT:["Saved schemes","ಉಳಿಸಿದ ಯೋಜನೆಗಳು","सहेजी गई योजनाएँ","సేవ్ చేసిన పథకాలు","சேமித்த திட்டங்கள்"],
+eliT:["Eligibility results","ಅರ್ಹತಾ ಫಲಿತಾಂಶ","पात्रता परिणाम","అర్హత ఫలితాలు","தகுதி முடிவுகள்"],
+upT:["Upcoming deadlines","ಮುಂಬರುವ ಕೊನೆಯ ದಿನಾಂಕಗಳು","आने वाली अंतिम तिथियाँ","రాబోయే చివరి తేదీలు","வரவிருக்கும் கடைசி தேதிகள்"],
+remStT:["Reminder status","ಜ್ಞಾಪನೆ ಸ್ಥಿತಿ","अनुस्मारक की स्थिति","రిమైండర్ స్థితి","நினைவூட்டல் நிலை"],
+docT:["Document checklist progress","ದಾಖಲೆ ಪಟ್ಟಿ ಪ್ರಗತಿ","दस्तावेज़ चेकलिस्ट प्रगति","పత్రాల చెక్‌లిస్ట్ పురోగతి","ஆவணப் பட்டியல் முன்னேற்றம்"],
+recentT:["Recently viewed","ಇತ್ತೀಚೆಗೆ ನೋಡಿದ್ದು","हाल में देखी गई","ఇటీవల చూసినవి","சமீபத்தில் பார்த்தவை"],
+nothing:["Nothing here yet.","ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.","अभी कुछ नहीं है।","ఇంకా ఏమీ లేదు.","இன்னும் எதுவும் இல்லை."],
+activeRem:["{0} active reminders","{0} ಸಕ್ರಿಯ ಜ್ಞಾಪನೆಗಳು","{0} सक्रिय अनुस्मारक","{0} క్రియాశీల రిమైండర్లు","{0} செயலில் உள்ள நினைவூட்டல்கள்"],
+fFarmerH:["Farmer schemes","ರೈತ ಯೋಜನೆಗಳು","किसान योजनाएँ","రైతు పథకాలు","விவசாயி திட்டங்கள்"],
+fStudentH:["Student schemes","ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆಗಳು","छात्र योजनाएँ","విద్యార్థి పథకాలు","மாணவர் திட்டங்கள்"],
+checkD:["Choose who you are. Answer a few questions. We compare your answers with each scheme's conditions and explain every result.","ನೀವು ಯಾರೆಂದು ಆರಿಸಿ. ಕೆಲವು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. ಪ್ರತಿ ಯೋಜನೆಯ ಷರತ್ತಿಗೆ ನಿಮ್ಮ ಉತ್ತರ ಹೋಲಿಸಿ ಫಲಿತಾಂಶ ವಿವರಿಸುತ್ತೇವೆ.","चुनें कि आप कौन हैं। कुछ सवालों के जवाब दें। हम आपके जवाब को हर योजना की शर्तों से मिलाकर हर नतीजा समझाते हैं।","మీరు ఎవరో ఎంచుకోండి. కొన్ని ప్రశ్నలకు సమాధానం ఇవ్వండి. ప్రతి పథకం షరతులతో మీ సమాధానాలను పోల్చి ప్రతి ఫలితాన్ని వివరిస్తాము.","நீங்கள் யார் என்று தேர்ந்தெடுங்கள். சில கேள்விகளுக்குப் பதிலளியுங்கள். உங்கள் பதில்களை ஒவ்வொரு திட்ட நிபந்தனையுடனும் ஒப்பிட்டு முடிவை விளக்குகிறோம்."],
+fSchemes:["Filter schemes","ಯೋಜನೆ ಫಿಲ್ಟರ್","योजना फ़िल्टर","పథకాల ఫిల్టర్","திட்ட வடிகட்டி"],
+fOngoing:["Open applications","ತೆರೆದ ಅರ್ಜಿಗಳು","खुले आवेदन","తెరిచిన దరఖాస్తులు","திறந்த விண்ணப்பங்கள்"],
+fUpcoming:["Upcoming deadlines","ಮುಂಬರುವ ಗಡುವು","आने वाली तिथियाँ","రాబోయే గడువులు","வரவிருக்கும் காலக்கெடு"],
+tScholar:["Scholarships","ವಿದ್ಯಾರ್ಥಿವೇತನ","छात्रवृत्ति","ఉపకార వేతనాలు","உதவித்தொகை"],
+tFinance:["Financial assistance","ಆರ್ಥಿಕ ನೆರವು","आर्थिक सहायता","ఆర్థిక సహాయం","நிதி உதவி"],
+tSubsidy:["Subsidies","ಸಹಾಯಧನ","सब्सिडी","సబ్సిడీలు","மானியங்கள்"],
+tInsurance:["Insurance","ವಿಮೆ","बीमा","బీమా","காப்பீடு"],
+tLoan:["Loans","ಸಾಲ","ऋण","రుణాలు","கடன்கள்"],
+count:["{0} schemes","{0} ಯೋಜನೆಗಳು","{0} योजनाएँ","{0} పథకాలు","{0} திட்டங்கள்"],
+chatT:["Assistant","ಸಹಾಯಕ","सहायक","సహాయకుడు","உதவியாளர்"],
+chatHi:["Hello! Ask me about schemes, documents, benefits, deadlines or how to apply. You can type or speak.","ನಮಸ್ಕಾರ! ಯೋಜನೆ, ದಾಖಲೆ, ಲಾಭ, ಕೊನೆಯ ದಿನಾಂಕ ಅಥವಾ ಅರ್ಜಿ ಹೇಗೆ ಎಂದು ಕೇಳಿ. ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಮಾತನಾಡಿ.","नमस्ते! योजनाओं, दस्तावेज़ों, लाभ, अंतिम तिथि या आवेदन के बारे में पूछें। टाइप करें या बोलें।","నమస్కారం! పథకాలు, పత్రాలు, ప్రయోజనాలు, చివరి తేదీ లేదా దరఖాస్తు ఎలా అని అడగండి. టైప్ చేయండి లేదా మాట్లాడండి.","வணக்கம்! திட்டங்கள், ஆவணங்கள், பலன்கள், கடைசி தேதி அல்லது விண்ணப்பிக்கும் முறை பற்றிக் கேளுங்கள். தட்டச்சு செய்யலாம் அல்லது பேசலாம்."],
+askPh:["Type or speak your question","ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಮಾತನಾಡಿ","अपना सवाल टाइप करें या बोलें","మీ ప్రశ్న టైప్ చేయండి లేదా మాట్లాడండి","உங்கள் கேள்வியைத் தட்டச்சு செய்யுங்கள் அல்லது பேசுங்கள்"],
+send:["Send","ಕಳುಹಿಸಿ","भेजें","పంపండి","அனுப்பு"],
+clear:["Clear chat","ಚಾಟ್ ಅಳಿಸಿ","चैट साफ़ करें","చాట్ తొలగించండి","அரட்டையை அழி"],
+sug1:["Find scholarships for me","ನನಗೆ ವಿದ್ಯಾರ್ಥಿವೇತನ ಹುಡುಕಿ","मेरे लिए छात्रवृत्ति खोजें","నా కోసం ఉపకార వేతనాలు వెతకండి","எனக்கு உதவித்தொகை தேடுங்கள்"],
+sug2:["Show farmer schemes","ರೈತ ಯೋಜನೆಗಳನ್ನು ತೋರಿಸಿ","किसान योजनाएँ दिखाएँ","రైతు పథకాలు చూపించండి","விவசாயி திட்டங்களைக் காட்டுங்கள்"],
+sug3:["Am I eligible?","ನಾನು ಅರ್ಹನೇ?","क्या मैं पात्र हूँ?","నేను అర్హుడినా?","நான் தகுதியானவரா?"],
+sug4:["Which documents are required?","ಯಾವ ದಾಖಲೆಗಳು ಬೇಕು?","कौन से दस्तावेज़ चाहिए?","ఏ పత్రాలు కావాలి?","என்ன ஆவணங்கள் தேவை?"],
+sug5:["How can I apply?","ಅರ್ಜಿ ಹೇಗೆ ಸಲ್ಲಿಸಲಿ?","आवेदन कैसे करूँ?","దరఖాస్తు ఎలా చేయాలి?","எப்படி விண்ணப்பிப்பது?"],
+micStart:["Speak","ಮಾತನಾಡಿ","बोलें","మాట్లాడండి","பேசுங்கள்"],
+micStop:["Stop listening","ಆಲಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿ","सुनना बंद करें","వినడం ఆపండి","கேட்பதை நிறுத்து"],
+listening:["Listening… speak now","ಆಲಿಸುತ್ತಿದ್ದೇನೆ… ಈಗ ಮಾತನಾಡಿ","सुन रहा हूँ… अब बोलें","వింటున్నాను… ఇప్పుడు మాట్లాడండి","கேட்கிறேன்… இப்போது பேசுங்கள்"],
+readAloud:["Read voice answers aloud","ಧ್ವನಿ ಉತ್ತರಗಳನ್ನು ಓದಿ ಹೇಳಿ","बोलकर पूछे जवाब सुनाएँ","వాయిస్ సమాధానాలను చదివి వినిపించండి","குரல் பதில்களை வாசித்துக் காட்டு"],
+errMic:["The microphone is blocked. Allow microphone access in your browser settings.","ಮೈಕ್ರೊಫೋನ್ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಮೈಕ್ ಅನುಮತಿಸಿ.","माइक्रोफ़ोन बंद है। ब्राउज़र सेटिंग में माइक की अनुमति दें।","మైక్రోఫోన్ బ్లాక్ అయింది. బ్రౌజర్ సెట్టింగ్‌లలో మైక్‌ను అనుమతించండి.","மைக்ரோஃபோன் தடுக்கப்பட்டுள்ளது. உலாவி அமைப்பில் மைக்கை அனுமதியுங்கள்."],
+errNoSpeech:["I did not hear anything. Please try again.","ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.","कुछ सुनाई नहीं दिया। फिर से कोशिश करें।","ఏమీ వినబడలేదు. మళ్లీ ప్రయత్నించండి.","எதுவும் கேட்கவில்லை. மீண்டும் முயலுங்கள்."],
+errUnsup:["Voice input is not supported in this browser. Use Chrome or Edge, or type your question.","ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಬೆಂಬಲಿಸುವುದಿಲ್ಲ. Chrome ಅಥವಾ Edge ಬಳಸಿ, ಅಥವಾ ಟೈಪ್ ಮಾಡಿ.","इस ब्राउज़र में वॉइस इनपुट समर्थित नहीं है। Chrome या Edge उपयोग करें, या टाइप करें।","ఈ బ్రౌజర్‌లో వాయిస్ ఇన్‌పుట్ సపోర్ట్ లేదు. Chrome లేదా Edge వాడండి, లేదా టైప్ చేయండి.","இந்த உலாவியில் குரல் உள்ளீடு இல்லை. Chrome அல்லது Edge பயன்படுத்துங்கள், அல்லது தட்டச்சு செய்யுங்கள்."],
+errNet:["Voice recognition needs an internet connection. Please check it and try again.","ಧ್ವನಿ ಗುರುತಿಸಲು ಇಂಟರ್ನೆಟ್ ಬೇಕು. ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.","आवाज़ पहचानने के लिए इंटरनेट चाहिए। जाँचकर फिर कोशिश करें।","వాయిస్ గుర్తింపుకు ఇంటర్నెట్ కావాలి. తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.","குரல் அறிதலுக்கு இணையம் தேவை. சரிபார்த்து மீண்டும் முயலுங்கள்."],
+noVoice:["This device has no voice for the selected language, so the answer is only shown on screen.","ಆಯ್ದ ಭಾಷೆಗೆ ಈ ಸಾಧನದಲ್ಲಿ ಧ್ವನಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಉತ್ತರ ಪರದೆಯಲ್ಲಿ ಮಾತ್ರ ಕಾಣುತ್ತದೆ.","चुनी हुई भाषा के लिए इस डिवाइस में आवाज़ नहीं है, इसलिए जवाब सिर्फ़ स्क्रीन पर दिखेगा।","ఎంచుకున్న భాషకు ఈ పరికరంలో వాయిస్ లేదు, కాబట్టి సమాధానం స్క్రీన్‌పై మాత్రమే కనిపిస్తుంది.","தேர்ந்த மொழிக்கு இந்தச் சாதனத்தில் குரல் இல்லை, எனவே பதில் திரையில் மட்டும் தெரியும்."],
+aPick:["Which scheme do you mean? Open a scheme page, or say its name, for example PM-KISAN.","ಯಾವ ಯೋಜನೆ? ಯೋಜನೆ ಪುಟ ತೆರೆಯಿರಿ ಅಥವಾ ಹೆಸರು ಹೇಳಿ, ಉದಾಹರಣೆಗೆ PM-KISAN.","कौन सी योजना? किसी योजना का पेज खोलें या नाम बोलें, जैसे PM-KISAN।","ఏ పథకం? పథకం పేజీ తెరవండి లేదా పేరు చెప్పండి, ఉదా. PM-KISAN.","எந்தத் திட்டம்? திட்டப் பக்கத்தைத் திறக்கவும் அல்லது பெயர் சொல்லுங்கள், எ.கா. PM-KISAN."],
+aDocs:["Documents for {0}: {1}. The exact list can change, so check the official website.","{0} ಗೆ ದಾಖಲೆಗಳು: {1}. ಪಟ್ಟಿ ಬದಲಾಗಬಹುದು, ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ.","{0} के दस्तावेज़: {1}। सूची बदल सकती है, आधिकारिक वेबसाइट देखें।","{0} కు పత్రాలు: {1}. జాబితా మారవచ్చు, అధికారిక వెబ్‌సైట్ చూడండి.","{0} க்கான ஆவணங்கள்: {1}. பட்டியல் மாறலாம், அதிகாரப்பூர்வ இணையதளத்தைப் பாருங்கள்."],
+aDocsGen:["Documents depend on the scheme. Common ones are Aadhaar and a bank passbook. Open a scheme to see its exact list.","ದಾಖಲೆಗಳು ಯೋಜನೆಗೆ ಅನುಗುಣವಾಗಿರುತ್ತವೆ. ಆಧಾರ್ ಮತ್ತು ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಸಾಮಾನ್ಯ. ನಿಖರ ಪಟ್ಟಿಗೆ ಯೋಜನೆ ತೆರೆಯಿರಿ.","दस्तावेज़ योजना पर निर्भर करते हैं। आधार और बैंक पासबुक आम हैं। सटीक सूची के लिए योजना खोलें।","పత్రాలు పథకాన్ని బట్టి ఉంటాయి. ఆధార్, బ్యాంక్ పాస్‌బుక్ సాధారణం. ఖచ్చితమైన జాబితా కోసం పథకం తెరవండి.","ஆவணங்கள் திட்டத்தைப் பொறுத்தவை. ஆதார், வங்கிப் புத்தகம் பொதுவானவை. சரியான பட்டியலுக்குத் திட்டத்தைத் திறக்கவும்."],
+aApply:["To apply for {0}: {1} Official website: {2}","{0} ಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಲು: {1} ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್: {2}","{0} के लिए आवेदन: {1} आधिकारिक वेबसाइट: {2}","{0} కు దరఖాస్తు చేయడానికి: {1} అధికారిక వెబ్‌సైట్: {2}","{0} க்கு விண்ணப்பிக்க: {1} அதிகாரப்பூர்வ இணையதளம்: {2}"],
+aBen:["{0}: {1} Please confirm the amount on the official website.","{0}: {1} தொகையை அಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","{0}: {1} राशि आधिकारिक वेबसाइट पर जाँच लें।","{0}: {1} మొత్తాన్ని అధికారిక వెబ్‌సైట్‌లో నిర్ధారించుకోండి.","{0}: {1} தொகையை அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யுங்கள்."],
+aWhat:["{0}: {1}","{0}: {1}","{0}: {1}","{0}: {1}","{0}: {1}"],
+aNoProf:["Please fill in your details on the Farmer or Student page first. Then I can check your eligibility.","ಮೊದಲು ರೈತ ಅಥವಾ ವಿದ್ಯಾರ್ಥಿ ಪುಟದಲ್ಲಿ ನಿಮ್ಮ ವಿವರ ಭರ್ತಿ ಮಾಡಿ. ನಂತರ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸುತ್ತೇನೆ.","पहले किसान या छात्र पेज पर अपनी जानकारी भरें। फिर मैं पात्रता जाँच सकता हूँ।","ముందుగా రైతు లేదా విద్యార్థి పేజీలో మీ వివరాలు నింపండి. తర్వాత అర్హత తనిఖీ చేస్తాను.","முதலில் விவசாயி அல்லது மாணவர் பக்கத்தில் உங்கள் விவரங்களை நிரப்புங்கள். பிறகு தகுதியைச் சரிபார்க்கிறேன்."],
+aEl:["{0}: {1}.","{0}: {1}.","{0}: {1}।","{0}: {1}.","{0}: {1}."],
+aEl1:["{0}: {1}","{0}: {1}","{0}: {1}","{0}: {1}","{0}: {1}"],
+aList:["Here are the schemes I found:","ನನಗೆ ಸಿಕ್ಕ ಯೋಜನೆಗಳು:","मुझे ये योजनाएँ मिलीं:","నాకు దొరికిన పథకాలు:","நான் கண்ட திட்டங்கள்:"],
+aDl:["{0}: no official last date is stored here. Please check the official website.","{0}: ಅಧಿಕೃತ ಕೊನೆಯ ದಿನಾಂಕ ಇಲ್ಲಿ ಇಲ್ಲ. ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ.","{0}: आधिकारिक अंतिम तिथि यहाँ नहीं है। कृपया आधिकारिक वेबसाइट देखें।","{0}: అధికారిక చివరి తేదీ ఇక్కడ లేదు. దయచేసి అధికారిక వెబ్‌సైట్ చూడండి.","{0}: அதிகாரப்பூர்வ கடைசி தேதி இங்கு இல்லை. அதிகாரப்பூர்வ இணையதளத்தைப் பாருங்கள்."],
+aDlOn:["{0}: this is an ongoing scheme with no fixed last date. Please confirm on the official website.","{0}: ಇದು ನಿಗದಿತ ಕೊನೆಯ ದಿನಾಂಕ ಇಲ್ಲದ ನಡೆಯುತ್ತಿರುವ ಯೋಜನೆ. ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","{0}: यह चालू योजना है, तय अंतिम तिथि नहीं। आधिकारिक वेबसाइट पर पुष्टि करें।","{0}: ఇది నిర్ణీత చివరి తేదీ లేని కొనసాగుతున్న పథకం. అధికారిక వెబ్‌సైట్‌లో నిర్ధారించండి.","{0}: இது நிர்ணயிக்கப்பட்ட கடைசி தேதி இல்லாத தொடரும் திட்டம். அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யுங்கள்."],
+aDlUser:["{0}: the last date you saved is {1}.","{0}: ನೀವು ಉಳಿಸಿದ ಕೊನೆಯ ದಿನಾಂಕ {1}.","{0}: आपकी सहेजी अंतिम तिथि {1} है।","{0}: మీరు సేవ్ చేసిన చివరి తేదీ {1}.","{0}: நீங்கள் சேமித்த கடைசி தேதி {1}."],
+aUnk:["I am not sure about that. I can help with eligibility, benefits, documents, deadlines and how to apply. For anything else, please check the official government website.","ಇದು ನನಗೆ ಖಚಿತವಿಲ್ಲ. ಅರ್ಹತೆ, ಲಾಭ, ದಾಖಲೆ, ಕೊನೆಯ ದಿನಾಂಕ, ಅರ್ಜಿ ವಿಧಾನದಲ್ಲಿ ಸಹಾಯ ಮಾಡಬಲ್ಲೆ. ಇತರೆ ವಿಷಯಕ್ಕೆ ಸರ್ಕಾರದ ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ.","इस बारे में मुझे पक्का नहीं पता। मैं पात्रता, लाभ, दस्तावेज़, अंतिम तिथि और आवेदन में मदद कर सकता हूँ। बाकी के लिए सरकारी आधिकारिक वेबसाइट देखें।","దీని గురించి నాకు ఖచ్చితంగా తెలియదు. అర్హత, ప్రయోజనాలు, పత్రాలు, చివరి తేదీ, దరఖాస్తు విధానంలో సహాయం చేయగలను. ఇతర విషయాలకు అధికారిక ప్రభుత్వ వెబ్‌సైట్ చూడండి.","இதைப் பற்றி எனக்கு உறுதியாகத் தெரியாது. தகுதி, பலன், ஆவணங்கள், கடைசி தேதி, விண்ணப்ப முறையில் உதவ முடியும். மற்றவற்றுக்கு அரசின் அதிகாரப்பூர்வ இணையதளத்தைப் பாருங்கள்."],
+ftNote:["This website is an information guide and is not an official government website. Always apply only through the official links shown on each scheme.","ಈ ವೆಬ್‌ಸೈಟ್ ಮಾಹಿತಿ ಮಾರ್ಗದರ್ಶಿ ಮಾತ್ರ, ಸರ್ಕಾರದ ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ಅಲ್ಲ. ಪ್ರತಿ ಯೋಜನೆಯಲ್ಲಿ ತೋರಿಸಿದ ಅಧಿಕೃತ ಲಿಂಕ್ ಮೂಲಕ ಮಾತ್ರ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.","यह वेबसाइट केवल जानकारी देने वाली गाइड है, सरकारी आधिकारिक वेबसाइट नहीं। हर योजना पर दिए आधिकारिक लिंक से ही आवेदन करें।","ఈ వెబ్‌సైట్ కేవలం సమాచార మార్గదర్శి, అధికారిక ప్రభుత్వ వెబ్‌సైట్ కాదు. ప్రతి పథకంలో చూపిన అధికారిక లింక్ ద్వారానే దరఖాస్తు చేయండి.","இந்த இணையதளம் தகவல் வழிகாட்டி மட்டுமே, அரசின் அதிகாரப்பூர்வ இணையதளம் அல்ல. ஒவ்வொரு திட்டத்திலும் உள்ள அதிகாரப்பூர்வ இணைப்பின் மூலமே விண்ணப்பியுங்கள்."],
+/* department names */
+d_agri:["Ministry of Agriculture & Farmers Welfare","ಕೃಷಿ ಮತ್ತು ರೈತ ಕಲ್ಯಾಣ ಸಚಿವಾಲಯ","कृषि एवं किसान कल्याण मंत्रालय","వ్యవసాయ & రైతు సంక్షేమ మంత్రిత్వ శాఖ","வேளாண்மை & விவசாயிகள் நலத்துறை அமைச்சகம்"],
+d_mnre:["Ministry of New and Renewable Energy","ನವೀಕರಿಸಬಹುದಾದ ಇಂಧನ ಸಚಿವಾಲಯ","नवीन एवं नवीकरणीय ऊर्जा मंत्रालय","నూతన & పునరుత్పాదక ఇంధన మంత్రిత్వ శాఖ","புதிய மற்றும் புதுப்பிக்கத்தக்க எரிசக்தி அமைச்சகம்"],
+d_jal:["Ministry of Jal Shakti / Agriculture","ಜಲಶಕ್ತಿ / ಕೃಷಿ ಸಚಿವಾಲಯ","जल शक्ति / कृषि मंत्रालय","జల శక్తి / వ్యవసాయ మంత్రిత్వ శాఖ","ஜல் சக்தி / வேளாண் அமைச்சகம்"],
+d_bank:["Ministry of Agriculture and banks","ಕೃಷಿ ಸಚಿವಾಲಯ ಮತ್ತು ಬ್ಯಾಂಕ್‌ಗಳು","कृषि मंत्रालय और बैंक","వ్యవసాయ మంత్రిత్వ శాఖ & బ్యాంకులు","வேளாண் அமைச்சகம் மற்றும் வங்கிகள்"],
+d_edu:["Ministry of Education","ಶಿಕ್ಷಣ ಸಚಿವಾಲಯ","शिक्षा मंत्रालय","విద్యా మంత్రిత్వ శాఖ","கல்வி அமைச்சகம்"],
+d_social:["Ministry of Social Justice & Empowerment","ಸಾಮಾಜಿಕ ನ್ಯಾಯ ಮತ್ತು ಸಬಲೀಕರಣ ಸಚಿವಾಲಯ","सामाजिक न्याय एवं अधिकारिता मंत्रालय","సామాజిక న్యాయ & సాధికారత మంత్రిత్వ శాఖ","சமூகநீதி & அதிகாரமளித்தல் அமைச்சகம்"],
+d_minor:["Ministry of Minority Affairs","ಅಲ್ಪಸಂಖ್ಯಾತ ವ್ಯವಹಾರಗಳ ಸಚಿವಾಲಯ","अल्पसंख्यक कार्य मंत्रालय","మైనారిటీ వ్యవహారాల మంత్రిత్వ శాఖ","சிறுபான்மையினர் நல அமைச்சகம்"],
+d_aicte:["AICTE (Ministry of Education)","AICTE (ಶಿಕ್ಷಣ ಸಚಿವಾಲಯ)","AICTE (शिक्षा मंत्रालय)","AICTE (విద్యా మంత్రిత్వ శాఖ)","AICTE (கல்வி அமைச்சகம்)"],
+d_ka:["Government of Karnataka","ಕರ್ನಾಟಕ ಸರ್ಕಾರ","कर्नाटक सरकार","కర్ణాటక ప్రభుత్వం","கர்நாடக அரசு"],
+/* rule sentences */
+r_owner:["The farm land should be in your name.","ಕೃಷಿ ಭೂಮಿ ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿರಬೇಕು.","खेती की ज़मीन आपके नाम पर होनी चाहिए।","సాగు భూమి మీ పేరున ఉండాలి.","விவசாய நிலம் உங்கள் பெயரில் இருக்க வேண்டும்."],
+r_land:["You should farm land: your own, or taken on rent or lease.","ನೀವು ಭೂಮಿಯಲ್ಲಿ ಕೃಷಿ ಮಾಡಬೇಕು: ನಿಮ್ಮದು ಅಥವಾ ಬಾಡಿಗೆ/ಗುತ್ತಿಗೆಯದು.","आप ज़मीन पर खेती करते हों: अपनी, या किराये/पट्टे की।","మీరు భూమిలో సాగు చేయాలి: మీ సొంతం లేదా కౌలు/లీజు భూమి.","நீங்கள் நிலத்தில் விவசாயம் செய்ய வேண்டும்: சொந்தம் அல்லது குத்தகை/வாடகை."],
+r_kcc:["You should farm your own or rented land, or rear animals or fish.","ನೀವು ಸ್ವಂತ ಅಥವಾ ಬಾಡಿಗೆ ಭೂಮಿಯಲ್ಲಿ ಕೃಷಿ ಮಾಡಬೇಕು, ಅಥವಾ ಜಾನುವಾರು/ಮೀನು ಸಾಕಬೇಕು.","आप अपनी या किराये की ज़मीन पर खेती करते हों, या पशु/मछली पालते हों।","మీరు సొంత లేదా కౌలు భూమిలో సాగు చేయాలి, లేదా పశువులు/చేపలు పెంచాలి.","நீங்கள் சொந்த அல்லது வாடகை நிலத்தில் விவசாயம் செய்ய வேண்டும், அல்லது கால்நடை/மீன் வளர்க்க வேண்டும்."],
+r_notax:["No one in your family should pay income tax.","ನಿಮ್ಮ ಕುಟುಂಬದಲ್ಲಿ ಯಾರೂ ಆದಾಯ ತೆರಿಗೆ ಪಾವತಿಸಬಾರದು.","आपके परिवार में कोई आयकर न देता हो।","మీ కుటుంబంలో ఎవరూ ఆదాయపు పన్ను చెల్లించకూడదు.","உங்கள் குடும்பத்தில் யாரும் வருமான வரி செலுத்தக்கூடாது."],
+r_crop:["You should grow food crops, oilseeds, fruits, vegetables or cash crops.","ನೀವು ಆಹಾರ ಬೆಳೆ, ಎಣ್ಣೆಬೀಜ, ಹಣ್ಣು, ತರಕಾರಿ ಅಥವಾ ವಾಣಿಜ್ಯ ಬೆಳೆ ಬೆಳೆಯಬೇಕು.","आप अनाज, तिलहन, फल, सब्ज़ी या नकदी फसलें उगाते हों।","మీరు ఆహార పంటలు, నూనె గింజలు, పండ్లు, కూరగాయలు లేదా వాణిజ్య పంటలు పండించాలి.","நீங்கள் உணவுப் பயிர், எண்ணெய் வித்து, பழம், காய்கறி அல்லது பணப்பயிர் பயிரிட வேண்டும்."],
+r_age:["Your age should be {0} to {1} years.","ನಿಮ್ಮ ವಯಸ್ಸು {0} ರಿಂದ {1} ವರ್ಷದ ನಡುವೆ ಇರಬೇಕು.","आपकी आयु {0} से {1} वर्ष के बीच हो।","మీ వయస్సు {0} నుండి {1} సంవత్సరాల మధ్య ఉండాలి.","உங்கள் வயது {0} முதல் {1} ஆண்டுகளுக்குள் இருக்க வேண்டும்."],
+r_area:["Your land should be up to {0} hectares.","ನಿಮ್ಮ ಭೂಮಿ {0} ಹೆಕ್ಟೇರ್‌ವರೆಗೆ ಇರಬೇಕು.","आपकी ज़मीन {0} हेक्टेयर तक हो।","మీ భూమి {0} హెక్టార్ల వరకు ఉండాలి.","உங்கள் நிலம் {0} ஹெக்டேர் வரை இருக்க வேண்டும்."],
+r_state:["You should be a resident of {0}.","ನೀವು {0} ನಿವಾಸಿ ಆಗಿರಬೇಕು.","आप {0} के निवासी हों।","మీరు {0} నివాసి అయి ఉండాలి.","நீங்கள் {0} மாநிலத்தைச் சேர்ந்தவராக இருக்க வேண்டும்."],
+r_cat:["You should belong to the {0} category.","ನೀವು {0} ವರ್ಗಕ್ಕೆ ಸೇರಿರಬೇಕು.","आप {0} श्रेणी से हों।","మీరు {0} వర్గానికి చెందినవారై ఉండాలి.","நீங்கள் {0} பிரிவைச் சேர்ந்தவராக இருக்க வேண்டும்."],
+r_level:["You should be studying in: {0}.","ನೀವು ಇದರಲ್ಲಿ ಓದುತ್ತಿರಬೇಕು: {0}.","आप इसमें पढ़ रहे हों: {0}।","మీరు ఇందులో చదువుతూ ఉండాలి: {0}.","நீங்கள் இதில் படிக்க வேண்டும்: {0}."],
+r_ctype:["Your course should be a technical course (like engineering, pharmacy or architecture).","ನಿಮ್ಮ ಕೋರ್ಸ್ ತಾಂತ್ರಿಕ ಕೋರ್ಸ್ ಆಗಿರಬೇಕು (ಎಂಜಿನಿಯರಿಂಗ್, ಫಾರ್ಮಸಿ, ವಾಸ್ತುಶಿಲ್ಪ).","आपका कोर्स तकनीकी हो (जैसे इंजीनियरिंग, फार्मेसी, आर्किटेक्चर)।","మీ కోర్సు సాంకేతిక కోర్సు అయి ఉండాలి (ఇంజనీరింగ్, ఫార్మసీ, ఆర్కిటెక్చర్).","உங்கள் படிப்பு தொழில்நுட்பப் படிப்பாக இருக்க வேண்டும் (பொறியியல், மருந்தியல், கட்டடக்கலை)."],
+r_income:["Family income should be up to ₹{0} a year.","ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ ₹{0} ವರೆಗೆ ಇರಬೇಕು.","परिवार की सालाना आय ₹{0} तक हो।","కుటుంబ వార్షిక ఆదాయం ₹{0} వరకు ఉండాలి.","குடும்ப ஆண்டு வருமானம் ₹{0} வரை இருக்க வேண்டும்."],
+r_marks:["You should have at least {0}% marks in your last exam.","ನಿಮ್ಮ ಕೊನೆಯ ಪರೀಕ್ಷೆಯಲ್ಲಿ ಕನಿಷ್ಠ {0}% ಅಂಕ ಇರಬೇಕು.","पिछली परीक्षा में कम से कम {0}% अंक हों।","చివరి పరీక్షలో కనీసం {0}% మార్కులు ఉండాలి.","கடைசித் தேர்வில் குறைந்தது {0}% மதிப்பெண் இருக்க வேண்டும்."],
+r_girl:["This scheme is for girl students.","ಈ ಯೋಜನೆ ಹೆಣ್ಣು ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ.","यह योजना छात्राओं के लिए है।","ఈ పథకం బాలికా విద్యార్థుల కోసం.","இந்தத் திட்டம் மாணவிகளுக்கானது."],
+r_dis:["You should have a disability of 40% or more.","ನಿಮಗೆ 40% ಅಥವಾ ಹೆಚ್ಚು ಅಂಗವೈಕಲ್ಯ ಇರಬೇಕು.","आपकी दिव्यांगता 40% या अधिक हो।","మీకు 40% లేదా అంతకంటే ఎక్కువ వైకల్యం ఉండాలి.","உங்களுக்கு 40% அல்லது அதற்கு மேல் மாற்றுத்திறன் இருக்க வேண்டும்."],
+r_min:["You should belong to a notified minority community (Muslim, Christian, Sikh, Buddhist, Jain or Parsi).","ನೀವು ಅಧಿಸೂಚಿತ ಅಲ್ಪಸಂಖ್ಯಾತ ಸಮುದಾಯಕ್ಕೆ ಸೇರಿರಬೇಕು (ಮುಸ್ಲಿಂ, ಕ್ರೈಸ್ತ, ಸಿಖ್, ಬೌದ್ಧ, ಜೈನ, ಪಾರ್ಸಿ).","आप अधिसूचित अल्पसंख्यक समुदाय (मुस्लिम, ईसाई, सिख, बौद्ध, जैन, पारसी) से हों।","మీరు నోటిఫై చేసిన మైనారిటీ వర్గానికి (ముస్లిం, క్రైస్తవ, సిక్కు, బౌద్ధ, జైన, పార్సీ) చెందాలి.","நீங்கள் அறிவிக்கப்பட்ட சிறுபான்மை சமூகத்தைச் (முஸ்லிம், கிறிஸ்தவர், சீக்கியர், பௌத்தர், சமணர், பார்சி) சேர்ந்தவராக இருக்க வேண்டும்."],
+/* conditions to confirm */
+c_pmk:["You should not be a government employee, a pensioner with a high pension, a professional such as a doctor or lawyer, or hold a high public post. See the full list on the official website.","ನೀವು ಸರ್ಕಾರಿ ನೌಕರ, ಹೆಚ್ಚಿನ ಪಿಂಚಣಿ ಪಡೆಯುವವರು, ವೈದ್ಯ/ವಕೀಲರಂತಹ ವೃತ್ತಿಪರರು ಅಥವಾ ಉನ್ನತ ಸಾರ್ವಜನಿಕ ಹುದ್ದೆಯವರು ಆಗಿರಬಾರದು. ಪೂರ್ಣ ಪಟ್ಟಿ ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿದೆ.","आप सरकारी कर्मचारी, ऊँची पेंशन वाले, डॉक्टर/वकील जैसे पेशेवर या उच्च पद पर न हों। पूरी सूची आधिकारिक वेबसाइट पर देखें।","మీరు ప్రభుత్వ ఉద్యోగి, అధిక పెన్షన్ పొందేవారు, డాక్టర్/లాయర్ వంటి వృత్తి నిపుణులు లేదా ఉన్నత పదవిలో ఉన్నవారు కాకూడదు. పూర్తి జాబితా అధికారిక వెబ్‌సైట్‌లో ఉంది.","நீங்கள் அரசு ஊழியர், அதிக ஓய்வூதியம் பெறுபவர், மருத்துவர்/வழக்கறிஞர் போன்ற தொழில்முறையாளர் அல்லது உயர் பதவியில் இருப்பவராக இருக்கக்கூடாது. முழுப் பட்டியல் அதிகாரப்பூர்வ இணையதளத்தில் உள்ளது."],
+c_crop:["The crop must be on the notified list for your area and season. Last dates are different for each season.","ಬೆಳೆ ನಿಮ್ಮ ಪ್ರದೇಶ ಮತ್ತು ಹಂಗಾಮಿನ ಅಧಿಸೂಚಿತ ಪಟ್ಟಿಯಲ್ಲಿರಬೇಕು. ಪ್ರತಿ ಹಂಗಾಮಿಗೆ ಕೊನೆಯ ದಿನಾಂಕ ಬೇರೆ.","फसल आपके क्षेत्र और मौसम की अधिसूचित सूची में हो। हर मौसम की अंतिम तिथि अलग होती है।","పంట మీ ప్రాంతం, సీజన్‌కు నోటిఫై చేసిన జాబితాలో ఉండాలి. ప్రతి సీజన్‌కు చివరి తేదీ వేరు.","பயிர் உங்கள் பகுதி மற்றும் பருவத்தின் அறிவிக்கப்பட்ட பட்டியலில் இருக்க வேண்டும். ஒவ்வொரு பருவத்துக்கும் கடைசி தேதி வேறு."],
+c_kcc:["The bank decides the loan amount after checking your land and papers.","ನಿಮ್ಮ ಭೂಮಿ ಮತ್ತು ದಾಖಲೆ ಪರಿಶೀಲಿಸಿ ಬ್ಯಾಂಕ್ ಸಾಲದ ಮೊತ್ತ ನಿರ್ಧರಿಸುತ್ತದೆ.","आपकी ज़मीन और कागज़ देखकर बैंक ऋण की राशि तय करता है।","మీ భూమి, పత్రాలను చూసి బ్యాంక్ రుణ మొత్తాన్ని నిర్ణయిస్తుంది.","உங்கள் நிலம் மற்றும் ஆவணங்களைப் பார்த்து வங்கி கடன் தொகையை முடிவு செய்யும்."],
+c_pen:["You should not be covered by other pension schemes such as NPS, ESIC or EPFO.","ನೀವು NPS, ESIC ಅಥವಾ EPFO ನಂತಹ ಇತರ ಪಿಂಚಣಿ ಯೋಜನೆಗಳ ವ್ಯಾಪ್ತಿಯಲ್ಲಿ ಇರಬಾರದು.","आप NPS, ESIC या EPFO जैसी अन्य पेंशन योजनाओं में न हों।","మీరు NPS, ESIC లేదా EPFO వంటి ఇతర పెన్షన్ పథకాల పరిధిలో ఉండకూడదు.","நீங்கள் NPS, ESIC அல்லது EPFO போன்ற பிற ஓய்வூதியத் திட்டங்களில் இருக்கக்கூடாது."],
+c_state:["This scheme is run with your state. Whether you can get it, and how much, depends on your state.","ಈ ಯೋಜನೆ ನಿಮ್ಮ ರಾಜ್ಯದ ಮೂಲಕ ನಡೆಯುತ್ತದೆ. ಸಿಗುತ್ತದೆಯೇ ಮತ್ತು ಎಷ್ಟು ಎಂಬುದು ರಾಜ್ಯವನ್ನು ಅವಲಂಬಿಸಿದೆ.","यह योजना आपके राज्य के साथ चलती है। मिलेगी या नहीं और कितनी, यह राज्य पर निर्भर है।","ఈ పథకం మీ రాష్ట్రం ద్వారా అమలవుతుంది. అందుతుందా, ఎంత అనేది రాష్ట్రంపై ఆధారపడి ఉంటుంది.","இந்தத் திட்டம் உங்கள் மாநிலத்தின் மூலம் செயல்படுகிறது. கிடைக்குமா, எவ்வளவு என்பது மாநிலத்தைப் பொறுத்தது."],
+c_top20:["You should be in the top 20% of your Class 12 board exam in your stream.","ನೀವು 12ನೇ ತರಗತಿ ಬೋರ್ಡ್ ಪರೀಕ್ಷೆಯಲ್ಲಿ ನಿಮ್ಮ ವಿಭಾಗದಲ್ಲಿ ಮೊದಲ 20% ರಲ್ಲಿರಬೇಕು.","आप कक्षा 12 बोर्ड परीक्षा में अपनी स्ट्रीम में शीर्ष 20% में हों।","మీరు 12వ తరగతి బోర్డు పరీక్షలో మీ స్ట్రీమ్‌లో టాప్ 20%లో ఉండాలి.","நீங்கள் 12ஆம் வகுப்புத் தேர்வில் உங்கள் பிரிவில் முதல் 20%க்குள் இருக்க வேண்டும்."],
+c_other:["Usually you cannot get another scholarship for the same course. Check the rules.","ಸಾಮಾನ್ಯವಾಗಿ ಅದೇ ಕೋರ್ಸ್‌ಗೆ ಇನ್ನೊಂದು ವಿದ್ಯಾರ್ಥಿವೇತನ ಪಡೆಯಲಾಗದು. ನಿಯಮ ನೋಡಿ.","आम तौर पर एक ही कोर्स के लिए दूसरी छात्रवृत्ति नहीं मिलती। नियम देखें।","సాధారణంగా అదే కోర్సుకు మరో ఉపకార వేతనం పొందలేరు. నియమాలు చూడండి.","பொதுவாக அதே படிப்புக்கு மற்றொரு உதவித்தொகை பெற முடியாது. விதிகளைப் பாருங்கள்."],
+c_inst:["Your school or college must be recognised. Your institute also checks your application.","ನಿಮ್ಮ ಶಾಲೆ/ಕಾಲೇಜು ಮಾನ್ಯತೆ ಪಡೆದಿರಬೇಕು. ನಿಮ್ಮ ಸಂಸ್ಥೆಯೂ ಅರ್ಜಿ ಪರಿಶೀಲಿಸುತ್ತದೆ.","आपका स्कूल/कॉलेज मान्यता प्राप्त हो। आपकी संस्था भी आवेदन की जाँच करती है।","మీ పాఠశాల/కళాశాల గుర్తింపు పొందినదై ఉండాలి. మీ సంస్థ కూడా దరఖాస్తును తనిఖీ చేస్తుంది.","உங்கள் பள்ளி/கல்லூரி அங்கீகாரம் பெற்றதாக இருக்க வேண்டும். உங்கள் நிறுவனமும் விண்ணப்பத்தைச் சரிபார்க்கும்."],
+c_aicte:["Your college and course must be approved by AICTE.","ನಿಮ್ಮ ಕಾಲೇಜು ಮತ್ತು ಕೋರ್ಸ್ AICTE ಅನುಮೋದಿತವಾಗಿರಬೇಕು.","आपका कॉलेज और कोर्स AICTE से मान्य हो।","మీ కళాశాల, కోర్సు AICTE ఆమోదం పొందినవై ఉండాలి.","உங்கள் கல்லூரி, படிப்பு AICTE அங்கீகாரம் பெற்றதாக இருக்க வேண்டும்."],
+c_two:["Only up to two girls in a family can get this scholarship.","ಒಂದು ಕುಟುಂಬದಲ್ಲಿ ಗರಿಷ್ಠ ಇಬ್ಬರು ಹೆಣ್ಣುಮಕ್ಕಳಿಗೆ ಮಾತ್ರ ಈ ವಿದ್ಯಾರ್ಥಿವೇತನ ಸಿಗುತ್ತದೆ.","एक परिवार की अधिकतम दो बेटियों को ही यह छात्रवृत्ति मिल सकती है।","ఒక కుటుంబంలో గరిష్ఠంగా ఇద్దరు బాలికలకు మాత్రమే ఈ ఉపకార వేతనం వస్తుంది.","ஒரு குடும்பத்தில் அதிகபட்சம் இரண்டு பெண்களுக்கு மட்டுமே இந்த உதவித்தொகை கிடைக்கும்."],
+c_nm:["You must be selected through the state-level exam. Study should be in a government or government-aided school.","ನೀವು ರಾಜ್ಯ ಮಟ್ಟದ ಪರೀಕ್ಷೆಯ ಮೂಲಕ ಆಯ್ಕೆಯಾಗಿರಬೇಕು. ಸರ್ಕಾರಿ ಅಥವಾ ಅನುದಾನಿತ ಶಾಲೆಯಲ್ಲಿ ಓದಬೇಕು.","आप राज्य स्तरीय परीक्षा से चयनित हों। पढ़ाई सरकारी या सरकारी सहायता प्राप्त स्कूल में हो।","మీరు రాష్ట్ర స్థాయి పరీక్ష ద్వారా ఎంపిక కావాలి. ప్రభుత్వ లేదా ప్రభుత్వ సహాయ పాఠశాలలో చదవాలి.","நீங்கள் மாநில அளவிலான தேர்வின் மூலம் தேர்வாக வேண்டும். அரசு அல்லது அரசு உதவி பெறும் பள்ளியில் படிக்க வேண்டும்."],
+c_ssp:["Each scholarship on the portal has its own rules for category, course and income. Check the portal for yours.","ಪೋರ್ಟಲ್‌ನ ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿವೇತನಕ್ಕೆ ವರ್ಗ, ಕೋರ್ಸ್, ಆದಾಯದ ಬಗ್ಗೆ ಬೇರೆ ನಿಯಮಗಳಿವೆ. ನಿಮ್ಮದನ್ನು ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ನೋಡಿ.","पोर्टल की हर छात्रवृत्ति के श्रेणी, कोर्स और आय के अलग नियम हैं। अपनी योजना पोर्टल पर देखें।","పోర్టల్‌లోని ప్రతి ఉపకార వేతనానికి వర్గం, కోర్సు, ఆదాయంపై వేర్వేరు నియమాలు ఉన్నాయి. మీది పోర్టల్‌లో చూడండి.","போர்ட்டலில் உள்ள ஒவ்வொரு உதவித்தொகைக்கும் பிரிவு, படிப்பு, வருமானம் குறித்த தனி விதிகள் உள்ளன. உங்களுடையதை போர்ட்டலில் பாருங்கள்."],
+/* steps */
+sv:["Open the official website: {0}","ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ: {0}","आधिकारिक वेबसाइट खोलें: {0}","అధికారిక వెబ్‌సైట్ తెరవండి: {0}","அதிகாரப்பூர்வ இணையதளத்தைத் திறக்கவும்: {0}"],
+sreg:["Register or log in with your Aadhaar and mobile number.","ಆಧಾರ್ ಮತ್ತು ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯಿಂದ ನೋಂದಣಿ ಮಾಡಿ ಅಥವಾ ಲಾಗಿನ್ ಆಗಿ.","आधार और मोबाइल नंबर से रजिस्टर या लॉगिन करें।","ఆధార్, మొబైల్ నంబర్‌తో నమోదు చేయండి లేదా లాగిన్ అవ్వండి.","ஆதார் மற்றும் மொபைல் எண்ணுடன் பதிவு செய்யுங்கள் அல்லது உள்நுழையுங்கள்."],
+sfill:["Fill in the form with correct details.","ಸರಿಯಾದ ವಿವರಗಳೊಂದಿಗೆ ಫಾರ್ಮ್ ಭರ್ತಿ ಮಾಡಿ.","फ़ॉर्म में सही जानकारी भरें।","ఫారమ్‌ను సరైన వివరాలతో నింపండి.","படிவத்தைச் சரியான விவரங்களுடன் நிரப்புங்கள்."],
+sup:["Upload the documents from the checklist.","ಪರಿಶೀಲನಾ ಪಟ್ಟಿಯ ದಾಖಲೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.","चेकलिस्ट के दस्तावेज़ अपलोड करें।","చెక్‌లిస్ట్‌లోని పత్రాలను అప్‌లోడ్ చేయండి.","பட்டியலில் உள்ள ஆவணங்களைப் பதிவேற்றுங்கள்."],
+ssub:["Submit and save your application number.","ಸಲ್ಲಿಸಿ ಮತ್ತು ಅರ್ಜಿ ಸಂಖ್ಯೆ ಉಳಿಸಿಕೊಳ್ಳಿ.","जमा करें और आवेदन संख्या सुरक्षित रखें।","సమర్పించి దరఖాస్తు నంబర్‌ను భద్రపరచుకోండి.","சமர்ப்பித்து விண்ணப்ப எண்ணைச் சேமித்து வைக்கவும்."],
+strack:["Check your application status on the website.","ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಅರ್ಜಿ ಸ್ಥಿತಿ ನೋಡಿ.","वेबसाइट पर आवेदन की स्थिति देखें।","వెబ్‌సైట్‌లో దరఖాస్తు స్థితిని చూడండి.","இணையதளத்தில் விண்ணப்ப நிலையைப் பாருங்கள்."],
+sekyc:["Complete e-KYC (identity check using Aadhaar) if the website asks.","ವೆಬ್‌ಸೈಟ್ ಕೇಳಿದರೆ e-KYC (ಆಧಾರ್ ಮೂಲಕ ಗುರುತು ಪರಿಶೀಲನೆ) ಪೂರ್ಣಗೊಳಿಸಿ.","वेबसाइट कहे तो e-KYC (आधार से पहचान जाँच) पूरा करें।","వెబ్‌సైట్ అడిగితే e-KYC (ఆధార్‌తో గుర్తింపు తనిఖీ) పూర్తి చేయండి.","இணையதளம் கேட்டால் e-KYC (ஆதார் மூலம் அடையாளச் சரிபார்ப்பு) முடியுங்கள்."],
+scsc:["You can also take help at a Common Service Centre (CSC).","ಸಾಮಾನ್ಯ ಸೇವಾ ಕೇಂದ್ರದಲ್ಲಿ (CSC) ಸಹ ಸಹಾಯ ಪಡೆಯಬಹುದು.","आप कॉमन सर्विस सेंटर (CSC) से भी मदद ले सकते हैं।","కామన్ సర్వీస్ సెంటర్ (CSC)లో కూడా సహాయం పొందవచ్చు.","பொது சேவை மையத்திலும் (CSC) உதவி பெறலாம்."],
+sbank:["Visit your bank branch and ask for the application.","ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಶಾಖೆಗೆ ಹೋಗಿ ಅರ್ಜಿ ಕೇಳಿ.","अपनी बैंक शाखा में जाकर आवेदन माँगें।","మీ బ్యాంక్ శాఖకు వెళ్లి దరఖాస్తు అడగండి.","உங்கள் வங்கிக் கிளைக்குச் சென்று விண்ணப்பம் கேளுங்கள்."],
+soff:["Visit your local agriculture or horticulture office and ask how to apply in your state.","ನಿಮ್ಮ ಸ್ಥಳೀಯ ಕೃಷಿ/ತೋಟಗಾರಿಕೆ ಕಚೇರಿಗೆ ಹೋಗಿ ನಿಮ್ಮ ರಾಜ್ಯದಲ್ಲಿ ಹೇಗೆ ಅರ್ಜಿ ಹಾಕುವುದೆಂದು ಕೇಳಿ.","अपने स्थानीय कृषि/बागवानी कार्यालय जाकर पूछें कि आपके राज्य में आवेदन कैसे करें।","మీ స్థానిక వ్యవసాయ/ఉద్యానవన కార్యాలయానికి వెళ్లి మీ రాష్ట్రంలో ఎలా దరఖాస్తు చేయాలో అడగండి.","உங்கள் உள்ளூர் வேளாண்/தோட்டக்கலை அலுவலகத்தில் உங்கள் மாநிலத்தில் எப்படி விண்ணப்பிப்பது என்று கேளுங்கள்."],
+stech:["Dates and forms can differ by state or year. Confirm on the official website.","ದಿನಾಂಕ ಮತ್ತು ಫಾರ್ಮ್ ರಾಜ್ಯ ಅಥವಾ ವರ್ಷಕ್ಕೆ ತಕ್ಕಂತೆ ಬದಲಾಗಬಹುದು. ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","तारीख और फ़ॉर्म राज्य या वर्ष के अनुसार बदल सकते हैं। आधिकारिक वेबसाइट पर पुष्टि करें।","తేదీలు, ఫారమ్‌లు రాష్ట్రం లేదా సంవత్సరాన్ని బట్టి మారవచ్చు. అధికారిక వెబ్‌సైట్‌లో నిర్ధారించండి.","தேதிகள், படிவங்கள் மாநிலம் அல்லது ஆண்டுக்கு ஏற்ப மாறலாம். அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யுங்கள்."],
+/* glossary */
+g_subsidy:["Subsidy = money the government pays to lower your cost.","ಸಹಾಯಧನ = ನಿಮ್ಮ ವೆಚ್ಚ ಕಡಿಮೆ ಮಾಡಲು ಸರ್ಕಾರ ನೀಡುವ ಹಣ.","सब्सिडी = आपका खर्च घटाने के लिए सरकार जो पैसा देती है।","సబ్సిడీ = మీ ఖర్చు తగ్గించడానికి ప్రభుత్వం ఇచ్చే డబ్బు.","மானியம் = உங்கள் செலவைக் குறைக்க அரசு தரும் பணம்."],
+g_premium:["Premium = the fee you pay for insurance.","ಪ್ರೀಮಿಯಂ = ವಿಮೆಗಾಗಿ ನೀವು ಪಾವತಿಸುವ ಶುಲ್ಕ.","प्रीमियम = बीमा के लिए आप जो शुल्क देते हैं।","ప్రీమియం = బీమా కోసం మీరు చెల్లించే రుసుము.","பிரீமியம் = காப்பீட்டுக்காக நீங்கள் செலுத்தும் கட்டணம்."],
+g_season:["Kharif = crops sown in monsoon (about June to October). Rabi = crops sown in winter (about October to March).","ಖಾರಿಫ್ = ಮುಂಗಾರು ಬೆಳೆ (ಜೂನ್–ಅಕ್ಟೋಬರ್). ರಬಿ = ಚಳಿಗಾಲದ ಬೆಳೆ (ಅಕ್ಟೋಬರ್–ಮಾರ್ಚ್).","खरीफ = मानसून में बोई फसल (लगभग जून–अक्टूबर)। रबी = सर्दी में बोई फसल (लगभग अक्टूबर–मार्च)।","ఖరీఫ్ = వర్షాకాలంలో వేసే పంటలు (జూన్–అక్టోబర్). రబీ = శీతాకాలంలో వేసే పంటలు (అక్టోబర్–మార్చి).","கரீஃப் = பருவமழையில் விதைக்கும் பயிர் (ஜூன்–அக்டோபர்). ரபி = குளிர்காலப் பயிர் (அக்டோபர்–மார்ச்)."],
+g_dbt:["Direct benefit transfer = money sent straight to your bank account.","ನೇರ ಲಾಭ ವರ್ಗಾವಣೆ = ಹಣ ನೇರವಾಗಿ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಬರುತ್ತದೆ.","प्रत्यक्ष लाभ अंतरण = पैसा सीधे आपके बैंक खाते में आता है।","ప్రత్యక్ష ప్రయోజన బదిలీ = డబ్బు నేరుగా మీ బ్యాంక్ ఖాతాకు వస్తుంది.","நேரடிப் பலன் பரிமாற்றம் = பணம் நேரடியாக உங்கள் வங்கிக் கணக்கில் வரும்."],
+g_post:["Post-matric = studies after Class 10.","ಪೋಸ್ಟ್-ಮೆಟ್ರಿಕ್ = 10ನೇ ತರಗತಿಯ ನಂತರದ ಓದು.","पोस्ट-मैट्रिक = कक्षा 10 के बाद की पढ़ाई।","పోస్ట్-మెట్రిక్ = 10వ తరగతి తర్వాత చదువు.","போஸ்ட்-மெட்ரிக் = 10ஆம் வகுப்புக்குப் பிந்தைய படிப்பு."],
+/* documents */
+dc_aadhaar:["Aadhaar Card","ಆಧಾರ್ ಕಾರ್ಡ್","आधार कार्ड","ఆధార్ కార్డు","ஆதார் அட்டை"],
+dw_aadhaar:["Used to confirm your identity.","ನಿಮ್ಮ ಗುರುತನ್ನು ದೃಢೀಕರಿಸಲು ಬಳಸಲಾಗುತ್ತದೆ.","आपकी पहचान की पुष्टि के लिए।","మీ గుర్తింపును నిర్ధారించడానికి.","உங்கள் அடையாளத்தை உறுதிசெய்ய."],
+dg_aadhaar:["UIDAI (uidai.gov.in) or an Aadhaar centre.","UIDAI (uidai.gov.in) ಅಥವಾ ಆಧಾರ್ ಕೇಂದ್ರ.","UIDAI (uidai.gov.in) या आधार केंद्र।","UIDAI (uidai.gov.in) లేదా ఆధార్ కేంద్రం.","UIDAI (uidai.gov.in) அல்லது ஆதார் மையம்."],
+dc_income:["Income Certificate","ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ","आय प्रमाण पत्र","ఆదాయ ధృవీకరణ పత్రం","வருமானச் சான்றிதழ்"],
+dw_income:["Shows your family's yearly income.","ನಿಮ್ಮ ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯವನ್ನು ತೋರಿಸುತ್ತದೆ.","आपके परिवार की सालाना आय दिखाता है।","మీ కుటుంబ వార్షిక ఆదాయాన్ని చూపిస్తుంది.","உங்கள் குடும்ப ஆண்டு வருமானத்தைக் காட்டுகிறது."],
+dg_income:["Revenue office (Tahsildar) of your state.","ನಿಮ್ಮ ರಾಜ್ಯದ ಕಂದಾಯ ಕಚೇರಿ (ತಹಶೀಲ್ದಾರ್).","आपके राज्य का राजस्व कार्यालय (तहसीलदार)।","మీ రాష్ట్ర రెవెన్యూ కార్యాలయం (తహసీల్దార్).","உங்கள் மாநில வருவாய் அலுவலகம் (தாசில்தார்)."],
+dc_caste:["Caste Certificate","ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ","जाति प्रमाण पत्र","కుల ధృవీకరణ పత్రం","சாதிச் சான்றிதழ்"],
+dw_caste:["Shows your category. Needed only if the scheme asks for category proof.","ನಿಮ್ಮ ವರ್ಗವನ್ನು ತೋರಿಸುತ್ತದೆ. ಯೋಜನೆ ವರ್ಗದ ಪುರಾವೆ ಕೇಳಿದರೆ ಮಾತ್ರ ಬೇಕು.","आपकी श्रेणी दिखाता है। केवल तब चाहिए जब योजना श्रेणी का प्रमाण माँगे।","మీ వర్గాన్ని చూపిస్తుంది. పథకం వర్గ ధృవీకరణ అడిగితేనే అవసరం.","உங்கள் பிரிவைக் காட்டுகிறது. திட்டம் பிரிவுச் சான்று கேட்டால் மட்டும் தேவை."],
+dg_caste:["Revenue office (Tahsildar) of your state.","ನಿಮ್ಮ ರಾಜ್ಯದ ಕಂದಾಯ ಕಚೇರಿ (ತಹಶೀಲ್ದಾರ್).","आपके राज्य का राजस्व कार्यालय (तहसीलदार)।","మీ రాష్ట్ర రెవెన్యూ కార్యాలయం (తహసీల్దార్).","உங்கள் மாநில வருவாய் அலுவலகம் (தாசில்தார்)."],
+dc_bank:["Bank Passbook","ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್","बैंक पासबुक","బ్యాంక్ పాస్‌బుక్","வங்கிப் புத்தகம்"],
+dw_bank:["Helps verify your bank account details. Money is sent to this account.","ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿವರ ಪರಿಶೀಲಿಸಲು. ಹಣ ಈ ಖಾತೆಗೆ ಬರುತ್ತದೆ.","आपके बैंक खाते की जानकारी जाँचने के लिए। पैसा इसी खाते में आता है।","మీ బ్యాంక్ ఖాతా వివరాలను ధృవీకరించడానికి. డబ్బు ఈ ఖాతాకు వస్తుంది.","உங்கள் வங்கிக் கணக்கு விவரங்களைச் சரிபார்க்க. பணம் இந்தக் கணக்கிற்கு வரும்."],
+dg_bank:["Your bank branch.","ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಶಾಖೆ.","आपकी बैंक शाखा।","మీ బ్యాంక్ శాఖ.","உங்கள் வங்கிக் கிளை."],
+dc_land:["Land Record","ಭೂ ದಾಖಲೆ (ಪಹಣಿ/RTC)","भूमि रिकॉर्ड (खतौनी/पहाणी)","భూమి రికార్డు (పహాణీ)","நில ஆவணம் (பட்டா/சிட்டா)"],
+dw_land:["Shows that the land is in your name.","ಭೂಮಿ ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ.","दिखाता है कि ज़मीन आपके नाम पर है।","భూమి మీ పేరున ఉందని చూపిస్తుంది.","நிலம் உங்கள் பெயரில் உள்ளது என்பதைக் காட்டுகிறது."],
+dg_land:["State land records office or portal (in Karnataka: Bhoomi).","ರಾಜ್ಯದ ಭೂ ದಾಖಲೆ ಕಚೇರಿ ಅಥವಾ ಪೋರ್ಟಲ್ (ಕರ್ನಾಟಕದಲ್ಲಿ: ಭೂಮಿ).","राज्य का भू-अभिलेख कार्यालय या पोर्टल (कर्नाटक में: भूमि)।","రాష్ట్ర భూ రికార్డుల కార్యాలయం లేదా పోర్టల్ (కర్ణాటకలో: భూమి).","மாநில நில ஆவண அலுவலகம் அல்லது போர்ட்டல் (கர்நாடகாவில்: பூமி)."],
+dc_lease:["Lease or Rent Proof","ಗುತ್ತಿಗೆ/ಬಾಡಿಗೆ ಪುರಾವೆ","पट्टा/किराये का प्रमाण","కౌలు/లీజు రుజువు","குத்தகை/வாடகைச் சான்று"],
+dw_lease:["Needed only if you farm rented or leased land. Shows you farm that land.","ಬಾಡಿಗೆ/ಗುತ್ತಿಗೆ ಭೂಮಿಯಲ್ಲಿ ಕೃಷಿ ಮಾಡುವವರಿಗೆ ಮಾತ್ರ. ನೀವು ಆ ಭೂಮಿಯಲ್ಲಿ ಕೃಷಿ ಮಾಡುತ್ತೀರಿ ಎಂದು ತೋರಿಸುತ್ತದೆ.","केवल किराये/पट्टे की ज़मीन पर खेती करने वालों के लिए। दिखाता है कि आप वह ज़मीन जोतते हैं।","కౌలు/లీజు భూమిలో సాగు చేసేవారికి మాత్రమే. ఆ భూమిలో మీరు సాగు చేస్తున్నారని చూపిస్తుంది.","வாடகை/குத்தகை நிலத்தில் விவசாயம் செய்வோருக்கு மட்டும். அந்த நிலத்தில் நீங்கள் விவசாயம் செய்கிறீர்கள் என்பதைக் காட்டுகிறது."],
+dg_lease:["Landowner agreement. Rules differ by state; ask your local agriculture office.","ಭೂ ಮಾಲೀಕರ ಒಪ್ಪಂದ. ನಿಯಮ ರಾಜ್ಯದಿಂದ ರಾಜ್ಯಕ್ಕೆ ಬೇರೆ; ಸ್ಥಳೀಯ ಕೃಷಿ ಕಚೇರಿ ಕೇಳಿ.","भू-स्वामी का समझौता। नियम राज्य अनुसार अलग; स्थानीय कृषि कार्यालय से पूछें।","భూ యజమాని ఒప్పందం. నియమాలు రాష్ట్రాన్ని బట్టి మారతాయి; స్థానిక వ్యవసాయ కార్యాలయాన్ని అడగండి.","நில உரிமையாளர் ஒப்பந்தம். விதிகள் மாநிலத்துக்கு மாநிலம் மாறும்; உள்ளூர் வேளாண் அலுவலகத்தில் கேளுங்கள்."],
+dc_sowing:["Sowing Declaration","ಬಿತ್ತನೆ ಘೋಷಣೆ","बुवाई घोषणा","విత్తన ప్రకటన","விதைப்பு அறிவிப்பு"],
+dw_sowing:["Your own written statement of which crop you sowed. May be asked for.","ನೀವು ಯಾವ ಬೆಳೆ ಬಿತ್ತಿದ್ದೀರಿ ಎಂಬ ನಿಮ್ಮದೇ ಲಿಖಿತ ಹೇಳಿಕೆ. ಕೇಳಬಹುದು.","आपने कौन सी फसल बोई, इसका आपका लिखित बयान। माँगा जा सकता है।","మీరు ఏ పంట వేశారో మీ స్వంత లిఖిత ప్రకటన. అడగవచ్చు.","நீங்கள் எந்தப் பயிர் விதைத்தீர்கள் என்ற உங்கள் எழுத்து அறிக்கை. கேட்கப்படலாம்."],
+dg_sowing:["Written by you. Your bank or the insurance portal can give the format.","ನೀವೇ ಬರೆಯುವುದು. ಬ್ಯಾಂಕ್ ಅಥವಾ ವಿಮಾ ಪೋರ್ಟಲ್ ನಮೂನೆ ನೀಡುತ್ತದೆ.","आप स्वयं लिखते हैं। बैंक या बीमा पोर्टल प्रारूप दे सकता है।","మీరే రాస్తారు. బ్యాంక్ లేదా బీమా పోర్టల్ నమూనా ఇస్తుంది.","நீங்களே எழுதுவீர்கள். வங்கி அல்லது காப்பீட்டு போர்ட்டல் மாதிரி தரும்."],
+dc_marks:["Marksheet","ಅಂಕಪಟ್ಟಿ","अंकपत्र","మార్కుల పత్రం","மதிப்பெண் பட்டியல்"],
+dw_marks:["Shows your marks in the last exam.","ನಿಮ್ಮ ಕೊನೆಯ ಪರೀಕ್ಷೆಯ ಅಂಕ ತೋರಿಸುತ್ತದೆ.","पिछली परीक्षा के आपके अंक दिखाता है।","చివరి పరీక్షలో మీ మార్కులను చూపిస్తుంది.","கடைசித் தேர்வில் உங்கள் மதிப்பெண்ணைக் காட்டுகிறது."],
+dg_marks:["Your school, college or board.","ನಿಮ್ಮ ಶಾಲೆ, ಕಾಲೇಜು ಅಥವಾ ಮಂಡಳಿ.","आपका स्कूल, कॉलेज या बोर्ड।","మీ పాఠశాల, కళాశాల లేదా బోర్డు.","உங்கள் பள்ளி, கல்லூரி அல்லது வாரியம்."],
+dc_admit:["Admission or Fee Receipt","ಪ್ರವೇಶ ಅಥವಾ ಶುಲ್ಕ ರಸೀದಿ","प्रवेश या फीस रसीद","అడ్మిషన్ లేదా ఫీజు రసీదు","சேர்க்கை அல்லது கட்டண ரசீது"],
+dw_admit:["Shows that you are studying in a recognised institution.","ನೀವು ಮಾನ್ಯತೆ ಪಡೆದ ಸಂಸ್ಥೆಯಲ್ಲಿ ಓದುತ್ತಿದ್ದೀರಿ ಎಂದು ತೋರಿಸುತ್ತದೆ.","दिखाता है कि आप मान्यता प्राप्त संस्था में पढ़ रहे हैं।","మీరు గుర్తింపు పొందిన సంస్థలో చదువుతున్నారని చూపిస్తుంది.","நீங்கள் அங்கீகாரம் பெற்ற நிறுவனத்தில் படிக்கிறீர்கள் என்பதைக் காட்டுகிறது."],
+dg_admit:["Your school or college office.","ನಿಮ್ಮ ಶಾಲೆ/ಕಾಲೇಜು ಕಚೇರಿ.","आपके स्कूल/कॉलेज का कार्यालय।","మీ పాఠశాల/కళాశాల కార్యాలయం.","உங்கள் பள்ளி/கல்லூரி அலுவலகம்."],
+dc_disab:["Disability Certificate","ಅಂಗವೈಕಲ್ಯ ಪ್ರಮಾಣಪತ್ರ","दिव्यांगता प्रमाण पत्र","వైకల్య ధృవీకరణ పత్రం","மாற்றுத்திறன் சான்றிதழ்"],
+dw_disab:["Shows the type and percentage of disability.","ಅಂಗವೈಕಲ್ಯದ ಪ್ರಕಾರ ಮತ್ತು ಪ್ರಮಾಣ ತೋರಿಸುತ್ತದೆ.","दिव्यांगता का प्रकार और प्रतिशत दिखाता है।","వైకల్యం రకం, శాతాన్ని చూపిస్తుంది.","மாற்றுத்திறனின் வகை, சதவீதத்தைக் காட்டுகிறது."],
+dg_disab:["Government medical authority. UDID card: swavlambancard.gov.in","ಸರ್ಕಾರಿ ವೈದ್ಯಕೀಯ ಪ್ರಾಧಿಕಾರ. UDID ಕಾರ್ಡ್: swavlambancard.gov.in","सरकारी चिकित्सा प्राधिकरण। UDID कार्ड: swavlambancard.gov.in","ప్రభుత్వ వైద్య అధికారి. UDID కార్డు: swavlambancard.gov.in","அரசு மருத்துவ அதிகாரி. UDID அட்டை: swavlambancard.gov.in"],
+dc_dom:["Residence / Domicile Proof","ವಾಸಸ್ಥಳ ಪ್ರಮಾಣಪತ್ರ","निवास प्रमाण पत्र","నివాస ధృవీకరణ పత్రం","இருப்பிடச் சான்றிதழ்"],
+dw_dom:["Shows that you live in the state. Needed only if the portal asks.","ನೀವು ರಾಜ್ಯದ ನಿವಾಸಿ ಎಂದು ತೋರಿಸುತ್ತದೆ. ಪೋರ್ಟಲ್ ಕೇಳಿದರೆ ಮಾತ್ರ ಬೇಕು.","दिखाता है कि आप राज्य के निवासी हैं। पोर्टल माँगे तभी चाहिए।","మీరు రాష్ట్ర నివాసి అని చూపిస్తుంది. పోర్టల్ అడిగితేనే అవసరం.","நீங்கள் மாநிலத்தில் வசிப்பவர் என்பதைக் காட்டுகிறது. போர்ட்டல் கேட்டால் மட்டும் தேவை."],
+dg_dom:["Revenue office of your state.","ನಿಮ್ಮ ರಾಜ್ಯದ ಕಂದಾಯ ಕಚೇರಿ.","आपके राज्य का राजस्व कार्यालय।","మీ రాష్ట్ర రెవెన్యూ కార్యాలయం.","உங்கள் மாநில வருவாய் அலுவலகம்."]
+};
+const lang=()=>ST.lang;
+function t(k,...a){const r=S[k];let s=r?(r[LI[ST.lang]]||r[0]):k;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const locale=()=>LANGS[LI[ST.lang]][2];
+const fmtDate=d=>new Date(d+'T00:00:00').toLocaleDateString(locale(),{day:'numeric',month:'short',year:'numeric'});
+const fmtDT=d=>d.toLocaleDateString(locale(),{day:'numeric',month:'short',year:'numeric'});
+
+/* ============ Scheme data ============ */
+const STATES=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
+const POST=['class11_12','diploma','ug','pg','phd'];
+const lvList=a=>a.map(l=>t('lv_'+l)).join(', ');
+const R={
+ owner:{k:'r_owner',f:['landOwn'],t:p=>p.landOwn==='owner'},
+ land:{k:'r_land',f:['landOwn'],t:p=>p.landOwn!=='none'},
+ kcc:{k:'r_kcc',f:['landOwn'],t:p=>p.landOwn!=='none'||p.farming==='animals'},
+ notax:{k:'r_notax',f:['tax'],t:p=>p.tax==='no'},
+ crop:{k:'r_crop',f:['farming'],t:p=>p.farming==='food'||p.farming==='commercial'},
+ age:(a,b)=>({k:'r_age',f:['age'],t:p=>p.age>=a&&p.age<=b,a:()=>[a,b]}),
+ area:x=>({k:'r_area',f:['area'],t:p=>p.area<=x,a:()=>[x]}),
+ state:s=>({k:'r_state',f:['state'],t:p=>p.state===s,a:()=>[s]}),
+ cat:c=>({k:'r_cat',f:['category'],t:p=>p.category===c,a:()=>[c.toUpperCase()]}),
+ level:l=>({k:'r_level',f:['level'],t:p=>l.includes(p.level),a:()=>[lvList(l)]}),
+ tech:{k:'r_ctype',f:['ctype'],t:p=>p.ctype==='tech'},
+ income:x=>({k:'r_income',f:['income'],t:p=>p.income<=x,a:()=>[x.toLocaleString('en-IN')]}),
+ marks:x=>({k:'r_marks',f:['marks'],t:p=>p.marks>=x,a:()=>[x]}),
+ girl:{k:'r_girl',f:['gender'],t:p=>p.gender==='female'},
+ dis:{k:'r_dis',f:['disab'],t:p=>p.disab==='yes'},
+ min:{k:'r_min',f:['minority'],t:p=>p.minority==='yes'}
+};
+const SCHEMES=[
+{id:'pmkisan',aud:'farmer',tags:['finance'],conf:'stable',name:'PM-KISAN',alias:'pm-kisan|pm kisan|kisan samman|samman nidhi',dept:'d_agri',url:'https://pmkisan.gov.in',ongoing:true,
+ desc:["Income support of ₹6,000 a year for land-holding farmer families.","ಭೂಮಿ ಹೊಂದಿರುವ ರೈತ ಕುಟುಂಬಗಳಿಗೆ ವರ್ಷಕ್ಕೆ ₹6,000 ಆದಾಯ ಬೆಂಬಲ.","ज़मीन वाले किसान परिवारों को साल में ₹6,000 की आय सहायता।","భూమి ఉన్న రైతు కుటుంబాలకు సంవత్సరానికి ₹6,000 ఆదాయ సహాయం.","நிலம் உள்ள விவசாயக் குடும்பங்களுக்கு ஆண்டுக்கு ₹6,000 வருமான உதவி."],
+ benefit:["₹6,000 a year, paid in 3 parts of ₹2,000 each, straight to your bank account.","ವರ್ಷಕ್ಕೆ ₹6,000, ತಲಾ ₹2,000 ರಂತೆ 3 ಕಂತುಗಳಲ್ಲಿ ನೇರವಾಗಿ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ.","साल में ₹6,000, ₹2,000 की 3 किस्तों में, सीधे आपके बैंक खाते में।","సంవత్సరానికి ₹6,000, ₹2,000 చొప్పున 3 విడతలుగా నేరుగా మీ బ్యాంక్ ఖాతాకు.","ஆண்டுக்கு ₹6,000, ₹2,000 வீதம் 3 தவணைகளில் நேரடியாக உங்கள் வங்கிக் கணக்கில்."],
+ rules:[R.owner,R.notax],confirm:['c_pmk'],docs:[['aadhaar',1],['land',1],['bank',1]],steps:['sv','sreg','sfill','sekyc','strack','scsc'],terms:['g_dbt']},
+{id:'pmfby',aud:'farmer',tags:['insurance'],conf:'stable',name:'PMFBY (Pradhan Mantri Fasal Bima Yojana)',alias:'pmfby|fasal bima|crop insurance',dept:'d_agri',url:'https://pmfby.gov.in',ongoing:false,
+ desc:["Crop insurance that pays you if your crop is lost to weather, pests or disease.","ಹವಾಮಾನ, ಕೀಟ ಅಥವಾ ರೋಗದಿಂದ ಬೆಳೆ ನಷ್ಟವಾದರೆ ಪರಿಹಾರ ನೀಡುವ ಬೆಳೆ ವಿಮೆ.","मौसम, कीट या रोग से फसल खराब होने पर भुगतान देने वाला फसल बीमा।","వాతావరణం, తెగుళ్లు లేదా వ్యాధితో పంట నష్టపోతే పరిహారం ఇచ్చే పంట బీమా.","வானிலை, பூச்சி அல்லது நோயால் பயிர் இழந்தால் இழப்பீடு தரும் பயிர்க் காப்பீடு."],
+ benefit:["Insurance cover for crop loss. You pay only 2% (kharif food and oilseed crops), 1.5% (rabi) or 5% (cash and fruit/vegetable crops) of the cover amount. The government pays the rest.","ಬೆಳೆ ನಷ್ಟಕ್ಕೆ ವಿಮಾ ರಕ್ಷಣೆ. ನೀವು ವಿಮಾ ಮೊತ್ತದ 2% (ಖಾರಿಫ್ ಆಹಾರ/ಎಣ್ಣೆಬೀಜ), 1.5% (ರಬಿ) ಅಥವಾ 5% (ವಾಣಿಜ್ಯ/ತೋಟಗಾರಿಕೆ) ಮಾತ್ರ ಪಾವತಿಸಿ. ಉಳಿದದ್ದನ್ನು ಸರ್ಕಾರ ಭರಿಸುತ್ತದೆ.","फसल नुकसान पर बीमा सुरक्षा। आप बीमित राशि का केवल 2% (खरीफ अनाज/तिलहन), 1.5% (रबी) या 5% (नकदी/बागवानी) देते हैं। बाकी सरकार देती है।","పంట నష్టానికి బీమా రక్షణ. మీరు బీమా మొత్తంలో 2% (ఖరీఫ్ ఆహార/నూనె గింజలు), 1.5% (రబీ) లేదా 5% (వాణిజ్య/ఉద్యాన పంటలు) మాత్రమే చెల్లించాలి. మిగతాది ప్రభుత్వం చెల్లిస్తుంది.","பயிர் இழப்புக்குக் காப்பீடு. நீங்கள் காப்பீட்டுத் தொகையில் 2% (கரீஃப் உணவு/எண்ணெய் வித்து), 1.5% (ரபி) அல்லது 5% (பணப்பயிர்/தோட்டக்கலை) மட்டும் செலுத்தினால் போதும். மீதியை அரசு செலுத்தும்."],
+ rules:[R.land,R.crop],confirm:['c_crop'],docs:[['aadhaar',1],['bank',1],['land',1],['lease',0],['sowing',0]],steps:['sbank','scsc','sv','sup','ssub','stech'],terms:['g_premium','g_season']},
+{id:'kcc',aud:'farmer',tags:['loan'],conf:'check',name:'Kisan Credit Card (KCC)',alias:'kcc|kisan credit|credit card',dept:'d_bank',url:'https://pmkisan.gov.in',ongoing:true,
+ desc:["Easy, low-interest loans for farming costs, such as seeds, fertiliser and tools.","ಬೀಜ, ಗೊಬ್ಬರ, ಉಪಕರಣದಂತಹ ಕೃಷಿ ವೆಚ್ಚಕ್ಕೆ ಸುಲಭ, ಕಡಿಮೆ ಬಡ್ಡಿಯ ಸಾಲ.","बीज, खाद और औज़ार जैसे खेती के खर्च के लिए आसान, कम ब्याज वाला ऋण।","విత్తనాలు, ఎరువులు, పనిముట్ల వంటి సాగు ఖర్చులకు సులభమైన, తక్కువ వడ్డీ రుణం.","விதை, உரம், கருவிகள் போன்ற விவசாயச் செலவுகளுக்கு எளிய, குறைந்த வட்டிக் கடன்."],
+ benefit:["A farm loan with interest support when you repay on time. The loan limit and interest rate are set by banks and change over time. Ask your bank for the current figures.","ಸಮಯಕ್ಕೆ ಮರುಪಾವತಿಸಿದರೆ ಬಡ್ಡಿ ರಿಯಾಯಿತಿಯೊಂದಿಗೆ ಕೃಷಿ ಸಾಲ. ಸಾಲದ ಮಿತಿ ಮತ್ತು ಬಡ್ಡಿದರವನ್ನು ಬ್ಯಾಂಕ್‌ಗಳು ನಿರ್ಧರಿಸುತ್ತವೆ ಮತ್ತು ಬದಲಾಗುತ್ತವೆ. ಪ್ರಸ್ತುತ ವಿವರಕ್ಕೆ ಬ್ಯಾಂಕ್ ಕೇಳಿ.","समय पर चुकाने पर ब्याज में छूट के साथ खेती का ऋण। ऋण सीमा और ब्याज दर बैंक तय करते हैं और बदलती रहती हैं। ताज़ा जानकारी बैंक से पूछें।","సకాలంలో చెల్లిస్తే వడ్డీ రాయితీతో వ్యవసాయ రుణం. రుణ పరిమితి, వడ్డీ రేటును బ్యాంకులు నిర్ణయిస్తాయి, అవి మారుతుంటాయి. ప్రస్తుత వివరాలకు బ్యాంక్‌ను అడగండి.","நேரத்தில் திருப்பிச் செலுத்தினால் வட்டிச் சலுகையுடன் விவசாயக் கடன். கடன் வரம்பு, வட்டி விகிதத்தை வங்கிகள் நிர்ணயிக்கும், அவை மாறும். தற்போதைய விவரத்தை வங்கியிடம் கேளுங்கள்."],
+ rules:[R.kcc,R.age(18,75)],confirm:['c_kcc'],docs:[['aadhaar',1],['land',1],['bank',1],['lease',0]],steps:['sbank','sup','ssub','stech'],terms:[]},
+{id:'maandhan',aud:'farmer',tags:['finance'],conf:'stable',name:'PM Kisan Maandhan Yojana',alias:'maandhan|maan-dhan|maan dhan|pension',dept:'d_agri',url:'https://maandhan.in',ongoing:true,
+ desc:["A pension scheme for small and marginal farmers after age 60.","60 ವರ್ಷದ ನಂತರ ಸಣ್ಣ ಮತ್ತು ಅತಿ ಸಣ್ಣ ರೈತರಿಗೆ ಪಿಂಚಣಿ ಯೋಜನೆ.","60 वर्ष के बाद छोटे और सीमांत किसानों के लिए पेंशन योजना।","60 ఏళ్ల తర్వాత చిన్న, సన్నకారు రైతులకు పెన్షన్ పథకం.","60 வயதுக்குப் பிறகு சிறு, குறு விவசாயிகளுக்கான ஓய்வூதியத் திட்டம்."],
+ benefit:["₹3,000 pension every month after age 60. You pay a small monthly amount (₹55 to ₹200, based on your age when you join). The government adds the same amount.","60 ವರ್ಷದ ನಂತರ ಪ್ರತಿ ತಿಂಗಳು ₹3,000 ಪಿಂಚಣಿ. ಸೇರುವಾಗಿನ ವಯಸ್ಸಿನ ಆಧಾರದ ಮೇಲೆ ತಿಂಗಳಿಗೆ ₹55 ರಿಂದ ₹200 ಪಾವತಿಸಿ. ಸರ್ಕಾರ ಅಷ್ಟೇ ಮೊತ್ತ ಸೇರಿಸುತ್ತದೆ.","60 वर्ष के बाद हर महीने ₹3,000 पेंशन। जुड़ते समय की आयु के अनुसार आप हर महीने ₹55 से ₹200 देते हैं। सरकार उतनी ही राशि जोड़ती है।","60 ఏళ్ల తర్వాత ప్రతి నెలా ₹3,000 పెన్షన్. చేరే వయస్సును బట్టి మీరు నెలకు ₹55 నుండి ₹200 చెల్లించాలి. ప్రభుత్వం అంతే మొత్తం జమ చేస్తుంది.","60 வயதுக்குப் பிறகு மாதம் ₹3,000 ஓய்வூதியம். சேரும் வயதைப் பொறுத்து மாதம் ₹55 முதல் ₹200 செலுத்த வேண்டும். அரசும் அதே தொகையைச் சேர்க்கும்."],
+ rules:[R.age(18,40),R.area(2),R.owner],confirm:['c_pen'],docs:[['aadhaar',1],['bank',1]],steps:['scsc','sup','ssub','sv'],terms:[]},
+{id:'kusum',aud:'farmer',tags:['subsidy'],conf:'check',name:'PM-KUSUM (solar pumps)',alias:'kusum|solar pump|solar',dept:'d_mnre',url:'https://pmkusum.mnre.gov.in',ongoing:false,
+ desc:["Subsidy for solar water pumps and solar power on farms.","ಕೃಷಿಯಲ್ಲಿ ಸೋಲಾರ್ ನೀರಿನ ಪಂಪ್ ಮತ್ತು ಸೋಲಾರ್ ವಿದ್ಯುತ್‌ಗೆ ಸಹಾಯಧನ.","खेतों में सोलर पंप और सौर ऊर्जा के लिए सब्सिडी।","పొలాల్లో సోలార్ నీటి పంపులు, సౌర విద్యుత్‌కు సబ్సిడీ.","வயல்களில் சோலார் நீர்ப் பம்பு மற்றும் சூரிய மின்சாரத்துக்கான மானியம்."],
+ benefit:["Part of the cost of a solar pump is paid by government. The share depends on your state, so ask your state agency.","ಸೋಲಾರ್ ಪಂಪ್ ವೆಚ್ಚದ ಒಂದು ಭಾಗವನ್ನು ಸರ್ಕಾರ ಭರಿಸುತ್ತದೆ. ಪಾಲು ರಾಜ್ಯದ ಮೇಲೆ ಅವಲಂಬಿತ; ರಾಜ್ಯದ ಸಂಸ್ಥೆ ಕೇಳಿ.","सोलर पंप की लागत का एक हिस्सा सरकार देती है। हिस्सा राज्य पर निर्भर है, अपनी राज्य एजेंसी से पूछें।","సోలార్ పంపు ఖర్చులో కొంత భాగాన్ని ప్రభుత్వం భరిస్తుంది. వాటా రాష్ట్రాన్ని బట్టి ఉంటుంది, మీ రాష్ట్ర సంస్థను అడగండి.","சோலார் பம்பு செலவின் ஒரு பகுதியை அரசு ஏற்கும். பங்கு மாநிலத்தைப் பொறுத்தது, உங்கள் மாநில நிறுவனத்தைக் கேளுங்கள்."],
+ rules:[R.land],confirm:['c_state'],docs:[['aadhaar',1],['land',1],['bank',1]],steps:['soff','sv','sup','ssub','stech'],terms:['g_subsidy']},
+{id:'pmksy',aud:'farmer',tags:['subsidy'],conf:'check',name:'PMKSY – Per Drop More Crop (drip and sprinkler)',alias:'pmksy|per drop|drip|sprinkler|irrigation|micro irrigation',dept:'d_jal',url:'https://pmksy.gov.in',ongoing:false,
+ desc:["Subsidy for drip and sprinkler irrigation to save water and grow more.","ನೀರು ಉಳಿಸಿ ಹೆಚ್ಚು ಬೆಳೆಯಲು ಹನಿ ಮತ್ತು ತುಂತುರು ನೀರಾವರಿಗೆ ಸಹಾಯಧನ.","पानी बचाकर ज़्यादा उपज के लिए ड्रिप और स्प्रिंकलर सिंचाई पर सब्सिडी।","నీరు ఆదా చేసి ఎక్కువ పండించడానికి డ్రిప్, స్ప్రింక్లర్ నీటిపారుదలకు సబ్సిడీ.","தண்ணீரைச் சேமித்து அதிகம் விளைவிக்க சொட்டு, தெளிப்பு நீர்ப்பாசனத்துக்கான மானியம்."],
+ benefit:["Subsidy on the cost of drip or sprinkler systems. The amount differs by state and by farmer type. Ask your state agriculture or horticulture office.","ಹನಿ/ತುಂತುರು ಸಾಧನ ವೆಚ್ಚಕ್ಕೆ ಸಹಾಯಧನ. ಮೊತ್ತ ರಾಜ್ಯ ಮತ್ತು ರೈತರ ಪ್ರಕಾರಕ್ಕೆ ತಕ್ಕಂತೆ ಬದಲಾಗುತ್ತದೆ. ರಾಜ್ಯದ ಕೃಷಿ/ತೋಟಗಾರಿಕೆ ಕಚೇರಿ ಕೇಳಿ.","ड्रिप या स्प्रिंकलर की लागत पर सब्सिडी। राशि राज्य और किसान के प्रकार के अनुसार अलग। राज्य के कृषि/बागवानी कार्यालय से पूछें।","డ్రిప్/స్ప్రింక్లర్ వ్యవస్థల ఖర్చుపై సబ్సిడీ. మొత్తం రాష్ట్రం, రైతు రకాన్ని బట్టి మారుతుంది. రాష్ట్ర వ్యవసాయ/ఉద్యాన కార్యాలయాన్ని అడగండి.","சொட்டு/தெளிப்பு அமைப்பின் செலவுக்கு மானியம். தொகை மாநிலம், விவசாயி வகையைப் பொறுத்து மாறும். மாநில வேளாண்/தோட்டக்கலை அலுவலகத்தைக் கேளுங்கள்."],
+ rules:[R.land],confirm:['c_state'],docs:[['aadhaar',1],['land',1],['bank',1],['lease',0],['caste',0]],steps:['soff','sv','sup','ssub','stech'],terms:['g_subsidy']},
+{id:'soilhealth',aud:'farmer',tags:['welfare'],conf:'stable',name:'Soil Health Card Scheme',alias:'soil health|soil card|soil test|soil',dept:'d_agri',url:'https://soilhealth.dac.gov.in',ongoing:true,
+ desc:["A free soil test with advice on which fertiliser your field needs.","ನಿಮ್ಮ ಹೊಲಕ್ಕೆ ಯಾವ ಗೊಬ್ಬರ ಬೇಕೆಂಬ ಸಲಹೆಯೊಂದಿಗೆ ಉಚಿತ ಮಣ್ಣು ಪರೀಕ್ಷೆ.","आपके खेत को कौन सी खाद चाहिए, इसकी सलाह के साथ मुफ़्त मिट्टी जाँच।","మీ పొలానికి ఏ ఎరువు కావాలో సలహాతో ఉచిత నేల పరీక్ష.","உங்கள் வயலுக்கு எந்த உரம் தேவை என்ற ஆலோசனையுடன் இலவச மண் பரிசோதனை."],
+ benefit:["A free Soil Health Card that tells you the health of your soil and how much fertiliser to use.","ನಿಮ್ಮ ಮಣ್ಣಿನ ಆರೋಗ್ಯ ಮತ್ತು ಎಷ್ಟು ಗೊಬ್ಬರ ಬಳಸಬೇಕೆಂದು ತಿಳಿಸುವ ಉಚಿತ ಮಣ್ಣು ಆರೋಗ್ಯ ಕಾರ್ಡ್.","आपकी मिट्टी की सेहत और कितनी खाद डालनी है, यह बताने वाला मुफ़्त सॉइल हेल्थ कार्ड।","మీ నేల ఆరోగ్యం, ఎంత ఎరువు వాడాలో చెప్పే ఉచిత సాయిల్ హెల్త్ కార్డు.","உங்கள் மண்ணின் நலம், எவ்வளவு உரம் இட வேண்டும் என்பதைச் சொல்லும் இலவச மண் நலன் அட்டை."],
+ rules:[],confirm:[],docs:[['land',0]],steps:['soff','sv'],terms:[]},
+{id:'smam',aud:'farmer',tags:['subsidy','equipment'],conf:'check',name:'SMAM – Farm Mechanisation Subsidy',alias:'smam|machinery|mechanization|mechanisation|equipment|tractor',dept:'d_agri',url:'https://agrimachinery.nic.in',ongoing:false,
+ desc:["Subsidy to buy farm machines and tools.","ಕೃಷಿ ಯಂತ್ರ ಮತ್ತು ಉಪಕರಣ ಖರೀದಿಗೆ ಸಹಾಯಧನ.","खेती की मशीनें और औज़ार खरीदने पर सब्सिडी।","వ్యవసాయ యంత్రాలు, పనిముట్లు కొనుగోలుకు సబ్సిడీ.","விவசாய இயந்திரங்கள், கருவிகள் வாங்க மானியம்."],
+ benefit:["Part of the machine cost is paid by government. The amount depends on the machine, your state and your farmer type.","ಯಂತ್ರದ ವೆಚ್ಚದ ಒಂದು ಭಾಗವನ್ನು ಸರ್ಕಾರ ಭರಿಸುತ್ತದೆ. ಮೊತ್ತ ಯಂತ್ರ, ರಾಜ್ಯ ಮತ್ತು ರೈತರ ಪ್ರಕಾರದ ಮೇಲೆ ಅವಲಂಬಿತ.","मशीन की लागत का एक हिस्सा सरकार देती है। राशि मशीन, राज्य और किसान के प्रकार पर निर्भर है।","యంత్రం ఖర్చులో కొంత భాగాన్ని ప్రభుత్వం భరిస్తుంది. మొత్తం యంత్రం, రాష్ట్రం, రైతు రకంపై ఆధారపడి ఉంటుంది.","இயந்திரச் செலவின் ஒரு பகுதியை அரசு ஏற்கும். தொகை இயந்திரம், மாநிலம், விவசாயி வகையைப் பொறுத்தது."],
+ rules:[R.land],confirm:['c_state'],docs:[['aadhaar',1],['land',1],['bank',1],['caste',0]],steps:['soff','sv','sup','ssub','stech'],terms:['g_subsidy']},
+{id:'nsp-sc',aud:'student',tags:['scholarship'],conf:'stable',name:'Post-Matric Scholarship for SC Students',alias:'sc scholarship|scheduled caste|post matric sc|post-matric sc',dept:'d_social',url:'https://scholarships.gov.in',ongoing:false,
+ desc:["Money for course fees and living costs for SC students studying after Class 10.","10ನೇ ತರಗತಿಯ ನಂತರ ಓದುತ್ತಿರುವ SC ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಶುಲ್ಕ ಮತ್ತು ಜೀವನ ವೆಚ್ಚಕ್ಕೆ ಹಣ.","कक्षा 10 के बाद पढ़ रहे SC छात्रों को कोर्स फीस और रहने के खर्च के लिए पैसा।","10వ తరగతి తర్వాత చదివే SC విద్యార్థులకు కోర్సు ఫీజు, జీవన ఖర్చులకు డబ్బు.","10ஆம் வகுப்புக்குப் பிறகு படிக்கும் SC மாணவர்களுக்குக் கட்டணம், வாழ்க்கைச் செலவுக்குப் பணம்."],
+ benefit:["Helps pay course fees and gives a monthly allowance. The amount depends on your course. Some states run this scheme on their own portal.","ಕೋರ್ಸ್ ಶುಲ್ಕ ಭರಿಸಲು ಸಹಾಯ ಮತ್ತು ಮಾಸಿಕ ಭತ್ಯೆ. ಮೊತ್ತ ಕೋರ್ಸ್ ಮೇಲೆ ಅವಲಂಬಿತ. ಕೆಲವು ರಾಜ್ಯಗಳು ತಮ್ಮದೇ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ನಡೆಸುತ್ತವೆ.","कोर्स फीस भरने में मदद और मासिक भत्ता। राशि कोर्स पर निर्भर है। कुछ राज्य इसे अपने पोर्टल पर चलाते हैं।","కోర్సు ఫీజు చెల్లింపుకు సహాయం, నెలవారీ భత్యం. మొత్తం కోర్సుపై ఆధారపడి ఉంటుంది. కొన్ని రాష్ట్రాలు తమ సొంత పోర్టల్‌లో నడుపుతాయి.","கட்டணம் செலுத்த உதவி, மாதாந்திரப் படி. தொகை படிப்பைப் பொறுத்தது. சில மாநிலங்கள் தங்கள் சொந்த போர்ட்டலில் நடத்துகின்றன."],
+ rules:[R.cat('sc'),R.level(POST),R.income(250000)],confirm:['c_inst'],docs:[['aadhaar',1],['caste',1],['income',1],['bank',1],['marks',1],['admit',1]],steps:['sv','sreg','sfill','sup','ssub','strack','stech'],terms:['g_post']},
+{id:'nsp-min',aud:'student',tags:['scholarship'],conf:'stable',name:'Post-Matric Scholarship for Minorities',alias:'minority|minorities|post matric minority',dept:'d_minor',url:'https://scholarships.gov.in',ongoing:false,
+ desc:["Help with course fees and living costs for minority students after Class 10.","10ನೇ ತರಗತಿಯ ನಂತರ ಅಲ್ಪಸಂಖ್ಯಾತ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಶುಲ್ಕ ಮತ್ತು ಜೀವನ ವೆಚ್ಚಕ್ಕೆ ನೆರವು.","कक्षा 10 के बाद अल्पसंख्यक छात्रों को कोर्स फीस और रहने के खर्च में मदद।","10వ తరగతి తర్వాత మైనారిటీ విద్యార్థులకు కోర్సు ఫీజు, జీవన ఖర్చులకు సహాయం.","10ஆம் வகுப்புக்குப் பிறகு சிறுபான்மை மாணவர்களுக்குக் கட்டணம், வாழ்க்கைச் செலவுக்கு உதவி."],
+ benefit:["Helps pay course fees and gives a maintenance allowance. The amount depends on your course. Confirm the current rates on the portal.","ಕೋರ್ಸ್ ಶುಲ್ಕ ಭರಿಸಲು ಸಹಾಯ ಮತ್ತು ನಿರ್ವಹಣಾ ಭತ್ಯೆ. ಮೊತ್ತ ಕೋರ್ಸ್ ಮೇಲೆ ಅವಲಂಬಿತ. ಪ್ರಸ್ತುತ ದರವನ್ನು ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","कोर्स फीस भरने में मदद और रखरखाव भत्ता। राशि कोर्स पर निर्भर है। मौजूदा दरें पोर्टल पर जाँचें।","కోర్సు ఫీజు చెల్లింపుకు సహాయం, నిర్వహణ భత్యం. మొత్తం కోర్సుపై ఆధారపడి ఉంటుంది. ప్రస్తుత రేట్లను పోర్టల్‌లో నిర్ధారించండి.","கட்டணம் செலுத்த உதவி, பராமரிப்புப் படி. தொகை படிப்பைப் பொறுத்தது. தற்போதைய விகிதங்களை போர்ட்டலில் உறுதிசெய்யுங்கள்."],
+ rules:[R.min,R.level(POST),R.income(200000),R.marks(50)],confirm:['c_inst'],docs:[['aadhaar',1],['income',1],['bank',1],['marks',1],['admit',1]],steps:['sv','sreg','sfill','sup','ssub','strack','stech'],terms:['g_post']},
+{id:'csss',aud:'student',tags:['scholarship'],conf:'check',name:'Central Sector Scholarship for College and University Students',alias:'csss|central sector|college and university|merit scholarship',dept:'d_edu',url:'https://scholarships.gov.in',ongoing:false,
+ desc:["A merit scholarship for degree and master's students from lower-income families.","ಕಡಿಮೆ ಆದಾಯದ ಕುಟುಂಬದ ಪದವಿ ಮತ್ತು ಸ್ನಾತಕೋತ್ತರ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಅರ್ಹತಾ ಆಧಾರಿತ ವಿದ್ಯಾರ್ಥಿವೇತನ.","कम आय वाले परिवारों के डिग्री और मास्टर्स छात्रों के लिए मेरिट छात्रवृत्ति।","తక్కువ ఆదాయ కుటుంబాల డిగ్రీ, పీజీ విద్యార్థులకు మెరిట్ ఉపకార వేతనం.","குறைந்த வருமானக் குடும்பங்களின் பட்டப்படிப்பு, முதுநிலை மாணவர்களுக்கான தகுதி அடிப்படையிலான உதவித்தொகை."],
+ benefit:["About ₹12,000 a year for degree studies and ₹20,000 a year for master's studies. These amounts can be revised, so confirm on the portal.","ಪದವಿಗೆ ವರ್ಷಕ್ಕೆ ಸುಮಾರು ₹12,000 ಮತ್ತು ಸ್ನಾತಕೋತ್ತರಕ್ಕೆ ₹20,000. ಮೊತ್ತ ಪರಿಷ್ಕರಣೆಯಾಗಬಹುದು; ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","डिग्री के लिए साल में लगभग ₹12,000 और मास्टर्स के लिए ₹20,000। राशि बदल सकती है, पोर्टल पर जाँचें।","డిగ్రీకి సంవత్సరానికి సుమారు ₹12,000, పీజీకి ₹20,000. మొత్తాలు మారవచ్చు, పోర్టల్‌లో నిర్ధారించండి.","பட்டப்படிப்புக்கு ஆண்டுக்கு சுமார் ₹12,000, முதுநிலைக்கு ₹20,000. தொகை மாறலாம், போர்ட்டலில் உறுதிசெய்யுங்கள்."],
+ rules:[R.level(['ug','pg']),R.income(450000)],confirm:['c_top20','c_other','c_inst'],docs:[['aadhaar',1],['income',1],['bank',1],['marks',1],['admit',1]],steps:['sv','sreg','sfill','sup','ssub','strack','stech'],terms:[]},
+{id:'pragati',aud:'student',tags:['scholarship'],conf:'check',name:'AICTE Pragati Scholarship for Girls',alias:'pragati|aicte girl|girl scholarship|girls',dept:'d_aicte',url:'https://scholarships.gov.in',ongoing:false,
+ desc:["A scholarship for girls studying technical degrees or diplomas.","ತಾಂತ್ರಿಕ ಪದವಿ ಅಥವಾ ಡಿಪ್ಲೊಮಾ ಓದುತ್ತಿರುವ ಹೆಣ್ಣುಮಕ್ಕಳಿಗೆ ವಿದ್ಯಾರ್ಥಿವೇತನ.","तकनीकी डिग्री या डिप्लोमा पढ़ रही छात्राओं के लिए छात्रवृत्ति।","సాంకేతిక డిగ్రీ లేదా డిప్లొమా చదివే బాలికలకు ఉపకార వేతనం.","தொழில்நுட்பப் பட்டம் அல்லது டிப்ளமோ படிக்கும் மாணவிகளுக்கான உதவித்தொகை."],
+ benefit:["Up to ₹50,000 a year for fees and other study costs. Confirm the current amount on the portal.","ಶುಲ್ಕ ಮತ್ತು ಇತರ ಓದಿನ ವೆಚ್ಚಕ್ಕೆ ವರ್ಷಕ್ಕೆ ₹50,000 ವರೆಗೆ. ಪ್ರಸ್ತುತ ಮೊತ್ತವನ್ನು ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","फीस और पढ़ाई के अन्य खर्च के लिए साल में ₹50,000 तक। मौजूदा राशि पोर्टल पर जाँचें।","ఫీజు, ఇతర చదువు ఖర్చులకు సంవత్సరానికి ₹50,000 వరకు. ప్రస్తుత మొత్తాన్ని పోర్టల్‌లో నిర్ధారించండి.","கட்டணம் மற்றும் பிற படிப்புச் செலவுகளுக்கு ஆண்டுக்கு ₹50,000 வரை. தற்போதைய தொகையை போர்ட்டலில் உறுதிசெய்யுங்கள்."],
+ rules:[R.girl,R.level(['diploma','ug']),R.tech,R.income(800000)],confirm:['c_aicte','c_two'],docs:[['aadhaar',1],['income',1],['bank',1],['marks',1],['admit',1]],steps:['sv','sreg','sfill','sup','ssub','strack','stech'],terms:[]},
+{id:'saksham',aud:'student',tags:['scholarship'],conf:'check',name:'AICTE Saksham Scholarship (students with disabilities)',alias:'saksham|disability|disabled|divyang',dept:'d_aicte',url:'https://scholarships.gov.in',ongoing:false,
+ desc:["A scholarship for students with 40% or more disability in technical courses.","ತಾಂತ್ರಿಕ ಕೋರ್ಸ್‌ಗಳಲ್ಲಿ 40% ಅಥವಾ ಹೆಚ್ಚು ಅಂಗವೈಕಲ್ಯ ಇರುವ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ವಿದ್ಯಾರ್ಥಿವೇತನ.","तकनीकी कोर्स में 40% या अधिक दिव्यांगता वाले छात्रों के लिए छात्रवृत्ति।","సాంకేతిక కోర్సుల్లో 40% లేదా ఎక్కువ వైకల్యం ఉన్న విద్యార్థులకు ఉపకార వేతనం.","தொழில்நுட்பப் படிப்புகளில் 40% அல்லது அதற்கு மேல் மாற்றுத்திறன் உள்ள மாணவர்களுக்கான உதவித்தொகை."],
+ benefit:["Up to ₹50,000 a year for fees and other study costs. Confirm the current amount on the portal.","ಶುಲ್ಕ ಮತ್ತು ಇತರ ಓದಿನ ವೆಚ್ಚಕ್ಕೆ ವರ್ಷಕ್ಕೆ ₹50,000 ವರೆಗೆ. ಪ್ರಸ್ತುತ ಮೊತ್ತವನ್ನು ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","फीस और पढ़ाई के अन्य खर्च के लिए साल में ₹50,000 तक। मौजूदा राशि पोर्टल पर जाँचें।","ఫీజు, ఇతర చదువు ఖర్చులకు సంవత్సరానికి ₹50,000 వరకు. ప్రస్తుత మొత్తాన్ని పోర్టల్‌లో నిర్ధారించండి.","கட்டணம் மற்றும் பிற படிப்புச் செலவுகளுக்கு ஆண்டுக்கு ₹50,000 வரை. தற்போதைய தொகையை போர்ட்டலில் உறுதிசெய்யுங்கள்."],
+ rules:[R.dis,R.level(['diploma','ug']),R.tech,R.income(800000)],confirm:['c_aicte'],docs:[['aadhaar',1],['disab',1],['income',1],['bank',1],['marks',1],['admit',1]],steps:['sv','sreg','sfill','sup','ssub','strack','stech'],terms:[]},
+{id:'nmmss',aud:'student',tags:['scholarship'],conf:'stable',name:'National Means-cum-Merit Scholarship (NMMSS)',alias:'nmmss|means-cum-merit|means cum merit|school scholarship',dept:'d_edu',url:'https://scholarships.gov.in',ongoing:false,
+ desc:["A scholarship to help bright students from low-income families stay in school from Class 9 to 12.","ಕಡಿಮೆ ಆದಾಯದ ಕುಟುಂಬದ ಪ್ರತಿಭಾವಂತ ವಿದ್ಯಾರ್ಥಿಗಳು 9 ರಿಂದ 12ನೇ ತರಗತಿವರೆಗೆ ಓದು ಮುಂದುವರಿಸಲು ವಿದ್ಯಾರ್ಥಿವೇತನ.","कम आय वाले परिवारों के होनहार छात्रों को कक्षा 9 से 12 तक पढ़ाई जारी रखने में मदद की छात्रवृत्ति।","తక్కువ ఆదాయ కుటుంబాల ప్రతిభావంతులైన విద్యార్థులు 9 నుండి 12వ తరగతి వరకు చదువు కొనసాగించడానికి ఉపకార వేతనం.","குறைந்த வருமானக் குடும்பங்களின் திறமையான மாணவர்கள் 9 முதல் 12ஆம் வகுப்பு வரை படிக்க உதவும் உதவித்தொகை."],
+ benefit:["₹12,000 a year (₹1,000 a month), paid to your bank account.","ವರ್ಷಕ್ಕೆ ₹12,000 (ತಿಂಗಳಿಗೆ ₹1,000), ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ.","साल में ₹12,000 (₹1,000 प्रति माह), आपके बैंक खाते में।","సంవత్సరానికి ₹12,000 (నెలకు ₹1,000), మీ బ్యాంక్ ఖాతాకు.","ஆண்டுக்கு ₹12,000 (மாதம் ₹1,000), உங்கள் வங்கிக் கணக்கில்."],
+ rules:[R.level(['class9_10','class11_12']),R.income(350000)],confirm:['c_nm'],docs:[['aadhaar',1],['income',1],['bank',1],['marks',1],['admit',1],['caste',0]],steps:['sv','sreg','sfill','sup','ssub','strack','stech'],terms:[]},
+{id:'ssp',aud:'student',tags:['scholarship'],conf:'check',name:'Karnataka State Scholarship Portal (SSP)',alias:'ssp|karnataka|state scholarship',dept:'d_ka',url:'https://ssp.karnataka.gov.in',ongoing:false,
+ desc:["One portal for scholarships from many Karnataka government departments.","ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಹಲವು ಇಲಾಖೆಗಳ ವಿದ್ಯಾರ್ಥಿವೇತನಕ್ಕೆ ಒಂದೇ ಪೋರ್ಟಲ್.","कर्नाटक सरकार के कई विभागों की छात्रवृत्तियों के लिए एक पोर्टल।","కర్ణాటక ప్రభుత్వ అనేక శాఖల ఉపకార వేతనాలకు ఒకే పోర్టల్.","கர்நாடக அரசின் பல துறைகளின் உதவித்தொகைக்கான ஒரே போர்ட்டல்."],
+ benefit:["The amount is different for each scholarship. See the portal for the one that fits you.","ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿವೇತನಕ್ಕೆ ಮೊತ್ತ ಬೇರೆ. ನಿಮಗೆ ಹೊಂದುವುದನ್ನು ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ನೋಡಿ.","हर छात्रवृत्ति की राशि अलग है। अपने लिए सही छात्रवृत्ति पोर्टल पर देखें।","ప్రతి ఉపకార వేతనానికి మొత్తం వేరు. మీకు సరిపోయేది పోర్టల్‌లో చూడండి.","ஒவ்வொரு உதவித்தொகைக்கும் தொகை வேறு. உங்களுக்குப் பொருந்துவதை போர்ட்டலில் பாருங்கள்."],
+ rules:[R.state('Karnataka')],confirm:['c_ssp'],docs:[['aadhaar',1],['bank',1],['marks',1],['admit',1],['income',0],['caste',0],['dom',0]],steps:['sv','sreg','sfill','sup','ssub','strack','stech'],terms:[]}
+];
+const byId=id=>SCHEMES.find(s=>s.id===id);
+const sDesc=s=>s.desc[LI[ST.lang]]||s.desc[0];
+const sBen=s=>s.benefit[LI[ST.lang]]||s.benefit[0];
+const ruleText=r=>t(r.k,...(r.a?r.a():[]));
+const FL={state:'fState',age:'fAge',landOwn:'fLand',area:'fArea',farming:'fFarming',tax:'fTax',level:'fLevel',ctype:'fCtype',income:'fIncome',category:'fCat',gender:'fGender',disab:'fDis',minority:'fMin',marks:'fMarks'};
+
+/* ============ Eligibility engine ============ */
+function evalScheme(s,p){
+  const res=s.rules.map(r=>{
+    const miss=r.f.filter(f=>p[f]===''||p[f]==null||(typeof p[f]==='number'&&isNaN(p[f])));
+    if(miss.length)return{r,st:'u',miss};
+    return{r,st:r.t(p)?'p':'f'};
+  });
+  const fails=res.filter(x=>x.st==='f'),unk=res.filter(x=>x.st==='u');
+  let st='elig';
+  if(fails.length)st='not';else if(unk.length)st='miss';else if(s.confirm.length)st='may';
+  return{st,res,fails,miss:[...new Set(unk.flatMap(x=>x.miss))]};
+}
+const evalFor=s=>{const p=ST.profiles[s.aud];return p?evalScheme(s,p):null};
+const STL={elig:'stElig',may:'stMay',not:'stNot',miss:'stMiss',none:'stNone'};
+const BCL={elig:'b-elig',may:'b-may',not:'b-not',miss:'b-miss',none:'b-none'};
+function whyHTML(s,ev,full){
+  if(!ev)return '';
+  if(ev.st==='elig')return `<div class="why">${t('whyElig')}</div>`;
+  if(ev.st==='may')return `<div class="why">${t('whyMay')}<ul>${s.confirm.map(c=>`<li>${t(c)}</li>`).join('')}</ul></div>`;
+  if(ev.st==='not')return `<div class="why">${t('whyNot')}<ul>${(full?ev.fails:ev.fails.slice(0,2)).map(x=>`<li>${esc(ruleText(x.r))}</li>`).join('')}</ul></div>`;
+  return `<div class="why">${t('whyMiss',ev.miss.map(m=>t(FL[m])).join(', '))}</div>`;
+}
+
+/* ============ Icons ============ */
+const IC={
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+bookmark:'<path d="M6 4h12v17l-6-4-6 4z"/>',bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/>',
+check:'<path d="m5 12 5 5 9-10"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+send:'<path d="M4 12 20 4l-4 16-4-7z"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',volume:'<path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"/>',
+link:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+sprout:'<path d="M12 21v-9M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/>',
+cap:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+grid:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',trash:'<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>'
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
+
+/* ============ Helpers ============ */
+const $=s=>document.querySelector(s);
+function toast(msg){const b=$('#toastBox');b.innerHTML=`<div class="toast" role="status">${esc(msg)}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>b.innerHTML='',3500)}
+const isSaved=id=>!!ST.saved[id];
+function daysLeft(d){const n=new Date();n.setHours(0,0,0,0);return Math.round((new Date(d+'T00:00:00')-n)/864e5)}
+function dlInfo(s){
+  const d=ST.userDL[s.id];
+  if(d){const n=daysLeft(d);let st=n<0?t('dlPassed'):n===0?t('dlToday'):t('daysLeft',n);return{kind:'user',date:d,n,text:t('dlUser',fmtDate(d)),status:st}}
+  if(s.ongoing)return{kind:'ongoing',text:t('dlOngoing')};
+  return{kind:'none',text:t('dlNone')};
+}
+function recordView(id){ST.recent=[id,...ST.recent.filter(x=>x!==id)].slice(0,6);persist()}
+function docProgress(s){const done=s.docs.filter(([k])=>ST.chk[s.id+':'+k]).length;return{done,total:s.docs.length}}
+
+/* ============ Components ============ */
+function statusBadge(s){const ev=evalFor(s);const k=ev?ev.st:'none';return `<span class="badge ${BCL[k]}">${t(STL[k])}</span>`}
+function card(s){
+  const ev=evalFor(s);const dl=dlInfo(s);
+  const sum=s.rules.length?s.rules.slice(0,2).map(ruleText).join(' '):t('whyElig').replace(/.*/,t('fm1')&&sDesc(s));
+  return `<article class="sc">
+   <div class="hd"><div><h3><a href="#/scheme/${s.id}">${esc(s.name)}</a></h3><div class="dept">${esc(t(s.dept))}</div></div>${statusBadge(s)}</div>
+   <p class="desc">${esc(sDesc(s))}</p>
+   <div class="meta">
+    <div><b>${t('benefit')}</b><span class="clamp">${esc(sBen(s))}</span></div>
+    <div><b>${t('whoL')}</b><span class="clamp">${esc(sum)}</span></div>
+    <div><b>${t('lastDate')}</b><span>${esc(dl.text)}</span></div>
+   </div>
+   ${ev&&ev.st!=='elig'&&ev.st!=='may'?whyHTML(s,ev,false):''}
+   <div class="acts">
+    <a class="btn pri sm" href="#/scheme/${s.id}">${t('viewD')}</a>
+    <button class="btn sm ${isSaved(s.id)?'on':''}" data-a="save" data-id="${s.id}" aria-pressed="${isSaved(s.id)}">${ic('bookmark')}${isSaved(s.id)?t('saved'):t('save')}</button>
+    <span class="badge ${s.conf==='stable'?'b-elig':'b-may'}" style="margin-left:auto" title="${esc(t(s.conf==='stable'?'vStable':'vCheck'))}">${t(s.conf==='stable'?'badgeStable':'badgeCheck')}</span>
+   </div></article>`;
+}
+
+/* ============ Pages ============ */
+function pageHome(){
+  return `<section class="hero"><div class="wrap">
+    <h1>${t('heroT')}</h1><p class="lead">${t('heroD')}</p>
+    <form class="sbox" data-form="homesearch" role="search"><input id="hq" type="search" placeholder="${esc(t('searchPh'))}" aria-label="${esc(t('search'))}"><button class="btn grn" type="submit">${ic('search')}<span>${t('search')}</span></button></form>
+   </div></section>
+   <div class="wrap">
+    <div class="aud">
+      <a class="audc" href="#/farmer"><span class="ico">${ic('sprout')}</span><div><h2>${t('nFarmer')}</h2><p>${t('farmerD')}</p></div></a>
+      <a class="audc" href="#/student"><span class="ico">${ic('cap')}</span><div><h2>${t('nStudent')}</h2><p>${t('studentD')}</p></div></a>
+    </div>
+    <section class="blk"><h2>${t('qaT')}</h2><div class="qgrid">
+      <a class="q" href="#/schemes">${ic('search')}<div><b>${t('qSearch')}</b><span>${t('qSearchD')}</span></div></a>
+      <a class="q" href="#/check">${ic('check')}<div><b>${t('qCheck')}</b><span>${t('qCheckD')}</span></div></a>
+      <a class="q" href="#/reminders">${ic('bell')}<div><b>${t('qRem')}</b><span>${t('qRemD')}</span></div></a>
+      <button class="q" data-a="voice">${ic('mic')}<div><b>${t('qVoice')}</b><span>${t('qVoiceD')}</span></div></button>
+    </div></section>
+    <section class="blk"><h2>${t('howT')}</h2><div class="steps3">
+      <div class="stp"><h3>1. ${t('h1')}</h3><p>${t('h1d')}</p></div>
+      <div class="stp"><h3>2. ${t('h2')}</h3><p>${t('h2d')}</p></div>
+      <div class="stp"><h3>3. ${t('h3')}</h3><p>${t('h3d')}</p></div></div></section>
+    <div class="notice">${ic('info')}<div>${t('trust')}</div></div>
+   </div>`;
+}
+const sel=(name,opts,val)=>`<select name="${name}" id="f_${name}"><option value="">${t('select')}</option>${opts.map(([v,l])=>`<option value="${esc(v)}"${String(val)===v?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+const num=(name,val,min,max,step)=>`<input type="number" inputmode="decimal" name="${name}" id="f_${name}" value="${val===''||val==null?'':val}" min="${min}" max="${max}" step="${step||1}">`;
+const field=(name,label,input,hint)=>`<div class="field"><label for="f_${name}">${label}</label>${input}${hint?`<div class="hint">${hint}</div>`:''}</div>`;
+const yn=()=>[['yes',t('yes')],['no',t('no')]];
+function form(kind,err){
+  const p=ST.profiles[kind]||{};
+  const stateF=field('state',t('fState'),sel('state',STATES.map(s=>[s,s]),p.state));
+  let body='';
+  if(kind==='farmer'){
+    body=stateF+field('landOwn',t('fLand'),sel('landOwn',[['owner',t('oOwner')],['tenant',t('oTenant')],['none',t('oNone')]],p.landOwn))
+     +`<div class="row2">`+field('age',t('fAge'),num('age',p.age,10,100),'')+field('area',t('fArea'),num('area',p.area,0,1000,0.1),'')+`</div><div class="hint" style="margin:-8px 0 14px">${t('fAreaH')}</div>`
+     +field('farming',t('fFarming'),sel('farming',[['food',t('fm1')],['commercial',t('fm2')],['animals',t('fm3')]],p.farming))
+     +field('tax',t('fTax'),sel('tax',yn(),p.tax));
+  }else{
+    body=stateF+field('level',t('fLevel'),sel('level',['class9_10','class11_12','diploma','ug','pg','phd'].map(l=>[l,t('lv_'+l)]),p.level))
+     +field('ctype',t('fCtype'),sel('ctype',[['tech',t('ct1')],['other',t('ct2')]],p.ctype))
+     +`<div class="row2">`+field('year',t('fYear'),sel('year',[1,2,3,4,5,6].map(n=>[String(n),String(n)]),p.year),'')+field('income',t('fIncome'),num('income',p.income,0,100000000,1000),'')+`</div>`
+     +`<div class="row2">`+field('category',t('fCat'),sel('category',[['general',t('catGen')],['obc','OBC'],['sc','SC'],['st','ST']],p.category),'')+field('gender',t('fGender'),sel('gender',[['female',t('female')],['male',t('male')],['other',t('other')]],p.gender),'')+`</div>`
+     +field('marks',t('fMarks'),num('marks',p.marks,0,100,0.1))
+     +field('disab',t('fDis'),sel('disab',yn(),p.disab))
+     +field('minority',t('fMin'),sel('minority',yn(),p.minority),t('fMinH'));
+  }
+  return `<form class="card" data-form="${kind}" novalidate><h2 style="margin-bottom:6px">${t(kind==='farmer'?'fFarmerT':'fStudentT')}</h2><p class="hint" style="margin-bottom:14px">${t('fWhy')}</p>
+   ${err?`<div class="err" role="alert">${esc(err)}</div>`:''}${body}
+   <div class="hint" style="margin-bottom:12px">${t('fOpt')}</div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit">${ic('search')}${t('submit')}</button>${ST.profiles[kind]?`<button class="btn" type="button" data-a="clearp" data-kind="${kind}">${t('clearD')}</button>`:''}</div></form>`;
+}
+let resFilter='all';
+function results(kind){
+  const list=SCHEMES.filter(s=>s.aud===kind);
+  if(!ST.profiles[kind])return `<div class="card flat empty">${t('emptyProf')}</div><div class="cards two" style="margin-top:14px">${list.map(card).join('')}</div>`;
+  const rank={elig:0,may:1,miss:2,not:3};
+  const ev=list.map(s=>({s,e:evalFor(s)})).sort((a,b)=>rank[a.e.st]-rank[b.e.st]);
+  const cnt=k=>ev.filter(x=>x.e.st===k).length;
+  const chips=[['all',t('all'),ev.length],['elig',t('stElig'),cnt('elig')],['may',t('stMay'),cnt('may')],['miss',t('stMiss'),cnt('miss')],['not',t('stNot'),cnt('not')]];
+  const shown=ev.filter(x=>resFilter==='all'||x.e.st===resFilter);
+  return `<div class="chips" role="group">${chips.map(([k,l,n])=>`<button class="chip ${resFilter===k?'on':''}" data-a="rf" data-k="${k}">${l} (${n})</button>`).join('')}</div>
+   <div class="cards two">${shown.map(x=>card(x.s)).join('')||`<div class="empty">${t('noRes')}</div>`}</div>`;
+}
+function pageAudience(kind,err){
+  return `<div class="wrap page"><div class="ptitle"><div><h1 style="font-size:1.8rem">${t(kind==='farmer'?'fFarmerH':'fStudentH')}</h1><p>${t(kind==='farmer'?'farmerD':'studentD')}</p></div></div>
+   <div class="layout"><div class="sticky">${form(kind,err)}</div><div><h2 style="margin-bottom:12px">${t('resT')}</h2>${results(kind)}</div></div></div>`;
+}
+function pageCheck(){
+  const sum=k=>{const p=ST.profiles[k];if(!p)return '';const list=SCHEMES.filter(s=>s.aud===k).map(evalFor);const c=x=>list.filter(e=>e.st===x).length;return `<p class="hint" style="margin-top:10px">${t('stElig')}: ${c('elig')} · ${t('stMay')}: ${c('may')} · ${t('stMiss')}: ${c('miss')} · ${t('stNot')}: ${c('not')}</p>`};
+  return `<div class="wrap page"><div class="ptitle"><div><h1 style="font-size:1.8rem">${t('qCheck')}</h1><p>${t('checkD')}</p></div></div>
+   <div class="aud" style="margin-top:0"><a class="audc" href="#/farmer"><span class="ico">${ic('sprout')}</span><div><h2>${t('nFarmer')}</h2><p>${t('farmerD')}</p>${sum('farmer')}</div></a>
+   <a class="audc" href="#/student"><span class="ico">${ic('cap')}</span><div><h2>${t('nStudent')}</h2><p>${t('studentD')}</p>${sum('student')}</div></a></div>
+   <div class="card flat" style="margin-top:20px"><div class="chips" style="margin:0">${['elig','may','miss','not'].map(k=>`<span class="badge ${BCL[k]}">${t(STL[k])}</span>`).join('')}</div>
+   <div class="ctr" style="display:block;margin-top:12px"><p class="hint">${t('whyElig')} / ${t('whyMay').replace(/:$/,'')} / ${t('whyNot').replace(/:$/,'')}</p></div></div></div>`;
+}
+let q='',chipSet=new Set();
+function matches(s){
+  const text=(s.name+' '+s.alias+' '+s.desc.join(' ')+' '+s.benefit.join(' ')+' '+s.tags.join(' ')+' '+s.aud+' '+(s.rules.map(r=>t(r.k)).join(' '))).toLowerCase();
+  const words=q.toLowerCase().split(/\s+/).filter(Boolean);
+  if(!words.every(w=>text.includes(w)))return false;
+  const T={farmer:s.aud==='farmer',student:s.aud==='student',scholarship:s.tags.includes('scholarship'),finance:s.tags.includes('finance'),subsidy:s.tags.includes('subsidy'),insurance:s.tags.includes('insurance'),loan:s.tags.includes('loan'),open:!!s.ongoing,upcoming:ST.userDL[s.id]&&daysLeft(ST.userDL[s.id])>=0};
+  return [...chipSet].every(c=>T[c]);
+}
+function pageSchemes(){
+  const chips=[['farmer',t('nFarmer')],['student',t('nStudent')],['scholarship',t('tScholar')],['finance',t('tFinance')],['subsidy',t('tSubsidy')],['insurance',t('tInsurance')],['loan',t('tLoan')],['open',t('fOngoing')],['upcoming',t('fUpcoming')]];
+  const list=SCHEMES.filter(matches);
+  return `<div class="wrap page"><div class="ptitle"><h1 style="font-size:1.8rem">${t('nSchemes')}</h1></div>
+   <form class="sbox" style="max-width:none;border:1px solid var(--line);margin:0 0 14px" data-form="search"><input id="sq" type="search" value="${esc(q)}" placeholder="${esc(t('searchPh'))}" aria-label="${esc(t('search'))}"><button class="btn pri" type="submit">${ic('search')}<span>${t('search')}</span></button></form>
+   <div class="chips" role="group" aria-label="${esc(t('fSchemes'))}">${chips.map(([k,l])=>`<button class="chip ${chipSet.has(k)?'on':''}" data-a="chip" data-k="${k}" aria-pressed="${chipSet.has(k)}">${l}</button>`).join('')}</div>
+   <p class="hint" style="margin-bottom:12px">${t('count',list.length)}</p>
+   <div class="cards two">${list.map(card).join('')||`<div class="empty">${t('noRes')}</div>`}</div></div>`;
+}
+function eligBlock(s){
+  const p=ST.profiles[s.aud],ev=evalFor(s);
+  const reqs=s.rules.map((r,i)=>{
+    let cls='u',mk='•';
+    if(ev){const x=ev.res[i];cls=x.st;mk=x.st==='p'?'✓':x.st==='f'?'✕':'?'}
+    return `<li><span class="mk ${cls}">${mk}</span><span>${esc(ruleText(r))}</span></li>`}).join('');
+  const conf=s.confirm.map(c=>`<li><span class="mk c">!</span><span>${esc(t(c))}</span></li>`).join('');
+  return `${ev?`<p style="margin-bottom:10px">${statusBadge(s)}</p>${whyHTML(s,ev,true)}<div style="height:12px"></div>`:`<a class="btn pri sm" href="#/${s.aud}" style="margin-bottom:12px">${t('checkYours')}</a>`}
+   <h3 style="margin:6px 0 8px">${t('needs')}</h3><ul class="rl">${reqs||`<li><span class="mk p">✓</span><span>${t('stElig')}</span></li>`}</ul>
+   ${conf?`<h3 style="margin:16px 0 8px">${t('toConfirm')}</h3><ul class="rl">${conf}</ul>`:''}`;
+}
+function docBlock(s){
+  const pr=docProgress(s);
+  return `<p>${t('docProg',pr.done,pr.total)}</p><div class="prog"><i style="width:${pr.total?pr.done/pr.total*100:0}%"></i></div>
+  ${s.docs.map(([k,m])=>`<div class="doc"><input type="checkbox" id="c_${s.id}_${k}" data-chk="${s.id}:${k}" ${ST.chk[s.id+':'+k]?'checked':''}>
+   <label for="c_${s.id}_${k}"><div class="nm">${t('dc_'+k)} <span class="badge ${m?'b-not':'b-none'}">${t(m?'mand':'opt')}</span></div><div class="ds">${t('dw_'+k)}</div><div class="wh"><b>${t('whereGet')}:</b> ${t('dg_'+k)}</div></label></div>`).join('')}
+  <p class="hint" style="margin-top:10px">${t('docNote')}</p>`;
+}
+function remBlock(s){
+  const sv=ST.saved[s.id],d=ST.userDL[s.id],dl=dlInfo(s);
+  let h=`<p style="margin-bottom:10px"><b>${esc(dl.text)}</b>${dl.status?`<br><span class="badge ${dl.n<=7&&dl.n>=0?'b-may':'b-none'}" style="margin-top:6px">${dl.status}</span>`:''}</p>`;
+  h+=field('dl_'+s.id,t('enterDate'),`<input type="date" id="f_dl_${s.id}" value="${d||''}" data-dl="${s.id}">`,t('dateHint'));
+  if(!sv)h+=`<button class="btn pri" data-a="save" data-id="${s.id}">${ic('bookmark')}${t('save')}</button>`;
+  else{
+    h+=`<div class="field"><label>${t('remBefore')}</label><div class="chips">${[15,7,3,1].map(o=>`<button class="chip ${sv.offs.includes(o)?'on':''}" data-a="off" data-id="${s.id}" data-o="${o}" aria-pressed="${sv.offs.includes(o)}">${o===1?t('dBefore1'):t('dBefore',o)}</button>`).join('')}</div></div>`;
+    h+=d?remList(s):`<p class="hint">${t('needDate')}</p>`;
+  }
+  return h;
+}
+function remList(s){
+  const rd=remDates(s.id);
+  return `<ul class="rl" style="margin-bottom:12px">${rd.map(r=>`<li><span class="mk ${r.at<=new Date()?'p':'u'}">${r.at<=new Date()?'✓':'•'}</span><span>${t('remOn',fmtDT(r.at))} <span class="hint">(${r.o===1?t('dBefore1'):t('dBefore',r.o)})</span></span></li>`).join('')||''}</ul>
+   <button class="btn sm" data-a="ics" data-id="${s.id}">${ic('cal')}${t('addCal')}</button>`;
+}
+function pageScheme(id){
+  const s=byId(id);if(!s)return `<div class="wrap page"><p>${t('noRes')}</p></div>`;
+  recordView(id);
+  const steps=s.steps.map(k=>`<li>${esc(t(k,s.url.replace(/^https?:\/\//,'')))}</li>`).join('');
+  const terms=s.terms.length?`<div class="card sec"><h2>${t('dTerms')}</h2><div class="gl">${s.terms.map(k=>`<div>${t(k)}</div>`).join('')}</div></div>`:'';
+  return `<div class="wrap page"><button class="back" data-a="goback">${ic('back')}${t('back')}</button>
+   <div class="ptitle"><div><h1 style="font-size:1.9rem">${esc(s.name)}</h1><p>${esc(t(s.dept))}</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="speak-scheme" data-id="${s.id}">${ic('volume')}${t('listen')}</button>
+    <button class="btn ${isSaved(s.id)?'on':''}" data-a="save" data-id="${s.id}">${ic('bookmark')}${isSaved(s.id)?t('saved'):t('save')}</button></div></div>
+   <div class="dgrid"><div>
+    <div class="card sec"><h2>${t('dWhat')}</h2><p>${esc(sDesc(s))}</p></div>
+    <div class="card sec"><h2>${t('dBenefit')}</h2><p>${esc(sBen(s))}</p></div>
+    <div class="card sec"><h2>${t('dWho')} · ${t('dElig')}</h2>${eligBlock(s)}</div>
+    <div class="card sec"><h2>${t('dDocs')}</h2>${docBlock(s)}</div>
+    <div class="card sec"><h2>${t('dApply')}</h2><ol class="ap">${steps}</ol><p style="margin-top:14px"><a class="btn pri" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${ic('link')}${t('openSite')}</a></p><p class="hint" style="margin-top:6px">${esc(s.url)}</p></div>
+    ${terms}</div>
+    <aside><div class="card sec sticky"><h2>${t('dDeadline')}</h2>${remBlock(s)}</div>
+    <div class="card flat sec"><h3 style="margin-bottom:6px">${t('dInfo')}</h3><span class="badge ${s.conf==='stable'?'b-elig':'b-may'}">${t(s.conf==='stable'?'badgeStable':'badgeCheck')}</span><p class="hint" style="margin-top:8px">${t(s.conf==='stable'?'vStable':'vCheck')}</p></div></aside></div></div>`;
+}
+function remDates(id){
+  const d=ST.userDL[id],sv=ST.saved[id];if(!d||!sv)return [];
+  return sv.offs.slice().sort((a,b)=>b-a).map(o=>{const r=new Date(d+'T09:00:00');r.setDate(r.getDate()-o);return{o,at:r}});
+}
+function notifState(){
+  if(!('Notification' in window))return 'no';
+  return Notification.permission==='granted'?'on':Notification.permission==='denied'?'blocked':'off';
+}
+function notifBox(){
+  const n=notifState();
+  return `<div class="card flat"><h3 style="margin-bottom:6px">${t('notifT')}</h3><p class="hint">${t(n==='on'?'notifOn':n==='blocked'?'notifBlocked':n==='no'?'notifNo':'notifOff')}</p><p class="hint" style="margin-top:4px">${t('notifNote')}</p>
+   <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${n==='off'?`<button class="btn sm pri" data-a="notif">${ic('bell')}${t('notifEnable')}</button>`:''}${n==='on'?`<button class="btn sm" data-a="notiftest">${t('testNotif')}</button>`:''}</div></div>`;
+}
+function savedSchemes(){return Object.keys(ST.saved).map(byId).filter(Boolean)}
+function pageReminders(){
+  const sv=savedSchemes();
+  return `<div class="wrap page"><div class="ptitle"><div><h1 style="font-size:1.8rem">${t('remT')}</h1><p>${t('remD')}</p></div></div>
+  <div class="layout" style="grid-template-columns:${'1fr'}"><div style="display:grid;gap:14px">${notifBox()}
+   ${sv.length?sv.map(s=>{const dl=dlInfo(s);return `<div class="card"><div class="hd" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h3><a href="#/scheme/${s.id}" style="text-decoration:none;color:var(--navy)">${esc(s.name)}</a></h3><p class="hint">${esc(dl.text)}${dl.status?' · '+dl.status:''}</p></div><button class="btn sm ghost" data-a="save" data-id="${s.id}">${ic('trash')}${t('remove')}</button></div><div style="margin-top:12px">${remBlock(s)}</div></div>`}).join(''):`<div class="card flat empty">${t('noSaved')}</div>`}
+  </div></div></div>`;
+}
+function pageDashboard(){
+  const rec=[];['farmer','student'].forEach(k=>{if(ST.profiles[k])SCHEMES.filter(s=>s.aud===k).forEach(s=>{const e=evalFor(s);if(e.st==='elig'||e.st==='may')rec.push({s,e})})});
+  const li=(s,extra)=>`<div class="li"><div><a href="#/scheme/${s.id}">${esc(s.name)}</a>${extra?`<small>${extra}</small>`:''}</div>${statusBadge(s)}</div>`;
+  const sv=savedSchemes();
+  const ups=sv.filter(s=>ST.userDL[s.id]).sort((a,b)=>ST.userDL[a.id].localeCompare(ST.userDL[b.id]));
+  const counts=['farmer','student'].filter(k=>ST.profiles[k]).map(k=>{const l=SCHEMES.filter(s=>s.aud===k).map(evalFor);const c=x=>l.filter(e=>e.st===x).length;return `<div style="margin-bottom:12px"><b>${t(k==='farmer'?'nFarmer':'nStudent')}</b><div class="ctr" style="margin-top:6px"><div><b>${c('elig')}</b><span>${t('stElig')}</span></div><div><b>${c('may')}</b><span>${t('stMay')}</span></div><div><b>${c('miss')}</b><span>${t('stMiss')}</span></div><div><b>${c('not')}</b><span>${t('stNot')}</span></div></div></div>`}).join('');
+  const active=ups.filter(s=>daysLeft(ST.userDL[s.id])>=0&&ST.saved[s.id].offs.length).length;
+  const docs=[...new Set([...sv.map(s=>s.id),...ST.recent])].map(byId).filter(Boolean);
+  return `<div class="wrap page"><div class="ptitle"><h1 style="font-size:1.8rem">${t('dashT')}</h1><div style="display:flex;gap:8px"><a class="btn" href="#/farmer">${t('nFarmer')}</a><a class="btn" href="#/student">${t('nStudent')}</a></div></div>
+  <div class="dash">
+   <div class="card"><h2 style="margin-bottom:8px">${t('recT')}</h2>${rec.length?rec.slice(0,5).map(x=>li(x.s,esc(sBen(x.s)).slice(0,90)+'…')).join(''):`<p class="empty">${t('emptyProf')}</p>`}</div>
+   <div class="card"><h2 style="margin-bottom:8px">${t('savT')}</h2>${sv.length?sv.map(s=>li(s)).join(''):`<p class="empty">${t('noSaved')}</p>`}</div>
+   <div class="card"><h2 style="margin-bottom:8px">${t('eliT')}</h2>${counts||`<p class="empty">${t('emptyProf')}</p>`}</div>
+   <div class="card"><h2 style="margin-bottom:8px">${t('upT')}</h2>${ups.length?ups.map(s=>{const n=daysLeft(ST.userDL[s.id]);return `<div class="li"><div><a href="#/scheme/${s.id}">${esc(s.name)}</a><small>${fmtDate(ST.userDL[s.id])}</small></div><span class="badge ${n>=0&&n<=7?'b-may':'b-none'}">${n<0?t('dlPassed'):n===0?t('dlToday'):t('daysLeft',n)}</span></div>`}).join(''):`<p class="empty">${t('dlNone')}</p>`}</div>
+   <div class="card"><h2 style="margin-bottom:8px">${t('remStT')}</h2><p style="margin-bottom:10px"><b>${t('activeRem',active)}</b></p>${notifBox()}<p style="margin-top:10px"><a href="#/reminders">${t('remT')}</a></p></div>
+   <div class="card"><h2 style="margin-bottom:8px">${t('docT')}</h2>${docs.length?docs.map(s=>{const p=docProgress(s);return `<div class="li" style="display:block"><a href="#/scheme/${s.id}">${esc(s.name)}</a><div class="prog"><i style="width:${p.total?p.done/p.total*100:0}%"></i></div><small style="color:var(--muted)">${t('docProg',p.done,p.total)}</small></div>`}).join(''):`<p class="empty">${t('nothing')}</p>`}</div>
+   <div class="card wide"><h2 style="margin-bottom:8px">${t('recentT')}</h2>${ST.recent.length?ST.recent.map(byId).filter(Boolean).map(s=>li(s)).join(''):`<p class="empty">${t('nothing')}</p>`}</div>
+  </div></div>`;
+}
+
+/* ============ Router & render ============ */
+let route={name:'home'},lastKey='',formErr={};
+function parseRoute(){
+  const h=(location.hash||'#/home').replace(/^#\/?/,'').split('?')[0].split('/');
+  return {name:h[0]||'home',id:h[1]};
+}
+const NAV=[['home','nHome'],['farmer','nFarmer'],['student','nStudent'],['schemes','nSchemes'],['check','nCheck'],['reminders','nRemind'],['dashboard','nDash']];
+function renderChrome(){
+  $('#brand').innerHTML=`<span class="logo">${ic('shield')}</span><span>${t('app')}</span>`;
+  const links=NAV.map(([r,k])=>`<a href="#/${r}" class="${route.name===r||(route.name==='scheme'&&r==='schemes')?'on':''}">${t(k)}</a>`).join('');
+  $('#nav').innerHTML=links;$('#mnav').innerHTML=links;
+  $('#gicon').innerHTML=IC.globe;
+  $('#langSel').innerHTML=LANGS.map(([c,n])=>`<option value="${c}" ${ST.lang===c?'selected':''}>${n}</option>`).join('');
+  $('#burger').innerHTML=ic('menu');
+  $('#foot').innerHTML=`<p style="max-width:80ch">${t('ftNote')}</p>`;
+  $('#fab').innerHTML=`${ic('chat')}<span>${t('chatT')}</span>`;
+  document.documentElement.lang=ST.lang;
+  document.title=t('app');
+  renderAlerts();
+}
+function render(){
+  route=parseRoute();
+  renderChrome();
+  let h='';
+  switch(route.name){
+    case 'farmer':case 'student':h=pageAudience(route.name,formErr[route.name]);break;
+    case 'schemes':h=pageSchemes();break;
+    case 'check':h=pageCheck();break;
+    case 'scheme':h=pageScheme(route.id);break;
+    case 'reminders':h=pageReminders();break;
+    case 'dashboard':h=pageDashboard();break;
+    default:h=pageHome();
+  }
+  const y=window.scrollY;
+  $('#app').innerHTML=h;
+  const key=route.name+'/'+(route.id||'');
+  if(key!==lastKey){window.scrollTo(0,0);lastKey=key}else window.scrollTo(0,y);
+  document.title=t('app');
+}
+window.addEventListener('hashchange',()=>{$('#mnav').classList.remove('open');render()});
+
+/* ============ Reminders: scheduler, alerts, notifications, ICS ============ */
+let alertDismissed=false;
+function dueAlerts(){
+  const out=[];
+  savedSchemes().forEach(s=>{
+    const d=ST.userDL[s.id];if(!d)return;
+    const n=daysLeft(d);if(n<0)return;
+    const offs=ST.saved[s.id].offs.slice().sort((a,b)=>a-b);
+    const hit=offs.find(o=>o>=n);
+    if(hit!==undefined)out.push({s,n});
+  });
+  return out;
+}
+const remText=(s,n)=>n===0?t('remMsg0',s.name):n===1?t('remMsg1',s.name):t('remMsg',s.name,n);
+function renderAlerts(){
+  const a=dueAlerts();
+  $('#alerts').innerHTML=(!alertDismissed&&a.length)?`<div class="alertbar" role="alert"><div class="wrap">${ic('bell')}<span>${a.slice(0,2).map(x=>esc(remText(x.s,x.n))).join(' · ')}</span><button data-a="dismiss" aria-label="${esc(t('close')||'Close')}">${ic('x')}</button></div></div>`:'';
+}
+function checkReminders(){
+  const now=new Date();let changed=false;
+  savedSchemes().forEach(s=>{
+    const d=ST.userDL[s.id];if(!d)return;
+    const n=daysLeft(d);if(n<0)return;
+    const passed=remDates(s.id).filter(r=>r.at<=now);
+    if(!passed.length)return;
+    const latest=passed.sort((a,b)=>a.o-b.o)[0];
+    const key=s.id+'|'+d+'|'+latest.o;
+    if(!ST.fired[key]){
+      ST.fired[key]=1;changed=true;
+      const msg=remText(s,n);
+      toast(msg);
+      if(notifState()==='on'){try{new Notification(t('app'),{body:msg,tag:key})}catch(e){}}
+    }
+  });
+  if(changed){persist();renderAlerts()}
+}
+function makeICS(s){
+  const d=ST.userDL[s.id].replace(/-/g,'');
+  const alarms=ST.saved[s.id].offs.map(o=>`BEGIN:VALARM\r\nTRIGGER:-P${o}D\r\nACTION:DISPLAY\r\nDESCRIPTION:${s.name.replace(/[,;]/g,' ')} deadline\r\nEND:VALARM`).join('\r\n');
+  return `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Scheme Navigator//EN\r\nBEGIN:VEVENT\r\nUID:${s.id}-${d}@scheme-navigator\r\nDTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z\r\nDTSTART;VALUE=DATE:${d}\r\nSUMMARY:${s.name.replace(/[,;]/g,' ')} - last date\r\nDESCRIPTION:Confirm on the official website: ${s.url}\r\n${alarms}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+}
+
+/* ============ Voice: speech-to-text & text-to-speech ============ */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,listening=false,voices=[];
+const loadVoices=()=>{try{voices=speechSynthesis.getVoices()}catch(e){voices=[]}};
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+let voiceWarned=false;
+function speak(text){
+  if(!('speechSynthesis' in window)){return}
+  try{
+    speechSynthesis.cancel();
+    const code=locale(),u=new SpeechSynthesisUtterance(text.replace(/https?:\/\//g,''));
+    u.lang=code;
+    const v=voices.find(x=>x.lang.replace('_','-').toLowerCase()===code.toLowerCase())||voices.find(x=>x.lang.toLowerCase().startsWith(ST.lang));
+    if(v)u.voice=v;
+    else if(voices.length&&!voiceWarned&&ST.lang!=='en'){voiceWarned=true;addMsg('a',t('noVoice'))}
+    u.rate=.92;speechSynthesis.speak(u);
+  }catch(e){}
+}
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}}
+function setMic(on){listening=on;const b=$('#micBtn');if(b){b.classList.toggle('live',on);b.setAttribute('aria-label',t(on?'micStop':'micStart'));b.innerHTML=ic(on?'stop':'mic')}const st=$('#vstat');if(st)st.innerHTML=on?`<span class="live-t">${t('listening')}</span>`:''}
+function startListening(){
+  if(!SR){addMsg('a',t('errUnsup'));return}
+  if(listening){try{rec.stop()}catch(e){}return}
+  stopSpeak();
+  rec=new SR();rec.lang=locale();rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=false;
+  let finalText='',got=false;
+  rec.onstart=()=>setMic(true);
+  rec.onresult=e=>{let tx='';for(let i=0;i<e.results.length;i++)tx+=e.results[i][0].transcript;finalText=tx;got=true;$('#qIn').value=tx};
+  rec.onerror=e=>{setMic(false);if(e.error==='not-allowed'||e.error==='service-not-allowed')addMsg('a',t('errMic'));else if(e.error==='no-speech')addMsg('a',t('errNoSpeech'));else if(e.error==='network')addMsg('a',t('errNet'))};
+  rec.onend=()=>{setMic(false);if(got&&finalText.trim()){$('#qIn').value='';ask(finalText.trim(),true)}};
+  try{rec.start()}catch(e){setMic(false)}
+}
+
+/* ============ Assistant (rule-based, answers only from this site's scheme data) ============ */
+let chat=[];
+const KW={
+ docs:/document|paper|certificate|proof|दस्तावेज|कागज|ದಾಖಲೆ|ದಾಖಲಾತಿ|పత్ర|డాక్యుమెంట్|ஆவண|சான்றிதழ்/i,
+ dl:/deadline|last date|closing|due date|when|अंतिम|तारीख|तिथि|ಕೊನೆಯ|ದಿನಾಂಕ|చివరి|తేదీ|கடைசி|தேதி/i,
+ apply:/apply|application|how to|procedure|आवेदन|अप्लाई|ಅರ್ಜಿ|దరఖాస్తు|விண்ணப்/i,
+ ben:/benefit|amount|how much|money|₹|rupee|लाभ|राशि|कितना|कितनी|ಲಾಭ|ಮೊತ್ತ|ಎಷ್ಟು|ప్రయోజన|మొత్తం|ఎంత|பலன்|தொகை|எவ்வளவு/i,
+ what:/explain|what is|about|tell me|समझा|क्या है|ಏನು|ವಿವರಿಸ|ఏమిటి|వివరించ|என்ன|விளக்/i,
+ elig:/eligible|eligibility|qualify|can i get|am i|पात्र|योग्य|ಅರ್ಹ|అర్హ|தகுதி/i,
+ stu:/student|scholarship|college|study|छात्र|छात्रवृत्ति|पढ़ाई|ವಿದ್ಯಾರ್ಥಿ|ವಿದ್ಯಾರ್ಥಿವೇತನ|విద్యార్థి|ఉపకార|மாணவ|உதவித்தொகை/i,
+ far:/farmer|farm|crop|agricultur|किसान|कृषि|खेती|ರೈತ|ಕೃಷಿ|రైతు|వ్యవసాయ|விவசாய|பயிர்/i
+};
+function findScheme(q){
+  const l=q.toLowerCase();
+  return SCHEMES.find(s=>s.alias.split('|').some(a=>l.includes(a)))||null;
+}
+let ctxScheme=null;
+function answer(q){
+  const l=q.toLowerCase();
+  if(route.name==='scheme'&&byId(route.id))ctxScheme=byId(route.id);
+  const named=findScheme(l);if(named)ctxScheme=named;
+  const s=named||ctxScheme;
+  const linksFor=a=>a.map(x=>({id:x.id,name:x.name}));
+  if(KW.docs.test(q)){
+    if(!s)return{text:t('aDocsGen')};
+    return{text:t('aDocs',s.name,s.docs.map(([k,m])=>t('dc_'+k)+' ('+t(m?'mand':'opt')+')').join(', ')),links:linksFor([s])};
+  }
+  if(KW.dl.test(q)){
+    if(!s)return{text:t('aPick')};
+    const dl=dlInfo(s);
+    return{text:dl.kind==='user'?t('aDlUser',s.name,fmtDate(dl.date)):dl.kind==='ongoing'?t('aDlOn',s.name):t('aDl',s.name),links:linksFor([s])};
+  }
+  if(KW.apply.test(q)&&!KW.elig.test(q)){
+    if(!s)return{text:t('aPick')};
+    return{text:t('aApply',s.name,s.steps.slice(0,5).map((k,i)=>(i+1)+') '+t(k,s.url.replace(/^https?:\/\//,''))).join(' '),s.url),links:linksFor([s])};
+  }
+  if(KW.ben.test(q)){
+    if(!s)return{text:t('aPick')};
+    return{text:t('aBen',s.name,sBen(s)),links:linksFor([s])};
+  }
+  if(KW.what.test(q)&&s)return{text:t('aWhat',s.name,sDesc(s)),links:linksFor([s])};
+  if(KW.elig.test(q)){
+    if(s){
+      const ev=evalFor(s);
+      if(!ev)return{text:t('aNoProf'),links:linksFor([s])};
+      let why=ev.st==='elig'?t('whyElig'):ev.st==='may'?t('whyMay')+' '+s.confirm.map(c=>t(c)).join(' '):ev.st==='not'?t('whyNot')+' '+ev.fails.map(x=>ruleText(x.r)).join(' '):t('whyMiss',ev.miss.map(m=>t(FL[m])).join(', '));
+      return{text:t('aEl1',s.name+' – '+t(STL[ev.st]),why),links:linksFor([s])};
+    }
+    const kinds=['farmer','student'].filter(k=>ST.profiles[k]);
+    if(!kinds.length)return{text:t('aNoProf')};
+    const lines=[],ls=[];
+    kinds.forEach(k=>{SCHEMES.filter(x=>x.aud===k).forEach(x=>{const e=evalFor(x);if(e.st==='elig'||e.st==='may'){lines.push(x.name+' ('+t(STL[e.st])+')');ls.push(x)}})});
+    return{text:lines.length?t('aList')+' '+lines.join(', '):t('stNot'),links:linksFor(ls)};
+  }
+  if(KW.stu.test(q)||KW.far.test(q)){
+    const aud=KW.stu.test(q)&&!KW.far.test(q)?'student':KW.far.test(q)&&!KW.stu.test(q)?'farmer':null;
+    const list=SCHEMES.filter(x=>!aud||x.aud===aud);
+    return{text:t('aList')+' '+list.map(x=>x.name).join(', '),links:linksFor(list)};
+  }
+  if(s)return{text:t('aWhat',s.name,sDesc(s)),links:linksFor([s])};
+  return{text:t('aUnk')};
+}
+function addMsg(who,text,links){
+  chat.push({who,text,links});renderMsgs();
+}
+function renderMsgs(){
+  const box=$('#msgs');if(!box)return;
+  box.innerHTML=chat.map((m,i)=>`<div class="m ${m.who}">${esc(m.text)}${m.links&&m.links.length?`<div class="lk">${m.links.slice(0,6).map(l=>`<a href="#/scheme/${l.id}" data-a="closechat">${esc(l.name.split(' (')[0])}</a>`).join('')}</div>`:''}${m.who==='a'?`<br><button class="say" data-a="say" data-i="${i}">${ic('volume')}${t('listen')}</button>`:''}</div>`).join('');
+  box.scrollTop=box.scrollHeight;
+}
+function ask(text,viaVoice){
+  if(!text)return;
+  addMsg('u',text);
+  const r=answer(text);
+  addMsg('a',r.text,r.links);
+  if(viaVoice&&ST.autoRead)speak(r.text);
+}
+function renderPanel(){
+  const p=$('#panel');
+  p.innerHTML=`<div class="ph">${ic('chat')}<b>${t('chatT')}</b><div class="sp"><button data-a="clearchat" aria-label="${esc(t('clear'))}" title="${esc(t('clear'))}">${ic('trash')}</button><button data-a="closechat" aria-label="Close">${ic('x')}</button></div></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="sug">${[1,2,3,4,5].map(i=>`<button class="chip" data-a="sug" data-i="${i}">${t('sug'+i)}</button>`).join('')}</div>
+  <div class="vrow"><label><input type="checkbox" id="autoRead" ${ST.autoRead?'checked':''}> ${t('readAloud')}</label><span id="vstat" aria-live="polite" style="margin-left:auto"></span></div>
+  <form class="ibar" data-form="chat"><button type="button" class="mic" id="micBtn" data-a="mic" aria-label="${esc(t('micStart'))}">${ic('mic')}</button>
+  <input id="qIn" type="text" placeholder="${esc(t('askPh'))}" aria-label="${esc(t('askPh'))}" autocomplete="off"><button class="iconbtn" type="submit" aria-label="${esc(t('send'))}">${ic('send')}</button></form>`;
+  if(!chat.length)chat.push({who:'a',text:t('chatHi')});
+  renderMsgs();
+}
+function openPanel(){renderPanel();$('#panel').classList.add('open');$('#fab').style.display='none';setTimeout(()=>{const i=$('#qIn');if(i)i.focus()},50)}
+function closePanel(){$('#panel').classList.remove('open');$('#fab').style.display='';stopSpeak();if(listening&&rec){try{rec.stop()}catch(e){}}}
+
+/* ============ Events ============ */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');if(!el)return;
+  const a=el.dataset.a,id=el.dataset.id;
+  switch(a){
+    case 'save':{
+      if(ST.saved[id]){delete ST.saved[id];toast(t('remove')+': '+byId(id).name)}
+      else{ST.saved[id]={offs:[15,7,3,1]};toast(t('saved')+': '+byId(id).name)}
+      persist();render();break}
+    case 'off':{const sv=ST.saved[id];const o=+el.dataset.o;sv.offs=sv.offs.includes(o)?sv.offs.filter(x=>x!==o):[...sv.offs,o];persist();checkReminders();render();break}
+    case 'chip':{const k=el.dataset.k;chipSet.has(k)?chipSet.delete(k):chipSet.add(k);render();break}
+    case 'rf':resFilter=el.dataset.k;render();break;
+    case 'clearp':ST.profiles[el.dataset.kind]=null;persist();resFilter='all';render();break;
+    case 'goback':if(history.length>1)history.back();else location.hash='#/schemes';break;
+    case 'dismiss':alertDismissed=true;renderAlerts();break;
+    case 'notif':
+      if('Notification' in window)Notification.requestPermission().then(()=>{render()});break;
+    case 'notiftest':try{new Notification(t('app'),{body:t('remMsg','Scheme',7)})}catch(err){toast(t('remMsg','Scheme',7))}break;
+    case 'ics':{const s=byId(id);const b=new Blob([makeICS(s)],{type:'text/calendar'});const u=URL.createObjectURL(b);const x=document.createElement('a');x.href=u;x.download=s.id+'-deadline.ics';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);break}
+    case 'speak-scheme':{const s=byId(id);speak(`${s.name}. ${t('dWhat')} ${sDesc(s)} ${t('dBenefit')} ${sBen(s)} ${t('dDocs')} ${s.docs.map(([k])=>t('dc_'+k)).join(', ')}. ${dlInfo(s).text}`);break}
+    case 'voice':openPanel();setTimeout(startListening,150);break;
+    case 'mic':startListening();break;
+    case 'closechat':if(a==='closechat'&&el.tagName==='A'){closePanel()}else closePanel();break;
+    case 'clearchat':chat=[];renderPanel();break;
+    case 'sug':ask(t('sug'+el.dataset.i),false);break;
+    case 'say':speak(chat[+el.dataset.i].text);break;
+  }
+});
+document.addEventListener('change',e=>{
+  const c=e.target;
+  if(c.id==='langSel'){ST.lang=c.value;persist();stopSpeak();voiceWarned=false;chat=[];render();if($('#panel').classList.contains('open'))renderPanel();return}
+  if(c.dataset&&c.dataset.chk){ST.chk[c.dataset.chk]=c.checked;persist();const sid=c.dataset.chk.split(':')[0];const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(c.dataset&&c.dataset.dl){const sid=c.dataset.dl;if(c.value)ST.userDL[sid]=c.value;else delete ST.userDL[sid];persist();checkReminders();const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(c.id==='autoRead'){ST.autoRead=c.checked;persist()}
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('form[data-form]');if(!f)return;
+  e.preventDefault();
+  const k=f.dataset.form,fd=new FormData(f);
+  if(k==='homesearch'){q=(fd.get('hq')||$('#hq').value||'').trim();chipSet=new Set();location.hash='#/schemes';return}
+  if(k==='search'){q=($('#sq').value||'').trim();render();return}
+  if(k==='chat'){const v=$('#qIn').value.trim();$('#qIn').value='';ask(v,false);return}
+  if(k==='farmer'||k==='student'){
+    const g=n=>(fd.get(n)||'').toString().trim(),n=x=>{const v=g(x);return v===''?'':Number(v)};
+    const p=k==='farmer'?{state:g('state'),age:n('age'),landOwn:g('landOwn'),area:n('area'),farming:g('farming'),tax:g('tax')}:{state:g('state'),level:g('level'),ctype:g('ctype'),year:g('year'),income:n('income'),category:g('category'),gender:g('gender'),disab:g('disab'),minority:g('minority'),marks:n('marks')};
+    const req=k==='farmer'?['state','landOwn']:['state','level'];
+    const miss=req.filter(x=>p[x]==='');
+    if(miss.length){formErr[k]=t('errReq',miss.map(m=>t(FL[m])).join(', '));ST.profiles[k]=ST.profiles[k];render();return}
+    formErr[k]='';ST.profiles[k]=p;persist();resFilter='all';render();
+    const r=$('#app .layout > div:last-child');if(r&&window.innerWidth<960)r.scrollIntoView({behavior:'smooth'});
+  }
+});
+$('#burger').addEventListener('click',()=>$('#mnav').classList.toggle('open'));
+$('#fab').addEventListener('click',openPanel);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#panel').classList.contains('open'))closePanel()});
+
+/* ============ Start ============ */
+if(!LANGS.some(l=>l[0]===ST.lang))ST.lang='en';
+render();
+checkReminders();
+setInterval(checkReminders,60000);
+</script>
+</body>
+</html>
