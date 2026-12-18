@@ -5,12 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Government Benefits & Scheme Navigator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0B2545;--navy2:#13315C;--green:#2E7D5B;--green-bg:#E7F3ED;--bg:#F3F5F8;--card:#fff;--line:#DDE3EA;--text:#1B2733;--muted:#566474;--amber:#7A5200;--amber-bg:#FFF4DB;--red:#9F2427;--red-bg:#FCEBEB;--blue-bg:#E8EEF7;--r:10px;--shadow:0 1px 2px rgba(11,37,69,.06),0 4px 14px rgba(11,37,69,.05)}
+:root{--font-ui:Inter,"Noto Sans Devanagari","Noto Sans Kannada","Noto Sans Telugu","Noto Sans Tamil",system-ui,sans-serif}
+html[data-font="manrope"]{--font-ui:Manrope,"Noto Sans Devanagari","Noto Sans Kannada","Noto Sans Telugu","Noto Sans Tamil",system-ui,sans-serif}
+html[data-font="system"]{--font-ui:system-ui,-apple-system,"Segoe UI","Noto Sans Kannada",sans-serif}
+html[data-theme="emerald"]{--navy:#174B3B;--navy2:#21664F;--green:#2E8061;--green-bg:#E7F4EE;--blue-bg:#EAF3EF}
+html[data-theme="indigo"]{--navy:#302D63;--navy2:#45418A;--green:#397B72;--green-bg:#E8F3F1;--blue-bg:#EEEDFA}
+html[data-theme="slate"]{--navy:#334155;--navy2:#475569;--green:#47766A;--green-bg:#EAF1EE;--blue-bg:#EDF1F5}
+
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,"Noto Sans Devanagari","Noto Sans Kannada","Noto Sans Telugu","Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--font-ui)}
 h1,h2,h3{line-height:1.25;margin:0;color:var(--navy);letter-spacing:-.01em}
 h1{font-size:clamp(1.7rem,4.4vw,2.6rem);font-weight:700}
 h2{font-size:1.3rem;font-weight:650}
@@ -27,16 +34,23 @@ header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;t
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:650;line-height:1.2;max-width:260px;font-size:.95rem}
 .brand .logo{width:36px;height:36px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
 nav.main{display:none;gap:2px;margin-left:auto}
-nav.main a{padding:8px 11px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.92rem}
+nav.main a{padding:8px 9px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.88rem;white-space:nowrap}
 nav.main a:hover{background:var(--bg);color:var(--navy)}
 nav.main a.on{color:var(--navy);background:var(--blue-bg)}
 .lang{display:flex;align-items:center;gap:6px;margin-left:auto;color:var(--muted)}
 .lang select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;min-height:40px}
+.appearance-btn{min-height:40px;padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font-weight:650;cursor:pointer;white-space:nowrap}
+.appearance-btn:hover{background:var(--bg)}.appearance-btn span{font-size:.86rem}
+.appearance-panel{position:absolute;right:20px;top:58px;z-index:50;width:min(270px,calc(100vw - 32px));padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(11,37,69,.16);display:grid;gap:7px}
+.appearance-panel[hidden]{display:none}.appearance-panel label{font-size:.82rem;font-weight:650;color:var(--muted);margin-top:4px}
+.appearance-panel select{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);font:inherit}
+
 .burger{background:none;border:1px solid var(--line);border-radius:8px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:var(--navy)}
 .mnav{display:none;border-top:1px solid var(--line);background:#fff;padding:8px 20px 14px}
 .mnav.open{display:block}
 .mnav a{display:block;padding:12px 4px;text-decoration:none;color:var(--text);border-bottom:1px solid var(--bg);font-weight:500}
-@media(min-width:960px){nav.main{display:flex}.lang{margin-left:8px}.burger{display:none}.mnav{display:none!important}}
+@media(min-width:1100px){nav.main{display:flex}.lang{margin-left:8px}.burger{display:none}.mnav{display:none!important}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}.bar{gap:8px}.brand{font-size:.82rem;max-width:145px}.brand .logo{width:32px;height:32px}.appearance-btn{padding:6px 8px}.appearance-btn span{display:none}.lang{gap:3px}.lang select{max-width:94px;padding:7px 6px}}
 /* alerts */
 .alertbar{background:var(--amber-bg);border-bottom:1px solid #F0DDA8;color:var(--amber);font-size:.92rem}
 .alertbar .wrap{display:flex;gap:12px;align-items:center;padding-top:8px;padding-bottom:8px}
@@ -177,6 +191,69 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0 90px;colo
 .live-t{color:#B3261E;font-weight:600}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:70;max-width:90vw;font-size:.92rem;box-shadow:var(--shadow)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== AI Video Application Guide ===== */
+.vg{--vg-navy:#0B2545}
+.vg-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.vg-top h2{margin:0}
+.vg-tag{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--blue-bg);color:var(--navy2);border:1px solid #CBD8EA}
+.vg-tag.ok{background:var(--green-bg);color:#1F6244;border-color:#BFDDCE}
+.vg-tag.warn{background:var(--amber-bg);color:var(--amber);border-color:#F0DDA8}
+.vg-langs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.vg-langs button{min-height:38px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:600;cursor:pointer}
+.vg-langs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.vg-demo{display:flex;gap:8px;align-items:flex-start;background:var(--amber-bg);color:var(--amber);border:1px solid #F0DDA8;border-radius:8px;padding:9px 12px;font-size:.86rem;margin-bottom:12px}
+.vg-demo svg{margin-top:2px}
+.vg-player{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vg-stage{position:relative;aspect-ratio:16/9;background:var(--navy);color:#fff;overflow:hidden;display:flex;flex-direction:column}
+.vg-art{flex:1;min-height:0;display:grid;place-items:center;padding:10px 14px 0}
+.vg-art svg{max-height:100%;max-width:100%;height:100%;width:auto}
+.vg-badge{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.14);padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:600}
+.vg-ttl{position:absolute;top:10px;right:10px;left:96px;text-align:right;font-weight:600;font-size:.95rem;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.vg-cap{min-height:3.4em;margin:6px 10px 10px;background:rgba(0,0,0,.62);border-radius:8px;padding:7px 12px;text-align:center;font-size:clamp(.82rem,2.4vw,1.05rem);line-height:1.4}
+.vg-cap:empty{visibility:hidden}
+.vg-big{position:absolute;inset:0;display:grid;place-items:center;background:rgba(11,37,69,.55);border:0;cursor:pointer;color:#fff}
+.vg-big span{width:72px;height:72px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.vg-big svg{width:32px;height:32px;fill:#fff;stroke:#fff}
+.vg-big[hidden]{display:none}
+.vg-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;background:#fff}
+.vg-ctl button{min-width:42px;min-height:42px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--navy);display:inline-grid;place-items:center;cursor:pointer;padding:0 8px;font-weight:600;font-size:.85rem;gap:4px;grid-auto-flow:column}
+.vg-ctl button:hover{background:var(--bg)}
+.vg-ctl button[aria-pressed=true]{background:var(--green-bg);border-color:#BFDDCE;color:#1F6244}
+.vg-ctl button[aria-pressed=false].tg{color:var(--muted)}
+.vg-ctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vg-ctl .pp svg{fill:currentColor}
+.vg-prog{flex:1 1 100%;order:-1;display:flex;align-items:center;gap:10px;padding:0 2px 4px}
+.vg-prog input{flex:1;accent-color:var(--green);height:24px;min-width:0}
+.vg-prog time{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:84px;text-align:right}
+.vg-sp{flex:1}
+.vg-note{font-size:.84rem;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line);background:var(--bg)}
+.vg-player.vg-fs{position:fixed;inset:0;z-index:100;border-radius:0;display:flex;flex-direction:column;background:#fff}
+.vg-player.vg-fs .vg-stage{aspect-ratio:auto;flex:1}
+.vg-player:fullscreen{display:flex;flex-direction:column;border-radius:0}
+.vg-player:fullscreen .vg-stage{aspect-ratio:auto;flex:1}
+.vg-player video,.vg-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.vg-watch-link{display:inline-flex;align-items:center;gap:7px;margin:8px 0 2px;padding:9px 13px;border-radius:8px;background:var(--green);color:#fff!important;text-decoration:none!important;font-weight:700;font-size:.88rem}.vg-watch-link:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.vg-sub{margin:22px 0 10px}
+ol.vg-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+ol.vg-steps>li{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+ol.vg-steps>li.cur{border-color:var(--green);box-shadow:0 0 0 2px var(--green-bg)}
+.vg-n{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;grid-row:1/3}
+.vg-st h3{margin:0 0 2px}
+.vg-st p{color:var(--text)}
+.vg-ill{grid-column:2;max-width:300px;border:1px solid var(--line);border-radius:10px;background:var(--navy);padding:6px}
+.vg-ill svg{display:block;width:100%;height:auto}
+.vg-hint{margin-top:8px;background:var(--blue-bg);border-radius:8px;padding:8px 10px;font-size:.9rem;color:var(--navy)}
+.vg-hint b{font-weight:600}
+.vg-docs{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
+.vg-docs small{color:var(--muted)}
+.vg-url{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:var(--bg);padding:2px 6px;border-radius:5px;word-break:break-all}
+.vg-apply{margin-top:18px;padding:16px;border:1px solid #BFDDCE;background:var(--green-bg);border-radius:12px;display:grid;gap:8px}
+.vg-apply .btn{justify-self:start}
+.vg-apply .vg-url{justify-self:start;background:#fff}
+.vg-fallback{background:var(--bg);border:1px dashed #B7C3D2;border-radius:10px;padding:12px;color:var(--muted);margin-bottom:12px}
+@media(min-width:720px){ol.vg-steps>li{grid-template-columns:auto 1fr 300px}.vg-ill{grid-column:3;grid-row:1/3}}
+@media(max-width:520px){.vg-ctl button .lb{display:none}.vg-ttl{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -187,6 +264,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0 90px;colo
     <nav class="main" id="nav"></nav>
     <div class="lang"><svg class="i" viewBox="0 0 24 24" id="gicon"></svg>
       <select id="langSel" aria-label="Language"></select></div>
+    <button class="appearance-btn" id="appearanceBtn" data-a="appearance" aria-expanded="false" aria-controls="appearancePanel" title="Appearance settings">Aa <span>Appearance</span></button>
+    <div class="appearance-panel" id="appearancePanel" hidden>
+      <label for="themeSel">Theme</label><select id="themeSel"><option value="classic">Classic navy</option><option value="emerald">Emerald</option><option value="indigo">Indigo</option><option value="slate">Slate</option></select>
+      <label for="fontSel">Font</label><select id="fontSel"><option value="inter">Inter · Clean</option><option value="manrope">Manrope · Modern</option><option value="system">System · Simple</option></select>
+    </div>
     <button class="burger" id="burger" aria-label="Menu"></button>
   </div>
   <div class="mnav" id="mnav"></div>
@@ -198,11 +280,17 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0 90px;colo
 <aside class="panel" id="panel" aria-label="Assistant"></aside>
 <div id="toastBox"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+<script src="./firebase-config.js"></script>
+<script src="./push-client.js"></script>
 <script>
 /* ============ Storage (falls back to memory if the browser blocks localStorage) ============ */
 const mem={};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
-const ST={lang:'en',profiles:{farmer:null,student:null},saved:{},userDL:{},chk:{},recent:[],fired:{},autoRead:true};
+const ST={lang:'en',theme:'classic',font:'inter',profiles:{farmer:null,student:null},saved:{},userDL:{},chk:{},recent:[],fired:{},autoRead:true};
 try{Object.assign(ST,JSON.parse(store.get('gbsn')||'{}'))}catch(e){}
 const persist=()=>store.set('gbsn',JSON.stringify(ST));
 
@@ -218,7 +306,7 @@ nSchemes:["Schemes","ಯೋಜನೆಗಳು","योजनाएँ","పథ�
 nCheck:["Eligibility","ಅರ್ಹತೆ","पात्रता","అర్హత","தகுதி"],
 nRemind:["Reminders","ಜ್ಞಾಪನೆಗಳು","अनुस्मारक","రిమైండర్లు","நினைவூட்டல்கள்"],
 nDash:["Dashboard","ಡ್ಯಾಶ್‌ಬೋರ್ಡ್","डैशबोर्ड","డాష్‌బోర్డ్","டாஷ்போர்டு"],
-heroT:["Find Government Schemes You Are Eligible For","ನೀವು ಅರ್ಹರಾಗಿರುವ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ","आप जिन सरकारी योजनाओं के पात्र हैं, उन्हें खोजें","మీరు అర్హులైన ప్రభుత్వ పథకాలను కనుగొనండి","நீங்கள் தகுதியுள்ள அரசு திட்டங்களைக் கண்டறியுங்கள்"],
+heroT:["Find Government Schemes That May Match Your Profile","ನಿಮ್ಮ ವಿವರಗಳಿಗೆ ಹೊಂದಬಹುದಾದ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ","आप जिन सरकारी योजनाओं के पात्र हैं, उन्हें खोजें","మీరు అర్హులైన ప్రభుత్వ పథకాలను కనుగొనండి","நீங்கள் தகுதியுள்ள அரசு திட்டங்களைக் கண்டறியுங்கள்"],
 heroD:["Discover government benefits, scholarships, subsidies, and financial assistance based on your profile. Understand schemes easily and apply with confidence.","ನಿಮ್ಮ ವಿವರಗಳ ಆಧಾರದ ಮೇಲೆ ಸರ್ಕಾರಿ ಸೌಲಭ್ಯಗಳು, ವಿದ್ಯಾರ್ಥಿವೇತನ, ಸಹಾಯಧನ ಮತ್ತು ಆರ್ಥಿಕ ನೆರವನ್ನು ಹುಡುಕಿ. ಯೋಜನೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಂಡು ವಿಶ್ವಾಸದಿಂದ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.","अपनी जानकारी के आधार पर सरकारी लाभ, छात्रवृत्ति, सब्सिडी और आर्थिक सहायता खोजें। योजनाओं को आसानी से समझें और भरोसे के साथ आवेदन करें।","మీ వివరాల ఆధారంగా ప్రభుత్వ ప్రయోజనాలు, ఉపకార వేతనాలు, సబ్సిడీలు, ఆర్థిక సహాయాన్ని కనుగొనండి. పథకాలను సులభంగా అర్థం చేసుకుని నమ్మకంగా దరఖాస్తు చేయండి.","உங்கள் விவரங்களின் அடிப்படையில் அரசு நலன்கள், உதவித்தொகைகள், மானியங்கள், நிதி உதவிகளைக் கண்டறியுங்கள். திட்டங்களை எளிதாகப் புரிந்து நம்பிக்கையுடன் விண்ணப்பியுங்கள்."],
 searchPh:["Search schemes, scholarships, benefits...","ಯೋಜನೆ, ವಿದ್ಯಾರ್ಥಿವೇತನ, ಸೌಲಭ್ಯಗಳನ್ನು ಹುಡುಕಿ...","योजना, छात्रवृत्ति, लाभ खोजें...","పథకాలు, ఉపకార వేతనాలు, ప్రయోజనాలు వెతకండి...","திட்டங்கள், உதவித்தொகை, நலன்களைத் தேடுங்கள்..."],
 search:["Search","ಹುಡುಕಿ","खोजें","వెతకండి","தேடு"],
@@ -237,7 +325,7 @@ howT:["How it works","ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತ�
 h1:["Tell us about yourself","ನಿಮ್ಮ ಬಗ್ಗೆ ಹೇಳಿ","अपने बारे में बताएँ","మీ గురించి చెప్పండి","உங்களைப் பற்றி சொல்லுங்கள்"],
 h1d:["Answer a few simple questions.","ಕೆಲವು ಸರಳ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.","कुछ आसान सवालों के जवाब दें।","కొన్ని సులభమైన ప్రశ్నలకు సమాధానం ఇవ్వండి.","சில எளிய கேள்விகளுக்குப் பதிலளியுங்கள்."],
 h2:["See matching schemes","ಹೊಂದುವ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ","मेल खाती योजनाएँ देखें","సరిపోయే పథకాలను చూడండి","பொருந்தும் திட்டங்களைப் பாருங்கள்"],
-h2d:["We show if you are eligible, and why.","ನೀವು ಅರ್ಹರೇ ಮತ್ತು ಏಕೆ ಎಂದು ತೋರಿಸುತ್ತೇವೆ.","हम बताते हैं कि आप पात्र हैं या नहीं, और क्यों।","మీరు అర్హులా కాదా, ఎందుకో చూపిస్తాము.","நீங்கள் தகுதியா, ஏன் என்று காட்டுகிறோம்."],
+h2d:["We show possible matches and what you must verify.","ಸಾಧ್ಯವಾದ ಹೊಂದಾಣಿಕೆಗಳನ್ನು ಮತ್ತು ಪರಿಶೀಲಿಸಬೇಕಾದುದನ್ನು ತೋರಿಸುತ್ತೇವೆ.","हम बताते हैं कि आप पात्र हैं या नहीं, और क्यों।","మీరు అర్హులా కాదా, ఎందుకో చూపిస్తాము.","நீங்கள் தகுதியா, ஏன் என்று காட்டுகிறோம்."],
 h3:["Get papers ready and apply","ದಾಖಲೆ ಸಿದ್ಧಪಡಿಸಿ, ಅರ್ಜಿ ಸಲ್ಲಿಸಿ","कागज़ तैयार करें और आवेदन करें","పత్రాలు సిద్ధం చేసి దరఖాస్తు చేయండి","ஆவணங்களைத் தயாரித்து விண்ணப்பியுங்கள்"],
 h3d:["Use the checklist and set a reminder.","ಪರಿಶೀಲನಾ ಪಟ್ಟಿ ಬಳಸಿ, ಜ್ಞಾಪನೆ ಹೊಂದಿಸಿ.","चेकलिस्ट का उपयोग करें और अनुस्मारक लगाएँ।","చెక్‌లిస్ట్ వాడండి, రిమైండర్ పెట్టండి.","சரிபார்ப்புப் பட்டியலைப் பயன்படுத்தி நினைவூட்டல் அமையுங்கள்."],
 trust:["Scheme details here follow official government sources. Amounts, rules and dates can change, so always confirm on the official website before you apply.","ಇಲ್ಲಿನ ವಿವರಗಳು ಸರ್ಕಾರದ ಅಧಿಕೃತ ಮೂಲಗಳನ್ನು ಆಧರಿಸಿವೆ. ಮೊತ್ತ, ನಿಯಮ, ದಿನಾಂಕ ಬದಲಾಗಬಹುದು. ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","यहाँ की जानकारी सरकारी स्रोतों पर आधारित है। राशि, नियम और तारीखें बदल सकती हैं, इसलिए आवेदन से पहले आधिकारिक वेबसाइट पर पुष्टि करें।","ఇక్కడి వివరాలు అధికారిక ప్రభుత్వ మూలాల ఆధారంగా ఉన్నాయి. మొత్తాలు, నియమాలు, తేదీలు మారవచ్చు. దరఖాస్తు చేసే ముందు అధికారిక వెబ్‌సైట్‌లో నిర్ధారించుకోండి.","இங்குள்ள விவரங்கள் அரசின் அதிகாரப்பூர்வ ஆதாரங்களை அடிப்படையாகக் கொண்டவை. தொகை, விதிகள், தேதிகள் மாறலாம். விண்ணப்பிக்கும் முன் அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யுங்கள்."],
@@ -295,8 +383,11 @@ stMiss:["Information required","ಮಾಹಿತಿ ಬೇಕು","जानक�
 stNone:["Check eligibility","ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ","पात्रता जाँचें","అర్హత తనిఖీ చేయండి","தகுதியைச் சரிபார்க்கவும்"],
 noRes:["No schemes found. Try a different word or filter.","ಯೋಜನೆ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಅಥವಾ ಫಿಲ್ಟರ್ ಪ್ರಯತ್ನಿಸಿ.","कोई योजना नहीं मिली। दूसरा शब्द या फ़िल्टर आज़माएँ।","పథకాలు కనబడలేదు. వేరే పదం లేదా ఫిల్టర్ ప్రయత్నించండి.","திட்டங்கள் இல்லை. வேறு சொல் அல்லது வடிகட்டியை முயற்சிக்கவும்."],
 emptyProf:["Fill in your details on the left to see which schemes match you.","ನಿಮಗೆ ಹೊಂದುವ ಯೋಜನೆಗಳನ್ನು ನೋಡಲು ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.","कौन सी योजनाएँ आपके लिए हैं, यह देखने के लिए अपनी जानकारी भरें।","మీకు సరిపోయే పథకాలను చూడటానికి మీ వివరాలు నింపండి.","உங்களுக்குப் பொருந்தும் திட்டங்களைப் பார்க்க விவரங்களை நிரப்புங்கள்."],
-whyElig:["You match all the conditions we can check.","ನಾವು ಪರಿಶೀಲಿಸಬಹುದಾದ ಎಲ್ಲಾ ಷರತ್ತುಗಳಿಗೆ ನೀವು ಹೊಂದುತ್ತೀರಿ.","आप उन सभी शर्तों को पूरा करते हैं जिन्हें हम जाँच सकते हैं।","మేము తనిఖీ చేయగల అన్ని షరతులకు మీరు సరిపోతారు.","நாங்கள் சரிபார்க்கக்கூடிய அனைத்து நிபந்தனைகளுக்கும் நீங்கள் பொருந்துகிறீர்கள்."],
+whyElig:["The basic conditions entered here match. This is only a preliminary screen, not an official eligibility decision.","ಇಲ್ಲಿ ನಮೂದಿಸಿದ ಮೂಲಭೂತ ಷರತ್ತುಗಳು ಹೊಂದಿವೆ. ಇದು ಪ್ರಾಥಮಿಕ ಪರಿಶೀಲನೆ ಮಾತ್ರ; ಅಧಿಕೃತ ಅರ್ಹತಾ ನಿರ್ಧಾರವಲ್ಲ.","यहाँ दर्ज बुनियादी शर्तें मेल खाती हैं। यह केवल प्रारंभिक जाँच है, आधिकारिक पात्रता निर्णय नहीं।","ఇక్కడ నమోదు చేసిన ప్రాథమిక షరతులు సరిపోతున్నాయి. ఇది ప్రాథమిక పరిశీలన మాత్రమే, అధికారిక అర్హత నిర్ణయం కాదు.","இங்கு உள்ளிட்ட அடிப்படை நிபந்தனைகள் பொருந்துகின்றன. இது ஆரம்பச் சரிபார்ப்பு மட்டுமே; அதிகாரப்பூர்வ தகுதி முடிவு அல்ல."],
 whyMay:["You match the conditions we checked. Please confirm these on the official website:","ನಾವು ಪರಿಶೀಲಿಸಿದ ಷರತ್ತುಗಳಿಗೆ ನೀವು ಹೊಂದುತ್ತೀರಿ. ಇವನ್ನು ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ:","आप जाँची गई शर्तों को पूरा करते हैं। कृपया इन्हें आधिकारिक वेबसाइट पर पुष्ट करें:","మేము తనిఖీ చేసిన షరతులకు మీరు సరిపోతారు. వీటిని అధికారిక వెబ్‌సైట్‌లో నిర్ధారించుకోండి:","நாங்கள் சரிபார்த்த நிபந்தனைகளுக்கு நீங்கள் பொருந்துகிறீர்கள். இவற்றை அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யுங்கள்:"],
+whyMayEmpty:["No detailed conditions are checked here yet. Treat this only as a scheme suggestion and confirm all eligibility rules with the department.","ಇಲ್ಲಿ ಇನ್ನೂ ವಿವರವಾದ ಷರತ್ತುಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ. ಇದನ್ನು ಯೋಜನೆಯ ಸೂಚನೆ ಎಂದು ಮಾತ್ರ ಪರಿಗಣಿಸಿ; ಇಲಾಖೆಯಲ್ಲಿ ಎಲ್ಲಾ ಅರ್ಹತಾ ನಿಯಮಗಳನ್ನು ಖಚಿತಪಡಿಸಿ.","यहाँ अभी विस्तृत शर्तों की जाँच नहीं होती। इसे केवल योजना का सुझाव मानें और विभाग से सभी पात्रता नियमों की पुष्टि करें।","ఇక్కడ ఇంకా వివరణాత్మక షరతులు తనిఖీ చేయబడలేదు. దీన్ని పథక సూచనగా మాత్రమే తీసుకుని శాఖ వద్ద అన్ని అర్హత నియమాలను నిర్ధారించండి.","இங்கு விரிவான நிபந்தனைகள் இன்னும் சரிபார்க்கப்படவில்லை. இதைத் திட்டப் பரிந்துரையாக மட்டும் கருதி, துறையிடம் அனைத்து தகுதி விதிகளையும் உறுதிப்படுத்துங்கள்."],
+regionPMFBY:["For Karnataka: the central PMFBY portal says direct online farmer enrolment is not available in Karnataka. Contact the Karnataka agriculture department / local Raitha Samparka Kendra for the current state enrolment route and dates.","ಕರ್ನಾಟಕಕ್ಕೆ: ಕೇಂದ್ರ PMFBY ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ರೈತರು ನೇರವಾಗಿ ಆನ್‌ಲೈನ್ ನೋಂದಣಿ ಮಾಡಲು ಕರ್ನಾಟಕದಲ್ಲಿ ಅವಕಾಶವಿಲ್ಲ ಎಂದು ತಿಳಿಸಿದೆ. ಪ್ರಸ್ತುತ ರಾಜ್ಯ ನೋಂದಣಿ ವಿಧಾನ ಮತ್ತು ದಿನಾಂಕಗಳಿಗಾಗಿ ಕೃಷಿ ಇಲಾಖೆ ಅಥವಾ ಸ್ಥಳೀಯ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರವನ್ನು ಸಂಪರ್ಕಿಸಿ.","कर्नाटक के लिए: केंद्रीय PMFBY पोर्टल बताता है कि कर्नाटक में किसान सीधे ऑनलाइन नामांकन नहीं कर सकते। वर्तमान राज्य प्रक्रिया और तारीखों के लिए कृषि विभाग या स्थानीय किसान संपर्क केंद्र से पूछें।","కర్ణాటకకు: కేంద్ర PMFBY పోర్టల్‌లో రైతులు నేరుగా ఆన్‌లైన్‌లో నమోదు చేసుకోవడం కర్ణాటకలో అందుబాటులో లేదని ఉంది. ప్రస్తుత రాష్ట్ర నమోదు విధానం, తేదీల కోసం వ్యవసాయ శాఖ లేదా స్థానిక రైతు సంపర్క కేంద్రాన్ని సంప్రదించండి.","கர்நாடகத்திற்கு: மத்திய PMFBY தளத்தில் கர்நாடகாவில் விவசாயிகள் நேரடியாக இணையத்தில் பதிவு செய்ய முடியாது என்று கூறுகிறது. தற்போதைய மாநில பதிவு முறை, தேதிகளுக்கு வேளாண்மைத் துறை அல்லது உள்ளூர் ரைதா சம்பர்க்க கேந்திராவை அணுகுங்கள்."],
+kccApplyNote:["KCC does not use one single national online application form. Apply through your bank / eligible lending institution. This link is for scheme eligibility guidance, not a loan approval or application submission.","KCCಗೆ ಒಂದೇ ರಾಷ್ಟ್ರೀಯ ಆನ್‌ಲೈನ್ ಅರ್ಜಿ ನಮೂನೆ ಇಲ್ಲ. ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಅಥವಾ ಅರ್ಹ ಸಾಲ ನೀಡುವ ಸಂಸ್ಥೆಯ ಮೂಲಕ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ. ಈ ಲಿಂಕ್ ಯೋಜನೆಯ ಅರ್ಹತಾ ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ; ಇದು ಸಾಲ ಮಂಜೂರು ಅಥವಾ ಅರ್ಜಿ ಸಲ್ಲಿಕೆ ಅಲ್ಲ.","KCC के लिए एक ही राष्ट्रीय ऑनलाइन आवेदन फॉर्म नहीं है। अपने बैंक या पात्र ऋणदाता संस्था के माध्यम से आवेदन करें। यह लिंक केवल योजना की पात्रता जानकारी के लिए है, आवेदन या ऋण मंजूरी नहीं।","KCC కోసం ఒకే జాతీయ ఆన్‌లైన్ దరఖాస్తు ఫారం లేదు. మీ బ్యాంక్ లేదా అర్హ రుణ సంస్థ ద్వారా దరఖాస్తు చేయండి. ఈ లింక్ పథక అర్హత సమాచారం కోసం మాత్రమే; ఇది దరఖాస్తు లేదా రుణ ఆమోదం కాదు.","KCC-க்கு ஒரே தேசிய இணைய விண்ணப்பப் படிவம் இல்லை. உங்கள் வங்கி அல்லது தகுதியான கடன் நிறுவனத்தின் மூலம் விண்ணப்பியுங்கள். இந்த இணைப்பு தகுதி வழிகாட்டுதலுக்கே; இது விண்ணப்பமோ கடன் ஒப்புதலோ அல்ல."],
 whyNot:["You are not eligible because:","ನೀವು ಅರ್ಹರಲ್ಲ ಏಕೆಂದರೆ:","आप पात्र नहीं हैं क्योंकि:","మీరు అర్హులు కారు ఎందుకంటే:","நீங்கள் தகுதியற்றவர் ஏனெனில்:"],
 whyMiss:["We cannot confirm yet. More information is needed: {0}","ಇನ್ನೂ ಖಚಿತಪಡಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಹೆಚ್ಚಿನ ಮಾಹಿತಿ ಬೇಕು: {0}","अभी पुष्टि नहीं हो सकती। और जानकारी चाहिए: {0}","ఇంకా నిర్ధారించలేము. మరింత సమాచారం కావాలి: {0}","இன்னும் உறுதிசெய்ய முடியவில்லை. கூடுதல் தகவல் தேவை: {0}"],
 addInfo:["Add details","ವಿವರ ಸೇರಿಸಿ","जानकारी जोड़ें","వివరాలు జోడించండి","விவரங்களைச் சேர்"],
@@ -322,9 +413,9 @@ dApply:["How can I apply?","ನಾನು ಹೇಗೆ ಅರ್ಜಿ ಸಲ್�
 dDeadline:["What is the last date?","ಕೊನೆಯ ದಿನಾಂಕ ಯಾವುದು?","अंतिम तिथि क्या है?","చివరి తేదీ ఏది?","கடைசி தேதி என்ன?"],
 dTerms:["Words explained","ಪದಗಳ ಅರ್ಥ","शब्दों का मतलब","పదాల అర్థం","சொற்களின் பொருள்"],
 dInfo:["How reliable is this information?","ಈ ಮಾಹಿತಿ ಎಷ್ಟು ನಂಬಲರ್ಹ?","यह जानकारी कितनी भरोसेमंद है?","ఈ సమాచారం ఎంత నమ్మదగినది?","இந்தத் தகவல் எவ்வளவு நம்பகமானது?"],
-vStable:["Key facts follow the official scheme guidelines. Still confirm amounts and dates on the official website.","ಮುಖ್ಯ ವಿವರಗಳು ಅಧಿಕೃತ ಮಾರ್ಗಸೂಚಿಗಳನ್ನು ಆಧರಿಸಿವೆ. ಆದರೂ ಮೊತ್ತ, ದಿನಾಂಕವನ್ನು ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","मुख्य तथ्य आधिकारिक दिशानिर्देशों पर आधारित हैं। फिर भी राशि और तारीख आधिकारिक वेबसाइट पर जाँचें।","ముఖ్యమైన వివరాలు అధికారిక మార్గదర్శకాల ఆధారంగా ఉన్నాయి. అయినా మొత్తాలు, తేదీలను అధికారిక వెబ్‌సైట్‌లో నిర్ధారించుకోండి.","முக்கிய தகவல்கள் அதிகாரப்பூர்வ வழிகாட்டுதல்களை அடிப்படையாகக் கொண்டவை. இருப்பினும் தொகை, தேதிகளை அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யுங்கள்."],
+vStable:["This page checks only selected basic conditions. It is not a final eligibility decision. Confirm the full, current rules with the department before applying.","ಈ ಪುಟ ಕೆಲವು ಮೂಲಭೂತ ಷರತ್ತುಗಳನ್ನು ಮಾತ್ರ ಪರಿಶೀಲಿಸುತ್ತದೆ. ಇದು ಅಂತಿಮ ಅರ್ಹತಾ ನಿರ್ಧಾರವಲ್ಲ. ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಇಲಾಖೆಯ ಇತ್ತೀಚಿನ ಸಂಪೂರ್ಣ ನಿಯಮಗಳನ್ನು ಖಚಿತಪಡಿಸಿ.","यह पृष्ठ केवल कुछ बुनियादी शर्तों की जाँच करता है। यह अंतिम पात्रता निर्णय नहीं है। आवेदन से पहले विभाग से पूरे और वर्तमान नियमों की पुष्टि करें।","ఈ పేజీ కొన్ని ప్రాథమిక షరతులను మాత్రమే తనిఖీ చేస్తుంది. ఇది తుది అర్హత నిర్ణయం కాదు. దరఖాస్తు ముందు శాఖ నుంచి పూర్తి, తాజా నియమాలను నిర్ధారించండి.","இந்தப் பக்கம் சில அடிப்படை நிபந்தனைகளை மட்டுமே சரிபார்க்கிறது. இது இறுதி தகுதி முடிவு அல்ல. விண்ணப்பிக்கும் முன் துறையிடம் முழுமையான தற்போதைய விதிகளை உறுதிப்படுத்துங்கள்."],
 vCheck:["Amounts and rules differ by state or year. Treat this as a guide and confirm on the official website.","ಮೊತ್ತ ಮತ್ತು ನಿಯಮ ರಾಜ್ಯ ಅಥವಾ ವರ್ಷಕ್ಕೆ ತಕ್ಕಂತೆ ಬದಲಾಗುತ್ತವೆ. ಇದನ್ನು ಮಾರ್ಗದರ್ಶಿಯಾಗಿ ಬಳಸಿ, ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","राशि और नियम राज्य या वर्ष के अनुसार बदलते हैं। इसे मार्गदर्शन मानें और आधिकारिक वेबसाइट पर पुष्टि करें।","మొత్తాలు, నియమాలు రాష్ట్రం లేదా సంవత్సరాన్ని బట్టి మారతాయి. దీన్ని మార్గదర్శిగా తీసుకుని అధికారిక వెబ్‌సైట్‌లో నిర్ధారించుకోండి.","தொகை, விதிகள் மாநிலம் அல்லது ஆண்டுக்கு ஏற்ப மாறும். இதை வழிகாட்டியாகக் கொண்டு அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யுங்கள்."],
-badgeStable:["Official guidelines","ಅಧಿಕೃತ ಮಾರ್ಗಸೂಚಿ","आधिकारिक दिशानिर्देश","అధికారిక మార్గదర్శకాలు","அதிகாரப்பூர்வ வழிகாட்டுதல்"],
+badgeStable:["Basic checks only","ಮೂಲಭೂತ ಪರಿಶೀಲನೆ ಮಾತ್ರ","केवल बुनियादी जाँच","ప్రాథమిక తనిఖీలు మాత్రమే","அடிப்படைச் சரிபார்ப்பு மட்டும்"],
 badgeCheck:["Confirm details","ವಿವರ ಖಚಿತಪಡಿಸಿ","विवरण पुष्ट करें","వివరాలు నిర్ధారించండి","விவரங்களை உறுதிசெய்"],
 checkYours:["Check my eligibility","ನನ್ನ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ","मेरी पात्रता जाँचें","నా అర్హతను తనిఖీ చేయండి","என் தகுதியைச் சரிபார்"],
 needs:["Conditions","ಷರತ್ತುಗಳು","शर्तें","షరతులు","நிபந்தனைகள்"],
@@ -335,7 +426,7 @@ mand:["Required","ಕಡ್ಡಾಯ","ज़रूरी","తప్పని�
 opt:["Optional","ಐಚ್ಛಿಕ","वैकल्पिक","ఐచ్ఛికం","விருப்பம்"],
 whereGet:["Where to get it","ಎಲ್ಲಿ ಸಿಗುತ್ತದೆ","कहाँ से मिलेगा","ఎక్కడ దొరుకుతుంది","எங்கே கிடைக்கும்"],
 docProg:["{0} of {1} documents ready","{1} ರಲ್ಲಿ {0} ದಾಖಲೆ ಸಿದ್ಧ","{1} में से {0} दस्तावेज़ तैयार","{1} లో {0} పత్రాలు సిద్ధం","{1} இல் {0} ஆவணங்கள் தயார்"],
-docNote:["The exact list can change. Check the official website before you apply.","ಪಟ್ಟಿ ಬದಲಾಗಬಹುದು. ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ.","सूची बदल सकती है। आवेदन से पहले आधिकारिक वेबसाइट देखें।","జాబితా మారవచ్చు. దరఖాస్తు చేసే ముందు అధికారిక వెబ్‌సైట్ చూడండి.","பட்டியல் மாறலாம். விண்ணப்பிக்கும் முன் அதிகாரப்பூர்வ இணையதளத்தைப் பாருங்கள்."],
+docNote:["The exact list can change. Check the official website before you apply. Uploaded files are automatically checked for document type on this device.","ಪಟ್ಟಿ ಬದಲಾಗಬಹುದು. ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ. ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ದಾಖಲೆ ಯಾವ ಪ್ರಕಾರದ್ದು ಎಂದು ಈ ಸಾಧನದಲ್ಲೇ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ.","सूची बदल सकती है। आवेदन से पहले आधिकारिक वेबसाइट देखें। अपलोड किए गए दस्तावेज़ का प्रकार इसी डिवाइस पर अपने-आप जाँचा जाता है।","జాబితా మారవచ్చు. దరఖాస్తు చేసే ముందు అధికారిక వెబ్‌సైట్ చూడండి. అప్‌లోడ్ చేసిన పత్రం రకాన్ని ఈ పరికరంలోనే ఆటోమేటిక్‌గా తనిఖీ చేస్తుంది.","பட்டியல் மாறலாம். விண்ணப்பிக்கும் முன் அதிகாரப்பூர்வ இணையதளத்தைப் பாருங்கள். பதிவேற்றிய ஆவணத்தின் வகை இந்தச் சாதனத்திலேயே தானாகச் சரிபார்க்கப்படும்."],
 remT:["Deadline reminders","ಕೊನೆಯ ದಿನಾಂಕ ಜ್ಞಾಪನೆ","अंतिम तिथि अनुस्मारक","చివరి తేదీ రిమైండర్లు","கடைசி தேதி நினைவூட்டல்கள்"],
 remD:["Save a scheme, enter the official last date, and choose when to be reminded. We never guess a date.","ಯೋಜನೆ ಉಳಿಸಿ, ಅಧಿಕೃತ ಕೊನೆಯ ದಿನಾಂಕ ನಮೂದಿಸಿ, ಯಾವಾಗ ನೆನಪಿಸಬೇಕೆಂದು ಆರಿಸಿ. ನಾವು ದಿನಾಂಕವನ್ನು ಊಹಿಸುವುದಿಲ್ಲ.","योजना सहेजें, आधिकारिक अंतिम तिथि भरें और चुनें कि कब याद दिलाएँ। हम तारीख का अंदाज़ा नहीं लगाते।","పథకాన్ని సేవ్ చేసి, అధికారిక చివరి తేదీని నమోదు చేసి, ఎప్పుడు గుర్తు చేయాలో ఎంచుకోండి. మేము తేదీని ఊహించము.","திட்டத்தைச் சேமித்து, அதிகாரப்பூர்வ கடைசி தேதியை உள்ளிட்டு, எப்போது நினைவூட்ட வேண்டும் என்று தேர்ந்தெடுங்கள். தேதியை நாங்கள் ஊகிப்பதில்லை."],
 enterDate:["Official last date","ಅಧಿಕೃತ ಕೊನೆಯ ದಿನಾಂಕ","आधिकारिक अंतिम तिथि","అధికారిక చివరి తేదీ","அதிகாரப்பூர்வ கடைசி தேதி"],
@@ -549,7 +640,7 @@ const SCHEMES=[
  desc:["Crop insurance that pays you if your crop is lost to weather, pests or disease.","ಹವಾಮಾನ, ಕೀಟ ಅಥವಾ ರೋಗದಿಂದ ಬೆಳೆ ನಷ್ಟವಾದರೆ ಪರಿಹಾರ ನೀಡುವ ಬೆಳೆ ವಿಮೆ.","मौसम, कीट या रोग से फसल खराब होने पर भुगतान देने वाला फसल बीमा।","వాతావరణం, తెగుళ్లు లేదా వ్యాధితో పంట నష్టపోతే పరిహారం ఇచ్చే పంట బీమా.","வானிலை, பூச்சி அல்லது நோயால் பயிர் இழந்தால் இழப்பீடு தரும் பயிர்க் காப்பீடு."],
  benefit:["Insurance cover for crop loss. You pay only 2% (kharif food and oilseed crops), 1.5% (rabi) or 5% (cash and fruit/vegetable crops) of the cover amount. The government pays the rest.","ಬೆಳೆ ನಷ್ಟಕ್ಕೆ ವಿಮಾ ರಕ್ಷಣೆ. ನೀವು ವಿಮಾ ಮೊತ್ತದ 2% (ಖಾರಿಫ್ ಆಹಾರ/ಎಣ್ಣೆಬೀಜ), 1.5% (ರಬಿ) ಅಥವಾ 5% (ವಾಣಿಜ್ಯ/ತೋಟಗಾರಿಕೆ) ಮಾತ್ರ ಪಾವತಿಸಿ. ಉಳಿದದ್ದನ್ನು ಸರ್ಕಾರ ಭರಿಸುತ್ತದೆ.","फसल नुकसान पर बीमा सुरक्षा। आप बीमित राशि का केवल 2% (खरीफ अनाज/तिलहन), 1.5% (रबी) या 5% (नकदी/बागवानी) देते हैं। बाकी सरकार देती है।","పంట నష్టానికి బీమా రక్షణ. మీరు బీమా మొత్తంలో 2% (ఖరీఫ్ ఆహార/నూనె గింజలు), 1.5% (రబీ) లేదా 5% (వాణిజ్య/ఉద్యాన పంటలు) మాత్రమే చెల్లించాలి. మిగతాది ప్రభుత్వం చెల్లిస్తుంది.","பயிர் இழப்புக்குக் காப்பீடு. நீங்கள் காப்பீட்டுத் தொகையில் 2% (கரீஃப் உணவு/எண்ணெய் வித்து), 1.5% (ரபி) அல்லது 5% (பணப்பயிர்/தோட்டக்கலை) மட்டும் செலுத்தினால் போதும். மீதியை அரசு செலுத்தும்."],
  rules:[R.land,R.crop],confirm:['c_crop'],docs:[['aadhaar',1],['bank',1],['land',1],['lease',0],['sowing',0]],steps:['sbank','scsc','sv','sup','ssub','stech'],terms:['g_premium','g_season']},
-{id:'kcc',aud:'farmer',tags:['loan'],conf:'check',name:'Kisan Credit Card (KCC)',alias:'kcc|kisan credit|credit card',dept:'d_bank',url:'https://pmkisan.gov.in',ongoing:true,
+{id:'kcc',aud:'farmer',tags:['loan'],conf:'check',name:'Kisan Credit Card (KCC)',alias:'kcc|kisan credit|credit card',dept:'d_bank',url:'https://rules.myscheme.gov.in/en/check-eligibility/kcc',ongoing:true,
  desc:["Easy, low-interest loans for farming costs, such as seeds, fertiliser and tools.","ಬೀಜ, ಗೊಬ್ಬರ, ಉಪಕರಣದಂತಹ ಕೃಷಿ ವೆಚ್ಚಕ್ಕೆ ಸುಲಭ, ಕಡಿಮೆ ಬಡ್ಡಿಯ ಸಾಲ.","बीज, खाद और औज़ार जैसे खेती के खर्च के लिए आसान, कम ब्याज वाला ऋण।","విత్తనాలు, ఎరువులు, పనిముట్ల వంటి సాగు ఖర్చులకు సులభమైన, తక్కువ వడ్డీ రుణం.","விதை, உரம், கருவிகள் போன்ற விவசாயச் செலவுகளுக்கு எளிய, குறைந்த வட்டிக் கடன்."],
  benefit:["A farm loan with interest support when you repay on time. The loan limit and interest rate are set by banks and change over time. Ask your bank for the current figures.","ಸಮಯಕ್ಕೆ ಮರುಪಾವತಿಸಿದರೆ ಬಡ್ಡಿ ರಿಯಾಯಿತಿಯೊಂದಿಗೆ ಕೃಷಿ ಸಾಲ. ಸಾಲದ ಮಿತಿ ಮತ್ತು ಬಡ್ಡಿದರವನ್ನು ಬ್ಯಾಂಕ್‌ಗಳು ನಿರ್ಧರಿಸುತ್ತವೆ ಮತ್ತು ಬದಲಾಗುತ್ತವೆ. ಪ್ರಸ್ತುತ ವಿವರಕ್ಕೆ ಬ್ಯಾಂಕ್ ಕೇಳಿ.","समय पर चुकाने पर ब्याज में छूट के साथ खेती का ऋण। ऋण सीमा और ब्याज दर बैंक तय करते हैं और बदलती रहती हैं। ताज़ा जानकारी बैंक से पूछें।","సకాలంలో చెల్లిస్తే వడ్డీ రాయితీతో వ్యవసాయ రుణం. రుణ పరిమితి, వడ్డీ రేటును బ్యాంకులు నిర్ణయిస్తాయి, అవి మారుతుంటాయి. ప్రస్తుత వివరాలకు బ్యాంక్‌ను అడగండి.","நேரத்தில் திருப்பிச் செலுத்தினால் வட்டிச் சலுகையுடன் விவசாயக் கடன். கடன் வரம்பு, வட்டி விகிதத்தை வங்கிகள் நிர்ணயிக்கும், அவை மாறும். தற்போதைய விவரத்தை வங்கியிடம் கேளுங்கள்."],
  rules:[R.kcc,R.age(18,75)],confirm:['c_kcc'],docs:[['aadhaar',1],['land',1],['bank',1],['lease',0]],steps:['sbank','sup','ssub','stech'],terms:[]},
@@ -606,7 +697,7 @@ const byId=id=>SCHEMES.find(s=>s.id===id);
 const sDesc=s=>s.desc[LI[ST.lang]]||s.desc[0];
 const sBen=s=>s.benefit[LI[ST.lang]]||s.benefit[0];
 const ruleText=r=>t(r.k,...(r.a?r.a():[]));
-const FL={state:'fState',age:'fAge',landOwn:'fLand',area:'fArea',farming:'fFarming',tax:'fTax',level:'fLevel',ctype:'fCtype',income:'fIncome',category:'fCat',gender:'fGender',disab:'fDis',minority:'fMin',marks:'fMarks'};
+const FL={state:'fState',age:'fAge',landOwn:'fLand',area:'fArea',farming:'fFarming',tax:'fTax',level:'fLevel',ctype:'fCtype',income:'fIncome',category:'fCat',gender:'fGender',disab:'fDis',minority:'fMin',marks:'fMarks',course:'fCourse',incomeOk:'fIncomeOk',incomeAmt:'fIncomeAmt',passYear:'fPass'};
 
 /* ============ Eligibility engine ============ */
 function evalScheme(s,p){
@@ -616,8 +707,10 @@ function evalScheme(s,p){
     return{r,st:r.t(p)?'p':'f'};
   });
   const fails=res.filter(x=>x.st==='f'),unk=res.filter(x=>x.st==='u');
-  let st='elig';
-  if(fails.length)st='not';else if(unk.length)st='miss';else if(s.confirm.length)st='may';
+  // This is a screening aid, not the government's full eligibility engine.
+  // Never label a person definitively 'Eligible' based on partial local rules.
+  let st='may';
+  if(fails.length)st='not';else if(unk.length)st='miss';
   return{st,res,fails,miss:[...new Set(unk.flatMap(x=>x.miss))]};
 }
 const evalFor=s=>{const p=ST.profiles[s.aud];return p?evalScheme(s,p):null};
@@ -626,7 +719,7 @@ const BCL={elig:'b-elig',may:'b-may',not:'b-not',miss:'b-miss',none:'b-none'};
 function whyHTML(s,ev,full){
   if(!ev)return '';
   if(ev.st==='elig')return `<div class="why">${t('whyElig')}</div>`;
-  if(ev.st==='may')return `<div class="why">${t('whyMay')}<ul>${s.confirm.map(c=>`<li>${t(c)}</li>`).join('')}</ul></div>`;
+  if(ev.st==='may')return s.confirm.length?`<div class="why">${t('whyMay')}<ul>${s.confirm.map(c=>`<li>${t(c)}</li>`).join('')}</ul></div>`:`<div class="why">${t('whyMayEmpty')}</div>`;
   if(ev.st==='not')return `<div class="why">${t('whyNot')}<ul>${(full?ev.fails:ev.fails.slice(0,2)).map(x=>`<li>${esc(ruleText(x.r))}</li>`).join('')}</ul></div>`;
   return `<div class="why">${t('whyMiss',ev.miss.map(m=>t(FL[m])).join(', '))}</div>`;
 }
@@ -659,7 +752,7 @@ function dlInfo(s){
   if(s.ongoing)return{kind:'ongoing',text:t('dlOngoing')};
   return{kind:'none',text:t('dlNone')};
 }
-function recordView(id){ST.recent=[id,...ST.recent.filter(x=>x!==id)].slice(0,6);persist()}
+function recordView(id){ST.recent=[id,...ST.recent.filter(x=>x!==id)].slice(0,6);persist();if(window.schemePush){window.schemePush.trackScheme(id).catch(()=>{});}}
 function docProgress(s){const done=s.docs.filter(([k])=>ST.chk[s.id+':'+k]).length;return{done,total:s.docs.length}}
 
 /* ============ Components ============ */
@@ -675,7 +768,7 @@ function card(s){
     <div><b>${t('whoL')}</b><span class="clamp">${esc(sum)}</span></div>
     <div><b>${t('lastDate')}</b><span>${esc(dl.text)}</span></div>
    </div>
-   ${ev&&ev.st!=='elig'&&ev.st!=='may'?whyHTML(s,ev,false):''}
+   ${ev&&ev.st!=='elig'?whyHTML(s,ev,false):''}
    <div class="acts">
     <a class="btn pri sm" href="#/scheme/${s.id}">${t('viewD')}</a>
     <button class="btn sm ${isSaved(s.id)?'on':''}" data-a="save" data-id="${s.id}" aria-pressed="${isSaved(s.id)}">${ic('bookmark')}${isSaved(s.id)?t('saved'):t('save')}</button>
@@ -734,7 +827,7 @@ function form(kind,err){
    <div class="hint" style="margin-bottom:12px">${t('fOpt')}</div>
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit">${ic('search')}${t('submit')}</button>${ST.profiles[kind]?`<button class="btn" type="button" data-a="clearp" data-kind="${kind}">${t('clearD')}</button>`:''}</div></form>`;
 }
-let resFilter='all';
+let resFilter='rel';
 function results(kind){
   const list=SCHEMES.filter(s=>s.aud===kind);
   if(!ST.profiles[kind])return `<div class="card flat empty">${t('emptyProf')}</div><div class="cards two" style="margin-top:14px">${list.map(card).join('')}</div>`;
@@ -763,11 +856,11 @@ function matches(s){
   const text=(s.name+' '+s.alias+' '+s.desc.join(' ')+' '+s.benefit.join(' ')+' '+s.tags.join(' ')+' '+s.aud+' '+(s.rules.map(r=>t(r.k)).join(' '))).toLowerCase();
   const words=q.toLowerCase().split(/\s+/).filter(Boolean);
   if(!words.every(w=>text.includes(w)))return false;
-  const T={farmer:s.aud==='farmer',student:s.aud==='student',scholarship:s.tags.includes('scholarship'),finance:s.tags.includes('finance'),subsidy:s.tags.includes('subsidy'),insurance:s.tags.includes('insurance'),loan:s.tags.includes('loan'),open:!!s.ongoing,upcoming:ST.userDL[s.id]&&daysLeft(ST.userDL[s.id])>=0};
+  const T={farmer:s.aud==='farmer',student:s.aud==='student',scholarship:s.tags.includes('scholarship'),finance:s.tags.includes('finance'),subsidy:s.tags.includes('subsidy'),insurance:s.tags.includes('insurance'),loan:s.tags.includes('loan'),open:!!s.ongoing,prize:s.tags.includes('prize'),upcoming:ST.userDL[s.id]&&daysLeft(ST.userDL[s.id])>=0};
   return [...chipSet].every(c=>T[c]);
 }
 function pageSchemes(){
-  const chips=[['farmer',t('nFarmer')],['student',t('nStudent')],['scholarship',t('tScholar')],['finance',t('tFinance')],['subsidy',t('tSubsidy')],['insurance',t('tInsurance')],['loan',t('tLoan')],['open',t('fOngoing')],['upcoming',t('fUpcoming')]];
+  const chips=[['farmer',t('nFarmer')],['student',t('nStudent')],['scholarship',t('tScholar')],['finance',t('tFinance')],['subsidy',t('tSubsidy')],['insurance',t('tInsurance')],['loan',t('tLoan')],['prize','Prize money'],['open',t('fOngoing')],['upcoming',t('fUpcoming')]];
   const list=SCHEMES.filter(matches);
   return `<div class="wrap page"><div class="ptitle"><h1 style="font-size:1.8rem">${t('nSchemes')}</h1></div>
    <form class="sbox" style="max-width:none;border:1px solid var(--line);margin:0 0 14px" data-form="search"><input id="sq" type="search" value="${esc(q)}" placeholder="${esc(t('searchPh'))}" aria-label="${esc(t('search'))}"><button class="btn pri" type="submit">${ic('search')}<span>${t('search')}</span></button></form>
@@ -809,6 +902,11 @@ function remList(s){
   return `<ul class="rl" style="margin-bottom:12px">${rd.map(r=>`<li><span class="mk ${r.at<=new Date()?'p':'u'}">${r.at<=new Date()?'✓':'•'}</span><span>${t('remOn',fmtDT(r.at))} <span class="hint">(${r.o===1?t('dBefore1'):t('dBefore',r.o)})</span></span></li>`).join('')||''}</ul>
    <button class="btn sm" data-a="ics" data-id="${s.id}">${ic('cal')}${t('addCal')}</button>`;
 }
+function schemeRegionNotice(s){
+  if(s.id==='pmfby'&&ST.profiles.farmer&&ST.profiles.farmer.state==='Karnataka')return `<div class="warnbox" role="note">${esc(t('regionPMFBY'))}</div>`;
+  if(s.id==='kcc')return `<div class="notice" role="note">${ic('info')}<div>${esc(t('kccApplyNote'))}</div></div>`;
+  return '';
+}
 function pageScheme(id){
   const s=byId(id);if(!s)return `<div class="wrap page"><p>${t('noRes')}</p></div>`;
   recordView(id);
@@ -816,13 +914,15 @@ function pageScheme(id){
   const terms=s.terms.length?`<div class="card sec"><h2>${t('dTerms')}</h2><div class="gl">${s.terms.map(k=>`<div>${t(k)}</div>`).join('')}</div></div>`:'';
   return `<div class="wrap page"><button class="back" data-a="goback">${ic('back')}${t('back')}</button>
    <div class="ptitle"><div><h1 style="font-size:1.9rem">${esc(s.name)}</h1><p>${esc(t(s.dept))}</p></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="speak-scheme" data-id="${s.id}">${ic('volume')}${t('listen')}</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn grn" href="#/apply/${s.id}">Apply Now</a><button class="btn" data-a="speak-scheme" data-id="${s.id}">${ic('volume')}${t('listen')}</button>
     <button class="btn ${isSaved(s.id)?'on':''}" data-a="save" data-id="${s.id}">${ic('bookmark')}${isSaved(s.id)?t('saved'):t('save')}</button></div></div>
    <div class="dgrid"><div>
+    ${schemeRegionNotice(s)}
     <div class="card sec"><h2>${t('dWhat')}</h2><p>${esc(sDesc(s))}</p></div>
     <div class="card sec"><h2>${t('dBenefit')}</h2><p>${esc(sBen(s))}</p></div>
     <div class="card sec"><h2>${t('dWho')} · ${t('dElig')}</h2>${eligBlock(s)}</div>
     <div class="card sec"><h2>${t('dDocs')}</h2>${docBlock(s)}</div>
+    ${vgSection(s)}
     <div class="card sec"><h2>${t('dApply')}</h2><ol class="ap">${steps}</ol><p style="margin-top:14px"><a class="btn pri" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${ic('link')}${t('openSite')}</a></p><p class="hint" style="margin-top:6px">${esc(s.url)}</p></div>
     ${terms}</div>
     <aside><div class="card sec sticky"><h2>${t('dDeadline')}</h2>${remBlock(s)}</div>
@@ -838,7 +938,7 @@ function notifState(){
 }
 function notifBox(){
   const n=notifState();
-  return `<div class="card flat"><h3 style="margin-bottom:6px">${t('notifT')}</h3><p class="hint">${t(n==='on'?'notifOn':n==='blocked'?'notifBlocked':n==='no'?'notifNo':'notifOff')}</p><p class="hint" style="margin-top:4px">${t('notifNote')}</p>
+  return `<div class="card flat"><h3 style="margin-bottom:6px">${t('notifT')}</h3><p class="hint">${t(n==='on'?'notifOn':n==='blocked'?'notifBlocked':n==='no'?'notifNo':'notifOff')}</p><p class="hint" style="margin-top:4px">${t('notifNote')} With push notifications enabled, reminders can arrive even when this website is closed. This requires notification permission, an installed/compatible browser, and a verified deadline for the scheme.</p>
    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${n==='off'?`<button class="btn sm pri" data-a="notif">${ic('bell')}${t('notifEnable')}</button>`:''}${n==='on'?`<button class="btn sm" data-a="notiftest">${t('testNotif')}</button>`:''}</div></div>`;
 }
 function savedSchemes(){return Object.keys(ST.saved).map(byId).filter(Boolean)}
@@ -869,14 +969,24 @@ function pageDashboard(){
   </div></div>`;
 }
 
+/* ============ Appearance preferences ============ */
+function applyAppearance(){
+  const theme=['classic','emerald','indigo','slate'].includes(ST.theme)?ST.theme:'classic';
+  const font=['inter','manrope','system'].includes(ST.font)?ST.font:'inter';
+  document.documentElement.dataset.theme=theme;
+  document.documentElement.dataset.font=font;
+  const ts=document.getElementById('themeSel'),fs=document.getElementById('fontSel');
+  if(ts)ts.value=theme;if(fs)fs.value=font;
+}
 /* ============ Router & render ============ */
 let route={name:'home'},lastKey='',formErr={};
 function parseRoute(){
   const h=(location.hash||'#/home').replace(/^#\/?/,'').split('?')[0].split('/');
   return {name:h[0]||'home',id:h[1]};
 }
-const NAV=[['home','nHome'],['farmer','nFarmer'],['student','nStudent'],['schemes','nSchemes'],['check','nCheck'],['reminders','nRemind'],['dashboard','nDash']];
+const NAV=[['home','nHome'],['farmer','nFarmer'],['student','nStudent'],['schemes','nSchemes'],['prizes','nPrize'],['applications','nApps'],['profile','nProfile'],['dashboard','nDash']];
 function renderChrome(){
+  applyAppearance();
   $('#brand').innerHTML=`<span class="logo">${ic('shield')}</span><span>${t('app')}</span>`;
   const links=NAV.map(([r,k])=>`<a href="#/${r}" class="${route.name===r||(route.name==='scheme'&&r==='schemes')?'on':''}">${t(k)}</a>`).join('');
   $('#nav').innerHTML=links;$('#mnav').innerHTML=links;
@@ -955,7 +1065,8 @@ function makeICS(s){
 /* ============ Voice: speech-to-text & text-to-speech ============ */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=null,listening=false,voices=[];
-const loadVoices=()=>{try{voices=speechSynthesis.getVoices()}catch(e){voices=[]}};
+const loadVoices=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){voices=[]}};
+if('speechSynthesis' in window){loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices);}
 if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
 let voiceWarned=false;
 function speak(text){
@@ -1004,6 +1115,7 @@ function findScheme(q){
 let ctxScheme=null;
 function answer(q){
   const l=q.toLowerCase();
+  {const x=extraAnswer(q,l);if(x)return x}
   if(route.name==='scheme'&&byId(route.id))ctxScheme=byId(route.id);
   const named=findScheme(l);if(named)ctxScheme=named;
   const s=named||ctxScheme;
@@ -1076,11 +1188,37 @@ function renderPanel(){
 function openPanel(){renderPanel();$('#panel').classList.add('open');$('#fab').style.display='none';setTimeout(()=>{const i=$('#qIn');if(i)i.focus()},50)}
 function closePanel(){$('#panel').classList.remove('open');$('#fab').style.display='';stopSpeak();if(listening&&rec){try{rec.stop()}catch(e){}}}
 
+/* ============ Local backup / restore ============ */
+function exportBackup(){
+  const keep=['lang','theme','font','profiles','saved','userDL','chk','recent','fired','apps','name','cert','autoRead'];
+  const state={};keep.forEach(k=>{if(ST[k]!==undefined)state[k]=ST[k]});
+  const blob=new Blob([JSON.stringify({app:'government-benefits-scheme-navigator',version:1,createdAt:new Date().toISOString(),state},null,2)],{type:'application/json'});
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='scheme-navigator-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
+  toast('Backup downloaded. Uploaded documents are not included.');
+}
+async function restoreBackup(file){
+  if(!file)return;
+  try{
+    const data=JSON.parse(await file.text());
+    if(data.app!=='government-benefits-scheme-navigator'||data.version!==1||!data.state||typeof data.state!=='object')throw new Error('This is not a supported Scheme Navigator backup.');
+    if(!confirm('Restore this backup? It will replace your saved profile, schemes, reminders and application notes on this device. Uploaded documents will remain unchanged.'))return;
+    const keep=['lang','theme','font','profiles','saved','userDL','chk','recent','fired','apps','name','cert','autoRead'];
+    keep.forEach(k=>{if(Object.prototype.hasOwnProperty.call(data.state,k))ST[k]=data.state[k]});
+    if(!LANGS.some(l=>l[0]===ST.lang))ST.lang='en';
+    if(!['classic','emerald','indigo','slate'].includes(ST.theme))ST.theme='classic';
+    if(!['inter','manrope','system'].includes(ST.font))ST.font='inter';
+    persist();render();toast('Backup restored. Uploaded documents were not restored.');
+  }catch(e){alert(e.message||'Could not restore this backup.');}
+}
+
 /* ============ Events ============ */
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el)return;
   const a=el.dataset.a,id=el.dataset.id;
   switch(a){
+    case 'appearance':{const panel=$('#appearancePanel'),btn=$('#appearanceBtn');panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)$('#themeSel').focus();break}
+    case 'exportbackup':exportBackup();break;
+    case 'pickbackup':$('#backupFile').click();break;
     case 'save':{
       if(ST.saved[id]){delete ST.saved[id];toast(t('remove')+': '+byId(id).name)}
       else{ST.saved[id]={offs:[15,7,3,1]};toast(t('saved')+': '+byId(id).name)}
@@ -1088,11 +1226,11 @@ document.addEventListener('click',e=>{
     case 'off':{const sv=ST.saved[id];const o=+el.dataset.o;sv.offs=sv.offs.includes(o)?sv.offs.filter(x=>x!==o):[...sv.offs,o];persist();checkReminders();render();break}
     case 'chip':{const k=el.dataset.k;chipSet.has(k)?chipSet.delete(k):chipSet.add(k);render();break}
     case 'rf':resFilter=el.dataset.k;render();break;
-    case 'clearp':ST.profiles[el.dataset.kind]=null;persist();resFilter='all';render();break;
+    case 'clearp':ST.profiles[el.dataset.kind]=null;persist();resFilter='rel';render();break;
     case 'goback':if(history.length>1)history.back();else location.hash='#/schemes';break;
     case 'dismiss':alertDismissed=true;renderAlerts();break;
     case 'notif':
-      if('Notification' in window)Notification.requestPermission().then(()=>{render()});break;
+      if(window.schemePush){window.schemePush.enable().then(msg=>{if(msg)toast(msg);render()}).catch(err=>{toast(err.message||'Could not enable notifications')})}else{toast('Push notification files are not configured yet.')}break;
     case 'notiftest':try{new Notification(t('app'),{body:t('remMsg','Scheme',7)})}catch(err){toast(t('remMsg','Scheme',7))}break;
     case 'ics':{const s=byId(id);const b=new Blob([makeICS(s)],{type:'text/calendar'});const u=URL.createObjectURL(b);const x=document.createElement('a');x.href=u;x.download=s.id+'-deadline.ics';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);break}
     case 'speak-scheme':{const s=byId(id);speak(`${s.name}. ${t('dWhat')} ${sDesc(s)} ${t('dBenefit')} ${sBen(s)} ${t('dDocs')} ${s.docs.map(([k])=>t('dc_'+k)).join(', ')}. ${dlInfo(s).text}`);break}
@@ -1106,7 +1244,10 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const c=e.target;
+  if(c.id==='backupFile'&&c.files&&c.files[0]){restoreBackup(c.files[0]);c.value='';return}
   if(c.id==='langSel'){ST.lang=c.value;persist();stopSpeak();voiceWarned=false;chat=[];render();if($('#panel').classList.contains('open'))renderPanel();return}
+  if(c.id==='themeSel'){ST.theme=c.value;persist();applyAppearance();return}
+  if(c.id==='fontSel'){ST.font=c.value;persist();applyAppearance();return}
   if(c.dataset&&c.dataset.chk){ST.chk[c.dataset.chk]=c.checked;persist();const sid=c.dataset.chk.split(':')[0];const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(c.dataset&&c.dataset.dl){const sid=c.dataset.dl;if(c.value)ST.userDL[sid]=c.value;else delete ST.userDL[sid];persist();checkReminders();const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(c.id==='autoRead'){ST.autoRead=c.checked;persist()}
@@ -1120,11 +1261,11 @@ document.addEventListener('submit',e=>{
   if(k==='chat'){const v=$('#qIn').value.trim();$('#qIn').value='';ask(v,false);return}
   if(k==='farmer'||k==='student'){
     const g=n=>(fd.get(n)||'').toString().trim(),n=x=>{const v=g(x);return v===''?'':Number(v)};
-    const p=k==='farmer'?{state:g('state'),age:n('age'),landOwn:g('landOwn'),area:n('area'),farming:g('farming'),tax:g('tax')}:{state:g('state'),level:g('level'),ctype:g('ctype'),year:g('year'),income:n('income'),category:g('category'),gender:g('gender'),disab:g('disab'),minority:g('minority'),marks:n('marks')};
-    const req=k==='farmer'?['state','landOwn']:['state','level'];
+    const p=k==='farmer'?{state:g('state'),age:n('age'),landOwn:g('landOwn'),area:n('area'),farming:g('farming'),tax:g('tax')}:studentProfile(g,n);
+    const req=k==='farmer'?['state','landOwn']:['state','level','incomeOk'];
     const miss=req.filter(x=>p[x]==='');
     if(miss.length){formErr[k]=t('errReq',miss.map(m=>t(FL[m])).join(', '));ST.profiles[k]=ST.profiles[k];render();return}
-    formErr[k]='';ST.profiles[k]=p;persist();resFilter='all';render();
+    formErr[k]='';ST.profiles[k]=p;persist();resFilter='rel';render();
     const r=$('#app .layout > div:last-child');if(r&&window.innerWidth<960)r.scrollIntoView({behavior:'smooth'});
   }
 });
@@ -1132,11 +1273,939 @@ $('#burger').addEventListener('click',()=>$('#mnav').classList.toggle('open'));
 $('#fab').addEventListener('click',openPanel);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#panel').classList.contains('open'))closePanel()});
 
+/* ============ v2 additions ============ */
+ST.cert=ST.cert||{issue:'',expiry:''};ST.docs=ST.docs||{};ST.apps=ST.apps||{};ST.name=ST.name||'';
+Object.keys(ST.docs).forEach(k=>{ST.docs[k].busy=false;if(k!=='income')ST.docs[k].verdict=null});
+Object.assign(S,{
+ nPrize:["Prize Money"],nApps:["Applications"],nProfile:["My profile"],
+ fCourse:["Course / stream"],fIncomeOk:["Income details status"],fIncomeAmt:["Family income"],fPass:["Year you passed your last exam"],
+ lv_primary:["Primary School (Classes 1–5)","ಪ್ರಾಥಮಿಕ ಶಾಲೆ (1–5)","प्राथमिक विद्यालय (कक्षा 1–5)","ప్రాథమిక పాఠశాల (1–5)","தொடக்கப் பள்ளி (1–5)"],
+ lv_middle:["Middle School (Classes 6–8)","ಮಾಧ್ಯಮಿಕ ಶಾಲೆ (6–8)","माध्यमिक विद्यालय (कक्षा 6–8)","మధ్య పాఠశాల (6–8)","நடுநிலைப் பள்ளி (6–8)"],
+ d_tribal:["Ministry of Tribal Affairs"],
+ r_catAny:["You should belong to one of these categories: {0}."],
+ c_prize:["Prize money is for students who pass in the first attempt and live in Karnataka. Marks rules and the apply window are set each year, so confirm on the official portal. Some sources say OBC students may also qualify; confirm on the portal."],
+ c_prize2:["The Minority Welfare Department sets the marks rules and apply window. Confirm on the official portal."],
+ c_kb:["Apply through your Raitha Samparka Kendra or district agriculture office. Availability depends on your area and the yearly budget."],
+ c_pre:["Your school must be recognised. Your school also checks your application."]
+});
+S.lv_class9_10[0]='High School (Classes 9–10)';S.lv_class11_12[0]='PUC (Classes 11–12)';S.lv_ug[0]='Undergraduate';S.lv_pg[0]='Postgraduate';S.lv_diploma[0]='Diploma';
+R.catAny=l=>({k:'r_catAny',f:['category'],t:p=>l.includes(p.category),a:()=>[l.map(x=>x.toUpperCase()).join(' / ')]});
+
+/* ----- more schemes (only ones with a verifiable official basis; amounts left out when not verified) ----- */
+const STD=['aadhaar',1],_d=(a)=>a;
+const pm=(id,name,level,desc)=>({id,aud:'student',tags:['scholarship','prize'],conf:'check',name,alias:'prize sslc '+id,dept:'d_ka',url:'https://ssp.karnataka.gov.in',ongoing:false,amount:null,
+ desc:[desc],benefit:['A cash award. The amount is not shown because the sources I could find disagree. Confirm the amount on the official portal.'],
+ rules:[R.state('Karnataka'),R.catAny(['sc','st']),R.level([level])],confirm:['c_prize'],docs:[['aadhaar',1],['caste',1],['marks',1],['bank',1],['admit',0]],steps:['sv','sreg','sfill','sup','ssub','strack','stech'],terms:[]});
+SCHEMES.push(
+ pm('prize-sslc','Prize Money – SSLC (SC/ST students, Karnataka)','class9_10','Cash award from the Karnataka Social Welfare Department for SC/ST students who pass SSLC.'),
+ pm('prize-puc','Prize Money – PUC (SC/ST students, Karnataka)','class11_12','Cash award for SC/ST students who pass PUC.'),
+ pm('prize-diploma','Prize Money – Diploma (SC/ST students, Karnataka)','diploma','Cash award for SC/ST students who pass a diploma course.'),
+ pm('prize-degree','Prize Money – Undergraduate (SC/ST students, Karnataka)','ug','Cash award for SC/ST students who pass an undergraduate course.'),
+ pm('prize-pg','Prize Money – Postgraduate (SC/ST students, Karnataka)','pg','Cash award for SC/ST students who pass a postgraduate course.'),
+ {id:'ka-min-incentive',aud:'student',tags:['scholarship','prize'],conf:'check',name:'Incentive for SSLC and 2nd PUC students (Karnataka minorities)',alias:'minority incentive',dept:'d_ka',url:'https://ssp.karnataka.gov.in',ongoing:false,amount:null,
+  desc:['A one-time incentive for minority students in Karnataka who pass SSLC or 2nd PUC.'],benefit:['A one-time cash incentive. The amount is not shown because I could not confirm it from an official page. Check the official portal.'],
+  rules:[R.state('Karnataka'),R.min,R.level(['class9_10','class11_12'])],confirm:['c_prize2'],docs:[['aadhaar',1],['marks',1],['bank',1]],steps:['sv','sreg','sfill','sup','ssub','strack','stech'],terms:[]},
+ {id:'pre-sc',aud:'student',tags:['scholarship'],conf:'check',name:'Pre-Matric Scholarship for SC Students (Classes 9–10)',alias:'pre matric sc|pre-matric sc',dept:'d_social',url:'https://scholarships.gov.in',ongoing:false,
+  desc:['Scholarship for SC students studying in Classes 9 and 10.'],benefit:['A yearly amount for studies. The amount depends on your situation. Confirm the current rates on the portal.'],
+  rules:[R.cat('sc'),R.level(['class9_10']),R.income(250000)],confirm:['c_pre'],docs:[['aadhaar',1],['caste',1],['income',1],['bank',1],['marks',1],['admit',1]],steps:['sv','sreg','sfill','sup','ssub','strack','stech'],terms:[]},
+ {id:'pre-min',aud:'student',tags:['scholarship'],conf:'check',name:'Pre-Matric Scholarship for Minorities (Classes 1–10)',alias:'pre matric minority|pre-matric minority',dept:'d_minor',url:'https://scholarships.gov.in',ongoing:false,
+  desc:['Scholarship for minority students in Classes 1 to 10 from low-income families.'],benefit:['A yearly amount for studies. The amount depends on the class. Confirm the current rates on the portal.'],
+  rules:[R.min,R.level(['primary','middle','class9_10']),R.income(100000),R.marks(50)],confirm:['c_pre'],docs:[['aadhaar',1],['income',1],['bank',1],['marks',1],['admit',1]],steps:['sv','sreg','sfill','sup','ssub','strack','stech'],terms:[]},
+ {id:'post-st',aud:'student',tags:['scholarship'],conf:'check',name:'Post-Matric Scholarship for ST Students',alias:'st scholarship|scheduled tribe|post matric st|post-matric st',dept:'d_tribal',url:'https://scholarships.gov.in',ongoing:false,
+  desc:['Money for course fees and living costs for ST students studying after Class 10.'],benefit:['Helps pay course fees and gives a monthly allowance. The amount depends on your course. Confirm on the portal.'],
+  rules:[R.cat('st'),R.level(POST),R.income(250000)],confirm:['c_inst'],docs:[['aadhaar',1],['caste',1],['income',1],['bank',1],['marks',1],['admit',1]],steps:['sv','sreg','sfill','sup','ssub','strack','stech'],terms:['g_post']},
+ {id:'krishi-bhagya',aud:'farmer',tags:['subsidy','irrigation'],conf:'check',name:'Krishi Bhagya (Karnataka farm ponds and rainwater harvesting)',alias:'krishi bhagya|farm pond',dept:'d_ka',url:'https://raitamitra.karnataka.gov.in',ongoing:false,
+  desc:['A Karnataka Agriculture Department scheme that supports farm ponds and rainwater saving for rain-fed farmers.'],benefit:['A subsidy on farm ponds and related items. The share and the items change by year, so ask your Raitha Samparka Kendra.'],
+  rules:[R.state('Karnataka'),R.land],confirm:['c_kb'],docs:[['aadhaar',1],['land',1],['bank',1]],steps:['soff','sv','sup','ssub','stech'],terms:['g_subsidy']}
+);
+SCHEMES.forEach(s=>{if(!s.info)s.info=s.url});
+
+/* ----- education model ----- */
+const COURSES={class11_12:[['arts','Arts'],['commerce','Commerce'],['science','Science']],diploma:[['engg','Engineering / Technology'],['dother','Other diploma']],ug:[['BA','BA'],['BCom','BCom'],['BSc','BSc'],['BE','BE'],['BTech','BTech'],['BCA','BCA'],['BBA','BBA'],['uother','Other degree course']],pg:[['MA','MA'],['MCom','MCom'],['MSc','MSc'],['MEMTech','ME / MTech'],['MCA','MCA'],['MBA','MBA'],['pother','Other PG course']]};
+const TECHC=['engg','BE','BTech','MEMTech'];
+const LEVELS=['primary','middle','class9_10','class11_12','diploma','ug','pg'];
+function courseField(level,val){
+  if(!level)return '';
+  if(!COURSES[level])return `<div class="hint" style="margin-bottom:14px">${esc(t('lv_'+level))}: no course or stream to choose at this level.</div>`;
+  return field('course',t('fCourse'),sel('course',COURSES[level],val));
+}
+const money=n=>'₹'+Number(n).toLocaleString('en-IN');
+function calcText(amt,per){
+  if(amt===''||isNaN(amt))return '';
+  const a=Number(amt);return per==='monthly'?`Monthly family income: ${money(a)} · Calculated annual family income: ${money(a*12)} (monthly × 12)`:`Annual family income: ${money(a)} · About ${money(Math.round(a/12))} a month`;
+}
+function studentProfile(g,n){
+  const level=g('level'),course=g('course'),per=g('incomePeriod')||'annual',amt=n('incomeAmt');
+  const ctype=course?(TECHC.includes(course)?'tech':'other'):(COURSES[level]?'':'other');
+  return {state:g('state'),level,course,ctype,passYear:g('passYear'),category:g('category'),gender:g('gender'),marks:n('marks'),disab:g('disab'),minority:g('minority'),incomeAmt:amt,incomePeriod:per,income:amt===''?'':(per==='monthly'?amt*12:amt),incomeOk:g('incomeOk')};
+}
+function incomeSummary(p){
+  if(!p||p.income===''||p.income==null)return '';
+  const m=p.incomePeriod==='monthly'?p.incomeAmt:Math.round(p.income/12);
+  return `<div class="why" style="margin-bottom:12px"><b>Monthly family income:</b> ${money(m)}${p.incomePeriod==='monthly'?'':' (calculated)'}<br><b>Annual family income:</b> ${money(p.income)}${p.incomePeriod==='monthly'?' (monthly × 12, used for eligibility)':' (used for eligibility)'}</div>`;
+}
+const INC_WARN='<b>Income Update Required!</b><br>Please update your family income details and renew your income certificate if required before proceeding. Incorrect or outdated income information may affect your eligibility or application and could lead to rejection.';
+function form(kind,err){
+  const p=ST.profiles[kind]||{};
+  const stateF=field('state',t('fState'),sel('state',STATES.map(s=>[s,s]),p.state));
+  let body='';
+  if(kind==='farmer'){
+    body=stateF+field('landOwn',t('fLand'),sel('landOwn',[['owner',t('oOwner')],['tenant',t('oTenant')],['none',t('oNone')]],p.landOwn))
+     +`<div class="row2">`+field('age',t('fAge'),num('age',p.age,10,100),'')+field('area',t('fArea'),num('area',p.area,0,1000,0.1),'')+`</div><div class="hint" style="margin:-8px 0 14px">${t('fAreaH')}</div>`
+     +field('farming',t('fFarming'),sel('farming',[['food',t('fm1')],['commercial',t('fm2')],['animals',t('fm3')]],p.farming))
+     +field('tax',t('fTax'),sel('tax',yn(),p.tax));
+  }else{
+    const yrs=[];for(let y=new Date().getFullYear();y>=new Date().getFullYear()-6;y--)yrs.push([String(y),String(y)]);
+    body=`<div class="why" style="background:var(--amber-bg);color:var(--amber);margin-bottom:14px"><b>Please make sure your family income details are correct and updated.</b> Your income information is important for checking scholarship eligibility.</div>`
+     +stateF+field('level',t('fLevel'),sel('level',LEVELS.map(l=>[l,t('lv_'+l)]),p.level))
+     +`<div id="courseWrap">${courseField(p.level,p.course)}</div>`
+     +field('passYear',t('fPass'),sel('passYear',yrs,p.passYear),t('fOpt'))
+     +field('category',t('fCat'),sel('category',[['general',t('catGen')],['ews','EWS (General)'],['obc','OBC'],['sc','SC'],['st','ST'],['other','Other']],p.category),'General category students are matched to merit and income based schemes too.')
+     +`<div class="field"><label for="f_incomeAmt">${t('fIncomeAmt')}</label><div class="row2"><select name="incomePeriod" id="f_incomePeriod" aria-label="Monthly or annual"><option value="annual"${p.incomePeriod!=='monthly'?' selected':''}>Per year (annual)</option><option value="monthly"${p.incomePeriod==='monthly'?' selected':''}>Per month (monthly)</option></select>${num('incomeAmt',p.incomeAmt,0,100000000,1)}</div><div class="hint" id="incCalc">${esc(calcText(p.incomeAmt,p.incomePeriod))}</div></div>`
+     +field('incomeOk','Are your family income details and income certificate up to date?',sel('incomeOk',[['yes','Yes, updated'],['no','No, need to update']],p.incomeOk))
+     +`<div class="why" id="incWarn" style="display:${p.incomeOk==='no'?'block':'none'};background:var(--red-bg);color:var(--red);margin:-6px 0 14px">${INC_WARN}<p style="margin-top:8px"><a class="btn sm" href="#/profile">Update income certificate</a></p></div>`
+     +field('marks',t('fMarks'),num('marks',p.marks,0,100,0.1))
+     +`<div class="row2">`+field('gender',t('fGender'),sel('gender',[['female',t('female')],['male',t('male')],['other',t('other')]],p.gender),'')+field('disab',t('fDis'),sel('disab',yn(),p.disab),'')+`</div>`
+     +field('minority',t('fMin'),sel('minority',yn(),p.minority),t('fMinH'));
+  }
+  return `<form class="card" data-form="${kind}" novalidate><h2 style="margin-bottom:6px">${t(kind==='farmer'?'fFarmerT':'fStudentT')}</h2><p class="hint" style="margin-bottom:14px">${t('fWhy')}</p>
+   ${err?`<div class="err" role="alert">${esc(err)}</div>`:''}${body}
+   <div class="hint" style="margin-bottom:12px">${t('fOpt')}</div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit">${ic('search')}${t('submit')}</button>${ST.profiles[kind]?`<button class="btn" type="button" data-a="clearp" data-kind="${kind}">${t('clearD')}</button>`:''}</div></form>`;
+}
+function pageAudience(kind,err){
+  const p=ST.profiles[kind];
+  return `<div class="wrap page"><div class="ptitle"><div><h1 style="font-size:1.8rem">${t(kind==='farmer'?'fFarmerH':'fStudentH')}</h1><p>${t(kind==='farmer'?'farmerD':'studentD')}</p></div></div>
+   <div class="layout"><div class="sticky">${form(kind,err)}</div><div><h2 style="margin-bottom:12px">${t('resT')}</h2>
+   ${kind==='student'&&p?incomeSummary(p)+(p.incomeOk==='no'?`<div class="why" style="background:var(--red-bg);color:var(--red);margin-bottom:12px">${INC_WARN} Results below still use the income you entered.</div>`:''):''}${results(kind)}</div></div></div>`;
+}
+function results(kind){
+  const list=SCHEMES.filter(s=>s.aud===kind);
+  if(!ST.profiles[kind])return `<div class="card flat empty">${t('emptyProf')}</div><div class="cards two" style="margin-top:14px">${list.map(card).join('')}</div>`;
+  const rank={elig:0,may:1,miss:2,not:3};
+  const ev=list.map(s=>({s,e:evalFor(s)})).sort((a,b)=>rank[a.e.st]-rank[b.e.st]);
+  const cnt=k=>ev.filter(x=>x.e.st===k).length;
+  const rel=ev.filter(x=>x.e.st!=='not');
+  const chips=[['rel','Relevant to you',rel.length],['elig',t('stElig'),cnt('elig')],['may',t('stMay'),cnt('may')],['miss',t('stMiss'),cnt('miss')],['not',t('stNot'),cnt('not')],['all',t('all'),ev.length]];
+  const shown=ev.filter(x=>resFilter==='all'||(resFilter==='rel'?x.e.st!=='not':x.e.st===resFilter));
+  let hint='';
+  if(!cnt('elig')&&!cnt('may')){
+    const freq={};ev.forEach(x=>x.e.fails.forEach(f=>{const k=ruleText(f.r);freq[k]=(freq[k]||0)+1}));
+    const top=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,3);
+    hint=`<div class="why" style="margin-bottom:14px"><b>No scheme matches fully yet.</b>${cnt('miss')?` ${cnt('miss')} scheme(s) need more details from you. Add the missing details to see if you qualify.`:''}${top.length?`<br>Most common reasons: <ul>${top.map(([k,n])=>`<li>${esc(k)} (${n})</li>`).join('')}</ul>`:''}You can also browse <a href="#/schemes">all schemes</a> or the <a href="#/prizes">prize money section</a>.</div>`;
+  }
+  return `${hint}<div class="notice" role="note" style="margin:0 0 14px">${ic('info')}<div>This is a preliminary matching tool. It checks only selected profile conditions and may miss scheme-specific or current-year rules. A department / bank / official portal makes the final decision.</div></div><div class="chips" role="group">${chips.map(([k,l,n])=>`<button class="chip ${resFilter===k?'on':''}" data-a="rf" data-k="${k}">${l} (${n})</button>`).join('')}</div>
+   <div class="cards two">${shown.map(x=>card(x.s)).join('')||`<div class="empty">${t('noRes')}</div>`}</div>`;
+}
+function card(s){
+  const ev=evalFor(s);const dl=dlInfo(s);
+  const sum=s.rules.length?s.rules.slice(0,2).map(ruleText).join(' '):t('whyMayEmpty');
+  return `<article class="sc">
+   <div class="hd"><div><h3><a href="#/scheme/${s.id}">${esc(s.name)}</a></h3><div class="dept">${esc(t(s.dept))}</div></div>${statusBadge(s)}</div>
+   <p class="desc">${esc(sDesc(s))}</p>
+   <div class="meta">
+    <div><b>${t('benefit')}</b><span class="clamp">${esc(sBen(s))}</span></div>
+    <div><b>${t('whoL')}</b><span class="clamp">${esc(sum)}</span></div>
+    <div><b>${t('lastDate')}</b><span>${esc(dl.text)}</span></div>
+   </div>
+   ${ev&&ev.st!=='elig'?whyHTML(s,ev,false):''}
+   <div class="acts">
+    <a class="btn pri sm" href="#/scheme/${s.id}">${t('viewD')}</a>
+    <a class="btn grn sm" href="#/apply/${s.id}">Apply Now</a>
+    <button class="btn sm ${isSaved(s.id)?'on':''}" data-a="save" data-id="${s.id}" aria-pressed="${isSaved(s.id)}">${ic('bookmark')}${isSaved(s.id)?t('saved'):t('save')}</button>
+   </div>
+   <div class="hint"><a href="${esc(s.info||s.url)}" target="_blank" rel="noopener noreferrer">Official scheme details</a> · <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Official application link</a> · <span class="badge ${s.conf==='stable'?'b-elig':'b-may'}">${t(s.conf==='stable'?'badgeStable':'badgeCheck')}</span></div></article>`;
+}
+
+/* ----- income certificate ----- */
+const NADAKACHERI='https://nadakacheri.karnataka.gov.in';
+const CERT_MSG={m5:'Your income certificate may expire in 5 months. Please plan to renew it.',m3:'Reminder: Your income certificate is expiring soon. Please update your certificate.',m2:'Urgent Reminder: Your income certificate may expire in 2 months. Renew it before applying for schemes that require a valid certificate.',expired:'Your income certificate has expired. Please renew it before applying for schemes that require a valid certificate.'};
+function certInfo(){
+  const c=ST.cert;if(!c||!c.expiry)return null;
+  const n=daysLeft(c.expiry);
+  return{n,bucket:n<0?'expired':n<=61?'m2':n<=92?'m3':n<=153?'m5':'ok'};
+}
+function checkCert(){
+  const ci=certInfo();if(!ci||!CERT_MSG[ci.bucket])return;
+  const key='cert|'+ST.cert.expiry+'|'+ci.bucket;if(ST.fired[key])return;
+  ST.fired[key]=1;persist();toast(CERT_MSG[ci.bucket]);
+  if(notifState()==='on'){try{new Notification('Income certificate',{body:CERT_MSG[ci.bucket],tag:key})}catch(e){}}
+}
+
+/* ----- document storage (this device only) ----- */
+const DB={db:null,mem:{},ready:null,
+ init(){return new Promise(res=>{if(!window.indexedDB){res();return}try{const r=indexedDB.open('gbsn-docs',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('f'))r.result.createObjectStore('f')};r.onsuccess=()=>{this.db=r.result;res()};r.onerror=()=>res()}catch(e){res()}})},
+ async put(k,b){await this.ready;if(!this.db){this.mem[k]=b;return}return new Promise(res=>{try{const tx=this.db.transaction('f','readwrite');tx.objectStore('f').put(b,k);tx.oncomplete=()=>res();tx.onerror=()=>res()}catch(e){this.mem[k]=b;res()}})},
+ async get(k){await this.ready;if(!this.db)return this.mem[k]||null;return new Promise(res=>{try{const r=this.db.transaction('f').objectStore('f').get(k);r.onsuccess=()=>res(r.result||this.mem[k]||null);r.onerror=()=>res(this.mem[k]||null)}catch(e){res(this.mem[k]||null)}})},
+ async del(k){await this.ready;if(!this.db){delete this.mem[k];return}return new Promise(res=>{try{const tx=this.db.transaction('f','readwrite');tx.objectStore('f').delete(k);tx.oncomplete=()=>res();tx.onerror=()=>res()}catch(e){delete this.mem[k];res()}})},
+ async clear(){await this.ready;this.mem={};if(!this.db)return;return new Promise(res=>{try{const tx=this.db.transaction('f','readwrite');tx.objectStore('f').clear();tx.oncomplete=()=>res();tx.onerror=()=>res()}catch(e){res()}})}
+};
+DB.ready=DB.init();
+const docErr={};
+
+/* ----- OCR + classification (runs in the browser; engine files load from a CDN) ----- */
+const TESS='https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js';
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+const PDFW='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector('script[src="'+src+'"]'))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('could not load OCR engine'));document.head.appendChild(s)})}
+async function fileToText(file){
+  if(file.type==='application/pdf'){
+    await loadScript(PDFJS);pdfjsLib.GlobalWorkerOptions.workerSrc=PDFW;
+    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+    const pages=Math.min(pdf.numPages,2);let text='';
+    for(let i=1;i<=pages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();text+=' '+tc.items.map(x=>x.str).join(' ')}
+    if(text.replace(/\s/g,'').length>=40)return{text,conf:100};
+    await loadScript(TESS);text='';const confs=[];
+    for(let i=1;i<=pages;i++){const pg=await pdf.getPage(i);const vp=pg.getViewport({scale:2});const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;const r=await Tesseract.recognize(cv,'eng');text+=' '+r.data.text;confs.push(r.data.confidence)}
+    return{text,conf:confs.reduce((a,b)=>a+b,0)/confs.length};
+  }
+  await loadScript(TESS);
+  const r=await Tesseract.recognize(file,'eng');
+  return{text:r.data.text,conf:r.data.confidence};
+}
+const KWS={
+ income:[['income certificate',3],['annual income',2],['family income',2],['income',1],['tahsildar',1],['tahsildar',0],['revenue',1],['rupees',1]],
+ caste:[['caste certificate',3],['scheduled caste',2],['scheduled tribe',2],['caste',2],['community',1],['backward',1],['category',1]],
+ aadhaar:[['aadhaar',3],['uidai',3],['unique identification',3],['enrolment',1],['government of india',1],['dob',1]],
+ bank:[['passbook',3],['account number',2],['a/c no',2],['account no',2],['ifsc',3],['branch',1],['savings',1],['cif',1]],
+ marks:[['marks card',3],['marks sheet',3],['marksheet',3],['statement of marks',3],['register number',2],['total marks',2],['subject',1],['examination',1],['percentage',1],['sslc',1],['puc',1],['grade',1]],
+ admit:[['bonafide',3],['study certificate',3],['fee receipt',3],['admission',2],['studying',2],['principal',1],['academic year',1],['college',1],['fees paid',2]],
+ land:[['record of rights',3],['rtc',2],['pahani',3],['survey no',2],['khata',2],['hissa',2],['extent',1],['cultivator',2],['bhoomi',2],['acres',1]],
+ disab:[['disability',3],['udid',3],['divyang',3],['handicap',2],['medical board',2],['percent',1]],
+ dom:[['domicile',3],['residence certificate',3],['resident of',2],['nativity',3],['residence',1]],
+ lease:[['lease',3],['tenancy',3],['tenant',2],['landlord',2],['lessor',2],['rent',1]],
+ sowing:[['sowing',3],['sown',2],['declaration',2],['kharif',1],['rabi',1],['crop',1]]
+};
+function parseDates(text){
+  const out=new Set();let m;
+  const r1=/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})\b/g;
+  while((m=r1.exec(text))){const d=+m[1],mo=+m[2],y=+m[3];if(mo>=1&&mo<=12&&d>=1&&d<=31&&y>=1990&&y<=2100)out.add(`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`)}
+  const r2=/\b(\d{4})-(\d{2})-(\d{2})\b/g;
+  while((m=r2.exec(text))){if(+m[2]>=1&&+m[2]<=12)out.add(m[0])}
+  return [...out].sort();
+}
+function extractHolder(text){
+  const s=text.replace(/\s+/g,' ');
+  const pats=[/certif(?:y|ied)\s+that\s+(?:(?:Sri|Shri|Smt|Kum|Kumari|Mr|Mrs|Ms|Master)\.?\s+)?([A-Za-z][A-Za-z .]{2,40}?)\s*(?:,|\(|S\/o|D\/o|W\/o|C\/o|son of|daughter of|wife of|resident|r\/o|aged)/i,/\bname\s*(?:of the (?:applicant|candidate|holder))?\s*[:\-]\s*([A-Za-z][A-Za-z .]{2,40}?)(?=\s{0,2}(?:S\/o|D\/o|W\/o|Father|Age|Address|,|$))/i];
+  for(const p of pats){const m=p.exec(s);if(m){const n=m[1].trim().replace(/\s+/g,' ');if(n.length>=3&&n.split(' ').length<=5)return n}}
+  return null;
+}
+function certState(v){
+  const exd=(ST.cert&&ST.cert.expiry)||(v&&v.expiry);
+  if(exd){const n=daysLeft(exd);return n<0?'expired':n<=30?'soon':'ok'}
+  if(v&&v.issue&&daysLeft(v.issue)<-365)return 'outdated';
+  return 'unknown';
+}
+function analyze(k,text,conf){
+  const low=text.toLowerCase().replace(/\s+/g,' ');
+  const readable=low.replace(/[^a-z0-9]/g,'').length>=40&&(conf==null||conf>=45);
+  const v={conf:conf==null?null:Math.round(conf),readable};
+  if(!readable){v.status='unreadable';return v}
+  const scores={};
+  Object.keys(KWS).forEach(d=>{let sc=0;KWS[d].forEach(([w,wt])=>{if(low.includes(w))sc+=wt});scores[d]=sc});
+  if(/\b\d{4}\s\d{4}\s\d{4}\b/.test(text))scores.aadhaar+=3;
+  const exp=scores[k]||0;let best=null,bs=0;
+  Object.entries(scores).forEach(([d,sc])=>{if(d!==k&&sc>bs){bs=sc;best=d}});
+  if(exp>=2&&exp>=bs)v.status='matched';
+  else if(bs>=2&&bs>exp){v.status='wrong';v.detected=best;v.detectedLabel=t('dc_'+best)}
+  else v.status='unclear';
+  const toks=(ST.name||'').toLowerCase().split(/\s+/).filter(x=>x.length>=3);
+  v.nameFound=toks.length?toks.filter(x=>low.includes(x)).length>=Math.ceil(toks.length/2):null;
+  const dates=parseDates(text);v.dates=dates.slice(-4);
+  const today=new Date().toISOString().slice(0,10);
+  if(k==='income'){
+    v.holder=extractHolder(text);
+    const past=dates.filter(d=>d<=today);v.issue=past.length?past[past.length-1]:null;
+    const em=/valid\s*(?:up\s*to|upto|till|until)[^0-9]{0,20}(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{4})/i.exec(text);
+    if(em){const d=parseDates(em[1]);if(d.length)v.expiry=d[0]}
+    const exd=v.expiry||ST.cert.expiry;v.expired=!!(exd&&exd<today);
+    const p=ST.profiles.student;
+    if(p&&p.income!==''&&p.income!=null){
+      const nums=(text.match(/\b\d{1,3}(?:,\d{2,3})+\b|\b\d{5,7}\b/g)||[]).map(x=>+x.replace(/,/g,''));
+      v.incomeMatch=nums.some(n=>Math.abs(n-p.income)<=Math.max(1,p.income*0.01));
+    }
+  }
+  return v;
+}
+async function handleUpload(k,file){
+  if(!['application/pdf','image/jpeg','image/png'].includes(file.type)){docErr[k]='Only PDF, JPG or PNG files are allowed.';render();return}
+  if(file.size>8*1024*1024){docErr[k]='This file is larger than 8 MB. Please upload a smaller file.';render();return}
+  delete docErr[k];
+  await DB.put(k,file);
+  // Run the same on-device OCR document-type check for every supported document slot.
+  ST.docs[k]={name:file.name,type:file.type,size:file.size,at:Date.now(),busy:true,verdict:null};persist();render();
+  try{const{text,conf}=await fileToText(file);ST.docs[k].verdict=analyze(k,text,conf)}
+  catch(e){docErr[k]='The check could not run ('+(e.message||'error')+'). The OCR engine needs an internet connection the first time. Your file is saved; try Replace to check again.'}
+  ST.docs[k].busy=false;persist();render();
+}
+async function previewDoc(k){
+  const b=await DB.get(k);if(!b){toast('File not found on this device.');return}
+  const u=URL.createObjectURL(b),m=$('#modal');
+  m.innerHTML=`<div class="mbox"><button class="btn sm" data-a="closemodal">Close preview</button>${b.type==='application/pdf'?`<iframe src="${u}" title="Document preview"></iframe>`:`<img src="${u}" alt="Document preview">`}</div>`;
+  m.classList.add('open');m._u=u;
+}
+const modalEl=document.createElement('div');modalEl.id='modal';modalEl.className='modal';document.body.appendChild(modalEl);
+const styleEl=document.createElement('style');styleEl.textContent='.modal{display:none;position:fixed;inset:0;background:rgba(11,37,69,.6);z-index:80;padding:16px;align-items:center;justify-content:center}.modal.open{display:flex}.mbox{background:#fff;border-radius:12px;padding:12px;max-width:760px;width:100%;max-height:92vh;display:flex;flex-direction:column;gap:10px}.mbox iframe{width:100%;height:70vh;border:0}.mbox img{max-width:100%;max-height:75vh;object-fit:contain;margin:auto}.okbox{background:var(--green-bg);color:#1F6244;padding:10px 12px;border-radius:8px;font-size:.92rem;margin-top:8px}.bad{background:var(--red-bg);color:var(--red);padding:10px 12px;border-radius:8px;font-size:.92rem;margin-top:8px}.warnbox{background:var(--amber-bg);color:var(--amber);padding:10px 12px;border-radius:8px;font-size:.92rem;margin-top:8px}.fine{font-size:.8rem;color:var(--muted);margin-top:6px}.doc>div{flex:1;min-width:0}';
+document.head.appendChild(styleEl);
+
+function docChip(k){
+  const d=ST.docs[k];
+  if(!d)return '<span class="badge b-none">Not uploaded</span>';
+  if(d.busy)return '<span class="badge b-miss">Checking…</span>';
+  const v=d.verdict;if(!v)return '<span class="badge b-none">Uploaded, not checked</span>';
+  if(v.status==='wrong')return '<span class="badge b-not">Wrong document</span>';
+  if(v.status==='unreadable'||v.status==='unclear')return '<span class="badge b-may">Needs checking</span>';
+  if(k==='income'){
+    const cs=certState(v);
+    if(cs==='expired')return '<span class="badge b-not">Expired</span>';
+    if(cs==='soon'||cs==='outdated')return '<span class="badge b-may">Renew soon</span>';
+  }
+  return '<span class="badge b-elig">'+esc(t('dc_'+k))+' detected</span>';
+}
+function verdictHTML(k){
+  let h='';
+  if(docErr[k])h+=`<div class="bad" role="alert">${esc(docErr[k])}</div>`;
+  const d=ST.docs[k];
+  if(!d)return h;
+  if(d.busy)return h+'<div class="warnbox" role="status">Reading and checking the document type on this device… The first check can take a minute while the OCR engine loads.</div>';
+  const v=d.verdict;if(!v)return h;
+  if(v.status==='wrong')return h+`<div class="bad" role="alert"><b>Wrong document uploaded.</b><br>This upload slot expects ${esc(t('dc_'+k))}, but the text looks like ${esc(v.detectedLabel||'a different document')}. Please use Replace and upload the correct document.</div><div class="fine">Automated preliminary check on this device; not official verification.</div>`;
+  if(v.status==='unreadable')return h+`<div class="warnbox" role="alert"><b>Document unreadable; upload a clearer copy.</b><br>The text could not be read. Use a sharper photo or the original PDF.</div><div class="fine">Automated preliminary check on this device; not official verification.</div>`;
+  if(v.status==='unclear')return h+`<div class="warnbox" role="alert"><b>Could not confirm this is ${esc(t('dc_'+k))}.</b><br>The file is readable, but the document type is not clear. Check it yourself or upload a clearer copy.</div><div class="fine">Automated preliminary check on this device; not official verification.</div>`;
+  if(k!=='income')return h+`<div class="okbox"><b>${esc(t('dc_'+k))} detected.</b> The uploaded document appears to match this slot.</div><div class="fine">Automated preliminary check on this device. It may make mistakes, especially with unclear images or documents not in English. This is not official verification.</div>`;
+  h+=`<div class="okbox"><b>Correct Income Certificate detected.</b></div>`;
+  const cs=certState(v),exd=(ST.cert&&ST.cert.expiry)||v.expiry,notes=[];
+  if(cs==='expired')h+=`<div class="bad" role="alert"><b>Certificate expired.</b> It ended on ${fmtDate(exd)}. Renew it before applying. <a href="${NADAKACHERI}" target="_blank" rel="noopener noreferrer">Renew on Nadakacheri</a></div>`;
+  else if(cs==='soon')h+=`<div class="warnbox" role="alert"><b>Certificate nearing expiry; renew it soon.</b> ${daysLeft(exd)} day(s) left (valid until ${fmtDate(exd)}).</div>`;
+  else if(cs==='outdated')h+=`<div class="warnbox" role="alert"><b>This certificate may be outdated.</b> It was issued on ${fmtDate(v.issue)}, over a year ago, and no expiry date was found. Many offices want a recent certificate. Check the scheme's rule and renew if needed.</div>`;
+  if(v.holder)notes.push('Name on the certificate: '+v.holder+'.');else notes.push('The name could not be read from the certificate.');
+  if(v.nameFound===false)notes.push('The name in your profile was not found in this certificate. Check that they match.');
+  if(v.issue)notes.push('Issue date found: '+fmtDate(v.issue)+'.');else notes.push('No issue date was found.');
+  if(v.expiry)notes.push('Valid-until date found: '+fmtDate(v.expiry)+'.');else notes.push('No expiry date was found. Enter the validity from your certificate in your profile.');
+  if(v.incomeMatch===true)notes.push('The annual income you entered appears in the document.');
+  if(v.incomeMatch===false)notes.push('The annual income you entered was not found in the document. Check both.');
+  h+=`<ul class="gl" style="margin:8px 0 0;padding-left:18px">${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><div class="fine">AI Preliminary Verification – This is an automated document check, not official government authentication.</div>`;
+  return h;
+}
+function docItem(k,m,sid){
+  const d=ST.docs[k];
+  const chk=sid?`<input type="checkbox" id="c_${sid}_${k}" data-chk="${sid}:${k}" ${ST.chk[sid+':'+k]?'checked':''} aria-label="I have this ready: ${esc(t('dc_'+k))}">`:'';
+  return `<div class="doc">${chk}<div>
+   <div class="nm">${t('dc_'+k)} <span class="badge ${m?'b-not':'b-none'}">${t(m?'mand':'opt')}</span> ${docChip(k)}</div>
+   <div class="ds">${t('dw_'+k)}</div><div class="wh"><b>${t('whereGet')}:</b> ${t('dg_'+k)}</div>
+   <div class="acts" style="margin-top:8px"><input type="file" hidden id="up_${k}" data-upload="${k}" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+   ${d?`<button class="btn sm" data-a="preview" data-k="${k}">Preview</button><button class="btn sm" data-a="upload" data-k="${k}">Replace</button><button class="btn sm ghost" data-a="removedoc" data-k="${k}">Remove</button>`:`<button class="btn sm pri" data-a="upload" data-k="${k}">Upload (PDF, JPG, PNG)</button>`}</div>
+   ${d&&!d.busy?`<div class="fine">${esc(d.name)} · ${Math.max(1,Math.round(d.size/1024))} KB</div>`:''}
+   ${verdictHTML(k)}</div></div>`;
+}
+function docBlock(s){
+  const pr=docProgress(s);
+  return `<p>${t('docProg',pr.done,pr.total)}</p><div class="prog"><i style="width:${pr.total?pr.done/pr.total*100:0}%"></i></div>
+  ${s.docs.map(([k,m])=>docItem(k,m,s.id)).join('')}
+  <p class="hint" style="margin-top:10px">${t('docNote')} Uploading is optional here. To start an application, use <a href="#/apply/${s.id}">Apply Now</a>.</p>`;
+}
+
+/* ----- application workflow ----- */
+function appStatus(s){
+  const a=ST.apps[s.id]||{};
+  const mand=s.docs.filter(d=>d[1]).map(d=>d[0]);
+  const missing=mand.filter(k=>!ST.docs[k]);
+  const up=s.docs.map(d=>d[0]).filter(k=>ST.docs[k]);
+  const bad=[];
+  up.forEach(k=>{const v=ST.docs[k].verdict;if(!v)return;
+    if(v.status==='wrong')bad.push({k,why:'wrong document type'});
+    else if(v.status==='unclear'||v.status==='unreadable')bad.push({k,why:'unclear or unreadable'});
+    else if(k==='income'&&certState(v)==='expired')bad.push({k,why:'expired'})});
+  const verified=up.length>0&&up.every(k=>!!ST.docs[k].verdict);
+  const details=!!(ST.name&&a.inst&&ST.profiles[s.aud]);
+  const docsOk=mand.length>0?!missing.length:up.length>0;
+  const flags={started:!!ST.apps[s.id],details,docs:docsOk,verify:verified,correction:bad.length>0,ready:details&&docsOk&&verified&&!bad.length,saved:!!a.saved,submitted:!!a.official};
+  return{flags,missing,bad,up};
+}
+function stagesHTML(st){
+  const L=[['started','Application started'],['details','Details completed'],['docs','Documents uploaded'],['verify','Document verification'],['correction','Correction required'],['ready','Ready for review'],['saved','Saved on this device'],['submitted','Officially submitted (confirmed by you)']];
+  return `<div class="chips">${L.map(([k,l])=>{const on=st.flags[k];const cls=k==='correction'?(on?'b-not':'b-none'):(on?'b-elig':'b-none');return `<span class="badge ${cls}">${on?(k==='correction'?'! ':'✓ '):''}${l}</span>`}).join('')}</div>`;
+}
+function pageApply(id){
+  const s=byId(id);if(!s)return `<div class="wrap page"><p>${t('noRes')}</p></div>`;
+  if(!ST.apps[id]){ST.apps[id]={step:1,inst:'',created:Date.now()};persist()}
+  const a=ST.apps[id],st=appStatus(s),step=a.step||1;
+  const names=['Your details','Eligibility','Documents','Review and finish'];
+  const bar=`<div class="chips">${names.map((x,i)=>`<button class="chip ${step===i+1?'on':''}" data-a="astep" data-id="${id}" data-s="${i+1}">${i+1}. ${x}</button>`).join('')}</div>`;
+  const nav=(prev,next)=>`<div style="display:flex;gap:8px;margin-top:14px">${prev?`<button class="btn" data-a="astep" data-id="${id}" data-s="${prev}">${t('back')}</button>`:''}${next?`<button class="btn pri" data-a="astep" data-id="${id}" data-s="${next}">Next</button>`:''}</div>`;
+  let body='';
+  if(step===1){
+    body=`<h2>Your details</h2><p class="hint" style="margin:6px 0 14px">We only ask what this application needs. Aadhaar and bank numbers are never typed here; they stay inside your uploaded documents.</p>
+     ${field('app_name','Full name (as on your documents)',`<input type="text" id="f_app_name" data-app="name" value="${esc(ST.name)}" autocomplete="name">`)}
+     ${field('app_inst',s.aud==='student'?'School or college name':'Village and taluk',`<input type="text" id="f_app_inst" data-app="inst" value="${esc(a.inst||'')}">`)}
+     ${ST.profiles[s.aud]?'':`<div class="warnbox">You have not filled in your ${s.aud} details yet. <a href="#/${s.aud}">Fill them in</a> so we can check eligibility.</div>`}${nav(0,2)}`;
+  }else if(step===2){
+    const ev=evalFor(s);
+    body=`<h2>Eligibility</h2>${ev?`<p style="margin:8px 0">${statusBadge(s)}</p>${whyHTML(s,ev,true)}`:`<p class="empty" style="margin:8px 0">Fill in your details to check eligibility.</p><a class="btn pri sm" href="#/${s.aud}">${t('checkYours')}</a>`}
+     ${ev&&ev.st==='not'?'<div class="warnbox" style="margin-top:12px">The details you entered do not match this scheme. You can still continue, but the official portal will decide eligibility.</div>':''}
+     ${s.aud==='student'&&ST.profiles.student&&ST.profiles.student.incomeOk==='no'?`<div class="bad" style="margin-top:12px">${INC_WARN}</div>`:''}${nav(1,3)}`;
+  }else if(step===3){
+    body=`<h2>Documents</h2><p class="hint" style="margin:6px 0 10px">Only the documents this scheme needs are listed. Only the Income Certificate gets a preliminary OCR text check (English text recognition; not document authentication). Other documents are saved without verification. Check every document yourself before submitting.</p>${s.docs.map(([k,m])=>docItem(k,m,null)).join('')}${nav(2,4)}`;
+  }else{
+    const p=ST.profiles[s.aud]||{};
+    body=`<h2>Review and finish</h2>${stagesHTML(st)}
+     <div class="card flat" style="margin:12px 0"><h3>Your details</h3><p>${esc(ST.name||'Name not entered')} · ${esc(a.inst||'—')}</p>${s.aud==='student'&&p.level?`<p class="hint">${esc(t('lv_'+p.level))}${p.course?' · '+esc(p.course):''}${p.income!==''&&p.income!=null?' · Annual income '+money(p.income):''}</p>`:''}</div>
+     <div class="card flat" style="margin-bottom:12px"><h3 style="margin-bottom:6px">Documents</h3>${s.docs.map(([k,m])=>`<div class="li"><span>${t('dc_'+k)} <small>${t(m?'mand':'opt')}</small></span>${docChip(k)}</div>`).join('')}
+     ${st.bad.length?`<div class="bad" style="margin-top:8px"><b>Correction required:</b> ${st.bad.map(b=>esc(t('dc_'+b.k))+' ('+b.why+')').join(', ')}. <button class="btn sm" data-a="astep" data-id="${id}" data-s="3">Fix documents</button></div>`:''}
+     ${st.missing.length?`<div class="warnbox" style="margin-top:8px">Missing: ${st.missing.map(k=>esc(t('dc_'+k))).join(', ')}.</div>`:''}</div>
+     <div class="card flat" style="margin-bottom:12px"><h3>Final submission is on the official portal</h3>
+      <p style="margin:6px 0">This website cannot send your application to the government. No one at this website reviews applications yet: "Ready for review" only means your details and documents look complete on this device. To apply, use the official portal:</p>
+      ${s.id==='kcc'?`<div class="notice">${ic('info')}<div>${esc(t('kccApplyNote'))}<br><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13522&Mode=0" target="_blank" rel="noopener noreferrer">Read RBI KCC Directions (2026)</a></div></div><p style="margin-top:10px"><a class="btn pri" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${ic('link')}Check official KCC eligibility</a></p>`:`<p><a class="btn pri" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${ic('link')}Open official application / scheme portal</a></p>`}
+      ${s.id==='pmfby'&&ST.profiles.farmer&&ST.profiles.farmer.state==='Karnataka'?`<div class="warnbox">${esc(t('regionPMFBY'))}</div>`:''}
+      <ol class="ap" style="margin-top:12px">${s.steps.map(k=>`<li>${esc(t(k,s.url.replace(/^https?:\/\//,'')))}</li>`).join('')}</ol>
+      <div class="field" style="margin-top:14px"><label for="f_offid">Official application number (optional)</label><input id="f_offid" data-app="offId" value="${esc(a.offId||'')}"></div>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-app-official ${a.official?'checked':''}> I have submitted this on the official portal</label>
+      <p class="hint">This is your own confirmation. We cannot check it with the government.</p></div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-a="saveapp" data-id="${id}">Save application on this device</button><a class="btn" href="#/applications">All applications</a></div>
+     ${a.saved?`<p class="okbox">Saved on this device. This is not a government submission.</p>`:''}${nav(3,0)}`;
+  }
+  return `<div class="wrap page"><button class="back" data-a="goback">${ic('back')}${t('back')}</button><div class="ptitle"><div><h1 style="font-size:1.7rem">Apply: ${esc(s.name)}</h1><p>Step ${step} of 4</p></div></div>${bar}<div class="card">${body}</div></div>`;
+}
+function pageApplications(){
+  const ids=Object.keys(ST.apps).filter(id=>byId(id));
+  return `<div class="wrap page"><div class="ptitle"><div><h1 style="font-size:1.8rem">Applications</h1><p>Your applications are saved on this device. "Officially submitted" appears only if you confirm it yourself.</p></div></div>
+  <div style="display:grid;gap:14px">${ids.length?ids.map(id=>{const s=byId(id),st=appStatus(s);return `<div class="card"><h3><a href="#/scheme/${id}" style="text-decoration:none;color:var(--navy)">${esc(s.name)}</a></h3>${stagesHTML(st)}<div class="acts"><a class="btn pri sm" href="#/apply/${id}">Continue or correct</a><button class="btn sm ghost" data-a="delapp" data-id="${id}">${ic('trash')}${t('remove')}</button></div></div>`}).join(''):`<div class="card flat empty">No applications yet. Open a scheme and choose Apply Now.</div>`}</div></div>`;
+}
+
+/* ----- profile and certificate page ----- */
+function pageProfile(){
+  const ci=certInfo(),d=ST.docs.income,v=d&&d.verdict;
+  const detected=v&&(v.issue||v.expiry)&&!(ST.cert.issue&&ST.cert.expiry);
+  const months=ci?Math.max(0,Math.round(ci.n/30.4)):0;
+  return `<div class="wrap page"><div class="ptitle"><div><h1 style="font-size:1.8rem">${t('nProfile')}</h1><p>Your details and income certificate. Everything here is stored only on this device.</p></div></div>
+  <div style="display:grid;gap:14px;max-width:760px">
+   <div class="card"><h2 style="margin-bottom:10px">About you</h2>${field('pname','Full name',`<input type="text" id="f_pname" data-name value="${esc(ST.name)}" autocomplete="name">`,'Used to compare with the name on your documents.')}</div>
+   <div class="card"><h2 style="margin-bottom:6px">Income certificate</h2>
+    <p class="hint" style="margin-bottom:10px">Validity rules differ and sources disagree (1 year or 5 years), so we never assume. Enter the dates printed on your certificate.</p>
+    ${docItem('income',1,null)}
+    ${detected?`<div class="warnbox">We found ${v.issue?'an issue date ('+fmtDate(v.issue)+')':''}${v.issue&&v.expiry?' and ':''}${v.expiry?'a validity date ('+fmtDate(v.expiry)+')':''} in your upload. <button class="btn sm" data-a="usedate">Use these dates</button></div>`:''}
+    <div class="row2" style="margin-top:12px">${field('issue','Issue date',`<input type="date" id="f_issue" data-cert="issue" value="${esc(ST.cert.issue)}">`)}${field('expiry','Expiry / valid until',`<input type="date" id="f_expiry" data-cert="expiry" value="${esc(ST.cert.expiry)}">`,'Enter or verify the date on the certificate.')}</div>
+    ${ci?`<div class="${ci.bucket==='ok'?'okbox':ci.bucket==='expired'||ci.bucket==='m2'?'bad':'warnbox'}" role="status"><b>${ci.n<0?'Expired '+(-ci.n)+' days ago':ci.n+' days left (about '+months+' months)'}</b>${CERT_MSG[ci.bucket]?'<br>'+CERT_MSG[ci.bucket]:'<br>Your certificate is valid. We will remind you 5, 3 and 2 months before it expires.'}</div>`:'<p class="hint">Add the expiry date to get reminders.</p>'}
+    <p style="margin-top:12px"><a class="btn pri" href="${NADAKACHERI}" target="_blank" rel="noopener noreferrer">${ic('link')}Renew / Update Income Certificate</a></p><p class="hint">Opens the Karnataka Nadakacheri portal (Revenue Department).</p></div>
+   <div class="card flat"><h3 style="margin-bottom:6px">Backup and restore</h3><p class="hint">Export your profile, saved schemes, reminders and application notes to a JSON backup. Uploaded documents are deliberately excluded. The backup contains personal information, so keep it private.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" data-a="exportbackup">Download my backup</button><button class="btn" data-a="pickbackup">Restore from backup</button><input type="file" id="backupFile" accept="application/json,.json" hidden></div></div>
+   <div class="card flat"><h3 style="margin-bottom:6px">Privacy and storage</h3><p class="hint">Your profile and application notes are stored in this browser on this device. Uploaded files are stored in browser storage. They are not synced to another device. Clearing browser data, using private browsing, or storage restrictions may remove them. OCR runs in this browser using downloaded OCR libraries; results are only a preliminary text check, not document authentication. Anyone using this same browser profile could see saved files, so remove documents on shared devices. We never show full Aadhaar or bank account numbers.</p>
+    <p style="margin-top:10px"><button class="btn" data-a="wipe">Delete all my data from this device</button></p></div>
+  </div></div>`;
+}
+
+/* ----- prize money ----- */
+function prizeCard(s){
+  const ev=evalFor(s);
+  return `<article class="sc"><div class="hd"><div><h3><a href="#/scheme/${s.id}">${esc(s.name)}</a></h3><div class="dept">${esc(t(s.dept))}</div></div>${statusBadge(s)}</div>
+   <p class="desc">${esc(sDesc(s))}</p>
+   <div class="meta"><div><b>Award</b><span>${s.amount?esc(s.amount):'Not verified. Confirm on the official portal.'}</span></div>
+   <div><b>Who</b><span>${esc(s.rules.map(ruleText).join(' '))}</span></div>
+   <div><b>Documents</b><span>${esc(s.docs.map(d=>t('dc_'+d[0])).join(', '))}</span></div>
+   <div><b>Status</b><span>Not verified. Check the official portal.</span></div>
+   <div><b>Last date</b><span>${esc(dlInfo(s).text)}</span></div></div>
+   ${ev&&ev.st!=='elig'?whyHTML(s,ev,false):''}
+   <div class="acts"><a class="btn sm" href="#/${ev?'scheme/'+s.id:'student'}">Check Eligibility</a><a class="btn grn sm" href="#/apply/${s.id}">Apply Now</a></div>
+   <div class="hint"><a href="${esc(s.info)}" target="_blank" rel="noopener noreferrer">Official information</a> · <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Official application link</a></div></article>`;
+}
+function pagePrizes(){
+  const list=SCHEMES.filter(s=>s.tags.includes('prize'));
+  return `<div class="wrap page"><div class="ptitle"><div><h1 style="font-size:1.8rem">Prize Money &amp; Student Awards</h1><p>Karnataka government cash awards for students who pass in the first attempt. Fill in the <a href="#/student">student form</a> to see which ones match you.</p></div></div>
+  <div class="notice" style="margin:0 0 16px">${ic('info')}<div>Award amounts are not shown. The pages I found disagree (for example SSLC is listed as ₹10,000 on one page and ₹25,000 on another), and none of them is an official government page. Please read the amount on the official portal before you apply. I found no verified central government student awards to list yet.</div></div>
+  <div class="cards two">${list.map(prizeCard).join('')}</div></div>`;
+}
+
+/* ----- notifications + dashboard ----- */
+function buildNotifications(){
+  const out=[],ci=certInfo(),sp=ST.profiles.student;
+  if(ci&&CERT_MSG[ci.bucket])out.push({lvl:ci.bucket==='expired'||ci.bucket==='m2'?'urgent':'warn',text:CERT_MSG[ci.bucket],href:'#/profile'});
+  if(sp&&sp.incomeOk==='no')out.push({lvl:'warn',text:'Income update required. Update your family income details and renew your income certificate if needed.',href:'#/profile'});
+  if(sp&&!ci)out.push({lvl:'info',text:'Add your income certificate dates in your profile to get expiry reminders.',href:'#/profile'});
+  savedSchemes().forEach(s=>{const d=ST.userDL[s.id];if(!d)return;const n=daysLeft(d);if(n>=0&&n<=15)out.push({lvl:n<=3?'urgent':'warn',text:`${s.name}: ${n===0?'last date is today':'last date in '+n+' day'+(n===1?'':'s')}.`,href:'#/scheme/'+s.id})});
+  Object.keys(ST.apps).forEach(id=>{const s=byId(id);if(!s)return;const st=appStatus(s);
+    if(st.missing.length)out.push({lvl:'info',text:`${s.name}: missing documents: ${st.missing.map(k=>t('dc_'+k)).join(', ')}.`,href:'#/apply/'+id});
+    st.bad.forEach(b=>out.push({lvl:'urgent',text:`${s.name}: ${t('dc_'+b.k)} needs correction (${b.why}).`,href:'#/apply/'+id}));
+    if(st.flags.ready&&!st.flags.submitted)out.push({lvl:'info',text:`${s.name}: ready for review. Complete the final step on the official portal.`,href:'#/apply/'+id})});
+  return out;
+}
+function renderAlerts(){
+  const items=buildNotifications().filter(x=>x.lvl!=='info'),a=$('#alerts');
+  a.innerHTML=(!alertDismissed&&items.length)?`<div class="alertbar" role="alert"><div class="wrap">${ic('bell')}<span>${esc(items[0].text)}${items.length>1?' (+'+(items.length-1)+' more)':''}</span><a href="#/dashboard" style="margin-left:auto;color:inherit;font-weight:600">View</a><button data-a="dismiss" aria-label="Dismiss" style="margin-left:8px">${ic('x')}</button></div></div>`:'';
+}
+function notifCard(){
+  const n=buildNotifications();
+  return `<div class="card wide"><h2 style="margin-bottom:8px">Notifications</h2>${n.length?n.map(x=>`<div class="li"><div><a href="${x.href}">${esc(x.text)}</a></div><span class="badge ${x.lvl==='urgent'?'b-not':x.lvl==='warn'?'b-may':'b-miss'}">${x.lvl==='urgent'?'Urgent':x.lvl==='warn'?'Reminder':'Info'}</span></div>`).join(''):`<p class="empty">${t('nothing')}</p>`}</div>`;
+}
+function badDocs(){
+  const out=[];Object.keys(ST.docs).forEach(k=>{const v=ST.docs[k].verdict;if(!v)return;
+    if(v.status==='wrong')out.push(`${t('dc_'+k)} looks like ${v.detectedLabel}`);
+    else if(v.status==='unclear'||v.status==='unreadable')out.push(`${t('dc_'+k)} could not be read clearly`);
+    else if(k==='income'&&certState(v)==='expired')out.push(`${t('dc_'+k)} appears expired`)});
+  return out;
+}
+function extraAnswer(q,l){
+  if(/income certificate|certificate.*(expir|valid)|renew/.test(l)){const ci=certInfo();return{text:(ci?(ci.n<0?'Your income certificate has expired. ':`Your income certificate has about ${ci.n} days left. `):'You have not added your income certificate dates yet. ')+'Validity rules differ, so check the date printed on your certificate. You can renew it on the Karnataka Nadakacheri portal (nadakacheri.karnataka.gov.in).',links:[]}}
+  if(/income/.test(l)&&/monthly|annual|per month|per year|yearly|month/.test(l))return{text:'Most scholarships use yearly family income. If you enter a monthly amount, we multiply it by 12. For example, ₹10,000 a month becomes ₹1,20,000 a year.'};
+  if(/(category|caste|general|ews)/.test(l)&&!findScheme(l))return{text:'General category students can still qualify for merit or income based schemes, for example CSSS or NMMSS. Schemes for SC, ST or minority students need that category. Fill in the Student form and each scheme will be matched to your details.'};
+  if(/wrong document|document.*wrong|upload|unclear|rejected|readable|verify|blurry/.test(l)){const b=badDocs();return{text:b.length?'These documents need attention: '+b.join('; ')+'. Replace each one with a clear PDF, JPG or PNG of the correct document.':'Only the Income Certificate gets an automated check. If it says "Wrong document", the text we read looks like another document. If it says "unreadable", the file is blurry, cropped or too small. Upload a clearer copy with Replace. Other documents are saved without any check, so please check them yourself.'}}
+  if(/prize/.test(l)&&!findScheme(l)){const list=SCHEMES.filter(s=>s.tags.includes('prize'));return{text:'Prize money schemes I have: '+list.map(s=>s.name).join('; ')+'. Confirm the award amounts on the official portal.',links:list.map(s=>({id:s.id,name:s.name}))}}
+  if(/my application|application status|status/.test(l)){const ids=Object.keys(ST.apps).filter(byId);return{text:ids.length?'Your applications: '+ids.map(id=>byId(id).name+(appStatus(byId(id)).flags.submitted?' (you confirmed official submission)':appStatus(byId(id)).flags.ready?' (ready for review)':' (in progress)')).join('; ')+'.':'You have no applications yet. Open a scheme and choose Apply Now.',links:ids.map(id=>({id,name:byId(id).name}))}}
+  return null;
+}
+
+/* ----- routing / render ----- */
+function render(){
+  vgStop();
+  route=parseRoute();renderChrome();
+  let h='';
+  switch(route.name){
+    case 'farmer':case 'student':h=pageAudience(route.name,formErr[route.name]);break;
+    case 'schemes':h=pageSchemes();break;
+    case 'check':h=pageCheck();break;
+    case 'scheme':h=pageScheme(route.id);break;
+    case 'reminders':h=pageReminders();break;
+    case 'dashboard':h=pageDashboard().replace('<div class="dash">','<div class="dash">'+notifCard());break;
+    case 'prizes':h=pagePrizes();break;
+    case 'profile':h=pageProfile();break;
+    case 'applications':h=pageApplications();break;
+    case 'apply':h=pageApply(route.id);break;
+    default:h=pageHome();
+  }
+  const y=window.scrollY;
+  $('#app').innerHTML=h;
+  vgInit();
+  const key=route.name+'/'+(route.id||'');
+  if(key!==lastKey){window.scrollTo(0,0);lastKey=key}else window.scrollTo(0,y);
+  document.title=t('app');
+}
+
+/* ----- extra events ----- */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');if(!el)return;
+  const a=el.dataset.a,id=el.dataset.id,k=el.dataset.k;
+  switch(a){
+    case 'upload':{const i=document.getElementById('up_'+k);if(i)i.click();break}
+    case 'preview':previewDoc(k);break;
+    case 'closemodal':{const m=$('#modal');m.classList.remove('open');m.innerHTML='';if(m._u)URL.revokeObjectURL(m._u);break}
+    case 'removedoc':if(confirm('Remove this document from this device?')){DB.del(k).then(()=>{delete ST.docs[k];delete docErr[k];persist();render()})}break;
+    case 'usedate':{const v=ST.docs.income&&ST.docs.income.verdict;if(v){if(v.issue&&!ST.cert.issue)ST.cert.issue=v.issue;if(v.expiry&&!ST.cert.expiry)ST.cert.expiry=v.expiry;persist();checkCert();render()}break}
+    case 'astep':ST.apps[id].step=+el.dataset.s;persist();render();break;
+    case 'saveapp':ST.apps[id].saved=Date.now();persist();render();toast('Saved on this device');break;
+    case 'delapp':if(confirm('Delete this application from this device?')){delete ST.apps[id];persist();render()}break;
+    case 'wipe':if(confirm('Delete your profile, saved schemes, applications and uploaded documents from this device?')){DB.clear().then(()=>{try{localStorage.removeItem('gbsn')}catch(err){}location.hash='#/home';location.reload()})}break;
+  }
+});
+document.addEventListener('change',e=>{
+  const c=e.target;
+  if(c.id==='backupFile'&&c.files&&c.files[0]){restoreBackup(c.files[0]);c.value='';return}
+  if(c.dataset&&c.dataset.upload&&c.files&&c.files[0]){handleUpload(c.dataset.upload,c.files[0]);c.value='';return}
+  if(c.dataset&&c.dataset.cert){ST.cert[c.dataset.cert]=c.value;persist();checkCert();render();return}
+  if(c.dataset&&c.dataset.name!==undefined){ST.name=c.value.trim();persist();return}
+  if(c.dataset&&c.dataset.app){const a=ST.apps[route.id];if(!a)return;if(c.dataset.app==='name')ST.name=c.value.trim();else a[c.dataset.app]=c.value.trim();persist();return}
+  if(c.dataset&&c.dataset.appOfficial!==undefined){const a=ST.apps[route.id];a.official=c.checked?Date.now():0;persist();render();return}
+  if(c.name==='level'&&c.closest('form[data-form="student"]')){$('#courseWrap').innerHTML=courseField(c.value,'');return}
+  if(c.name==='incomeOk'){const w=$('#incWarn');if(w)w.style.display=c.value==='no'?'block':'none'}
+});
+document.addEventListener('input',e=>{
+  const c=e.target;
+  if(c.name==='incomeAmt'||c.name==='incomePeriod'){const f=c.closest('form');const amt=f.querySelector('[name=incomeAmt]').value,per=f.querySelector('[name=incomePeriod]').value;$('#incCalc').textContent=calcText(amt===''?'':Number(amt),per)}
+});
+
+/* ============ AI Video Application Guide ============ */
+Object.assign(S,{
+vg_title:["How to Apply – Watch Video Guide","ಅರ್ಜಿ ಸಲ್ಲಿಸುವುದು ಹೇಗೆ – ವೀಡಿಯೊ ಮಾರ್ಗದರ್ಶಿ ನೋಡಿ","आवेदन कैसे करें – वीडियो गाइड देखें","దరఖాస్తు ఎలా చేయాలి – వీడియో గైడ్ చూడండి","எப்படி விண்ணப்பிப்பது – வீடியோ வழிகாட்டியைப் பாருங்கள்"],
+vg_demo:["Demonstration video: an AI-narrated slideshow made for this scheme. The pictures are simple illustrations, not screenshots of the government website. Always follow what you see on the official site.","ಪ್ರಾತ್ಯಕ್ಷಿಕೆ ವೀಡಿಯೊ: ಈ ಯೋಜನೆಗಾಗಿ ಮಾಡಿದ AI ಧ್ವನಿಯ ಸ್ಲೈಡ್ ಪ್ರದರ್ಶನ. ಚಿತ್ರಗಳು ಸರಳ ವಿವರಣೆಗಳು, ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್‌ನ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳಲ್ಲ. ಅಧಿಕೃತ ಸೈಟ್‌ನಲ್ಲಿ ಕಾಣುವುದನ್ನೇ ಅನುಸರಿಸಿ.","प्रदर्शन वीडियो: इस योजना के लिए बनाया गया AI-आवाज़ वाला स्लाइड शो। चित्र सरल रेखाचित्र हैं, सरकारी वेबसाइट के स्क्रीनशॉट नहीं। हमेशा आधिकारिक साइट पर जो दिखे उसी का पालन करें।","ప్రదర్శన వీడియో: ఈ పథకం కోసం రూపొందించిన AI వాయిస్ స్లైడ్ షో. చిత్రాలు సరళమైన బొమ్మలు, ప్రభుత్వ వెబ్‌సైట్ స్క్రీన్‌షాట్‌లు కావు. అధికారిక సైట్‌లో కనిపించే దాన్నే అనుసరించండి.","செயல்விளக்க வீடியோ: இந்தத் திட்டத்துக்காக உருவாக்கப்பட்ட AI குரல் ஸ்லைடு காட்சி. படங்கள் எளிய விளக்கப்படங்கள், அரசு இணையதளத்தின் ஸ்கிரீன்ஷாட்கள் அல்ல. அதிகாரப்பூர்வ தளத்தில் தெரிவதையே பின்பற்றுங்கள்."],
+vg_vtag:["Tutorial video · Source: {0}","ಟ್ಯುಟೋರಿಯಲ್ ವೀಡಿಯೊ · ಮೂಲ: {0}","ट्यूटोरियल वीडियो · स्रोत: {0}","ట్యుటోరియల్ వీడియో · మూలం: {0}","பயிற்சி வீடியோ · மூலம்: {0}"],
+vg_novideo:["No verified step-by-step application video is available for this scheme in the selected language yet. Use the written guide below and confirm the latest process on the official portal.","ಈ ಯೋಜನೆಗೆ ಆಯ್ಕೆ ಮಾಡಿದ ಭಾಷೆಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿದ ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಹಂತ-ಹಂತದ ವೀಡಿಯೊ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ. ಕೆಳಗಿನ ಲಿಖಿತ ಮಾರ್ಗದರ್ಶಿ ಬಳಸಿ ಮತ್ತು ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಇತ್ತೀಚಿನ ಪ್ರಕ್ರಿಯೆಯನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.","इस योजना के लिए चुनी गई भाषा में सत्यापित चरण-दर-चरण आवेदन वीडियो अभी उपलब्ध नहीं है। नीचे दी गई लिखित गाइड देखें और आधिकारिक पोर्टल पर नवीनतम प्रक्रिया की पुष्टि करें।","ఎంచుకున్న భాషలో ఈ పథకానికి ధృవీకరించిన దశలవారీ దరఖాస్తు వీడియో ఇంకా అందుబాటులో లేదు. దిగువ వ్రాతపూర్వక మార్గదర్శిని ఉపయోగించి అధికారిక పోర్టల్‌లో తాజా విధానాన్ని నిర్ధారించండి.","தேர்ந்தெடுத்த மொழியில் இந்தத் திட்டத்திற்கான சரிபார்க்கப்பட்ட படிப்படியான விண்ணப்ப வீடியோ இன்னும் இல்லை. கீழே உள்ள எழுத்து வழிகாட்டியைப் பயன்படுத்தி அதிகாரப்பூர்வ தளத்தில் சமீபத்திய நடைமுறையை உறுதிப்படுத்தவும்."],
+vg_lang:["Video language","ವೀಡಿಯೊ ಭಾಷೆ","वीडियो की भाषा","వీడియో భాష","வீடியோ மொழி"],
+vg_play:["Play","ಪ್ಲೇ","चलाएँ","ప్లే","இயக்கு"],
+vg_pause:["Pause","ವಿರಾಮ","रोकें","పాజ్","இடைநிறுத்து"],
+vg_replay:["Replay","ಮರುಪ್ಲೇ","फिर से चलाएँ","మళ్లీ ప్లే","மீண்டும் இயக்கு"],
+vg_cc:["Subtitles","ಉಪಶೀರ್ಷಿಕೆ","उपशीर्षक","ఉపశీర్షికలు","வசனங்கள்"],
+vg_voice:["Voice","ಧ್ವನಿ","आवाज़","వాయిస్","குரல்"],
+vg_fs:["Full screen","ಪೂರ್ಣ ಪರದೆ","फ़ुल स्क्रीन","పూర్తి స్క్రీన్","முழுத்திரை"],
+vg_fsx:["Exit full screen","ಪೂರ್ಣ ಪರದೆಯಿಂದ ಹೊರಬನ್ನಿ","फ़ुल स्क्रीन बंद करें","పూర్తి స్క్రీన్ నుండి వెళ్ళండి","முழுத்திரையை மூடு"],
+vg_prog:["Video progress","ವೀಡಿಯೊ ಪ್ರಗತಿ","वीडियो प्रगति","వీడియో పురోగతి","வீடியோ முன்னேற்றம்"],
+vg_step:["Step {0} of {1}","ಹಂತ {0} / {1}","चरण {0} / {1}","దశ {0} / {1}","படி {0} / {1}"],
+vg_written:["Step-by-step written guide","ಹಂತ ಹಂತದ ಲಿಖಿತ ಮಾರ್ಗದರ್ಶಿ","चरण-दर-चरण लिखित गाइड","దశలవారీ లిఖిత గైడ్","படிப்படியான எழுத்து வழிகாட்டி"],
+vg_ill:["The pictures are simple illustrations, not screenshots of the government website.","ಚಿತ್ರಗಳು ಸರಳ ವಿವರಣೆಗಳು, ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್‌ನ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳಲ್ಲ.","चित्र सरल रेखाचित्र हैं, सरकारी वेबसाइट के स्क्रीनशॉट नहीं।","చిత్రాలు సరళమైన బొమ్మలు, ప్రభుత్వ వెబ్‌సైట్ స్క్రీన్‌షాట్‌లు కావు.","படங்கள் எளிய விளக்கப்படங்கள், அரசு இணையதளத்தின் ஸ்கிரீன்ஷாட்கள் அல்ல."],
+vg_look:["On the portal, look for (names appear in English):","ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಇದನ್ನು ನೋಡಿ (ಹೆಸರುಗಳು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿರುತ್ತವೆ):","पोर्टल पर यह देखें (नाम अंग्रेज़ी में दिखते हैं):","పోర్టల్‌లో ఇది చూడండి (పేర్లు ఇంగ్లీష్‌లో ఉంటాయి):","இணையதளத்தில் இதைப் பாருங்கள் (பெயர்கள் ஆங்கிலத்தில் இருக்கும்):"],
+vg_req:["Required","ಕಡ್ಡಾಯ","ज़रूरी","తప్పనిసరి","கட்டாயம்"],
+vg_opt:["If applicable","ಅನ್ವಯಿಸಿದರೆ","यदि लागू हो","వర్తిస్తే","பொருந்தினால்"],
+vg_apply:["Apply Now on the official website","ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಈಗ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ","आधिकारिक वेबसाइट पर अभी आवेदन करें","అధికారిక వెబ్‌సైట్‌లో ఇప్పుడే దరఖాస్తు చేయండి","அதிகாரப்பூர்வ இணையதளத்தில் இப்போது விண்ணப்பிக்கவும்"],
+vg_applynote:["Opens the official government website in a new tab:","ಅಧಿಕೃತ ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ:","आधिकारिक सरकारी वेबसाइट नए टैब में खुलती है:","అధికారిక ప్రభుత్వ వెబ్‌సైట్ కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది:","அதிகாரப்பூர்வ அரசு இணையதளம் புதிய தாவலில் திறக்கும்:"],
+vg_novoice:["No {0} voice is installed on this device, so you will see subtitles without sound. You can add a voice in your device's text-to-speech settings.","ಈ ಸಾಧನದಲ್ಲಿ {0} ಧ್ವನಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಶಬ್ದವಿಲ್ಲದೆ ಉಪಶೀರ್ಷಿಕೆಗಳು ಮಾತ್ರ ಕಾಣುತ್ತವೆ. ಸಾಧನದ ಟೆಕ್ಸ್ಟ್-ಟು-ಸ್ಪೀಚ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಧ್ವನಿ ಸೇರಿಸಬಹುದು.","इस डिवाइस में {0} आवाज़ इंस्टॉल नहीं है, इसलिए बिना आवाज़ के उपशीर्षक दिखेंगे। आप डिवाइस की टेक्स्ट-टू-स्पीच सेटिंग में आवाज़ जोड़ सकते हैं।","ఈ పరికరంలో {0} వాయిస్ లేదు, కాబట్టి శబ్దం లేకుండా ఉపశీర్షికలు మాత్రమే కనిపిస్తాయి. పరికరం టెక్స్ట్-టు-స్పీచ్ సెట్టింగ్‌లలో వాయిస్ జోడించవచ్చు.","இந்தச் சாதனத்தில் {0} குரல் நிறுவப்படவில்லை, எனவே ஒலி இல்லாமல் வசனங்கள் மட்டும் தெரியும். சாதனத்தின் டெக்ஸ்ட்-டு-ஸ்பீச் அமைப்புகளில் குரலைச் சேர்க்கலாம்."],
+vg_tts_error:["AI voice could not be loaded. Check the Google Cloud TTS API setup and try again.","AI ಧ್ವನಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. Google Cloud TTS API ಸೆಟಪ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.","AI आवाज़ लोड नहीं हो सकी। Google Cloud TTS API सेटअप जाँचें और फिर कोशिश करें।","AI వాయిస్ లోడ్ కాలేదు. Google Cloud TTS API సెటప్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.","AI குரலை ஏற்ற முடியவில்லை. Google Cloud TTS API அமைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்."],
+vg_voice_off:["The animated guide will continue with subtitles.","ಅನಿಮೇಟೆಡ್ ಮಾರ್ಗದರ್ಶಿ ಉಪಶೀರ್ಷಿಕೆಗಳೊಂದಿಗೆ ಮುಂದುವರಿಯುತ್ತದೆ.","एनिमेटेड गाइड उपशीर्षकों के साथ जारी रहेगा।","యానిమేటెడ్ గైడ్ ఉపశీర్షికలతో కొనసాగుతుంది.","அசைவூட்ட வழிகாட்டி வசனங்களுடன் தொடரும்."],
+vg_spec:["Includes portal-specific hints","ಪೋರ್ಟಲ್-ನಿರ್ದಿಷ್ಟ ಸಲಹೆಗಳು ಇವೆ","पोर्टल-विशिष्ट संकेत शामिल","పోర్టల్-నిర్దిష్ట సూచనలు ఉన్నాయి","இணையதளம் சார்ந்த குறிப்புகள் உள்ளன"],
+vg_gen:["General guide – confirm on the portal","ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶಿ – ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ","सामान्य गाइड – पोर्टल पर पुष्टि करें","సాధారణ గైడ్ – పోర్టల్‌లో నిర్ధారించండి","பொது வழிகாட்டி – இணையதளத்தில் உறுதிசெய்யுங்கள்"],
+vg_gennote:["This guide follows the usual process. The exact menu names for this scheme were not confirmed, so none are shown. Check every step on the official website.","ಈ ಮಾರ್ಗದರ್ಶಿ ಸಾಮಾನ್ಯ ಪ್ರಕ್ರಿಯೆಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ. ಈ ಯೋಜನೆಯ ನಿಖರ ಮೆನು ಹೆಸರುಗಳು ಖಚಿತವಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ತೋರಿಸಿಲ್ಲ. ಪ್ರತಿ ಹಂತವನ್ನು ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.","यह गाइड सामान्य प्रक्रिया बताती है। इस योजना के सटीक मेनू नाम पुष्ट नहीं हुए, इसलिए नहीं दिखाए गए। हर चरण आधिकारिक वेबसाइट पर जाँचें।","ఈ గైడ్ సాధారణ ప్రక్రియను అనుసరిస్తుంది. ఈ పథకం ఖచ్చితమైన మెనూ పేర్లు నిర్ధారణ కాలేదు, అందుకే చూపలేదు. ప్రతి దశను అధికారిక వెబ్‌సైట్‌లో తనిఖీ చేయండి.","இந்த வழிகாட்டி வழக்கமான செயல்முறையைப் பின்பற்றுகிறது. இந்தத் திட்டத்தின் சரியான மெனு பெயர்கள் உறுதிசெய்யப்படவில்லை, எனவே காட்டப்படவில்லை. ஒவ்வொரு படியையும் அதிகாரப்பூர்வ இணையதளத்தில் சரிபாருங்கள்."],
+vg_unav:["A video is not available for this scheme yet. Please use the written guide below.","ಈ ಯೋಜನೆಗೆ ಇನ್ನೂ ವೀಡಿಯೊ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ಕೆಳಗಿನ ಲಿಖಿತ ಮಾರ್ಗದರ್ಶಿ ಬಳಸಿ.","इस योजना के लिए वीडियो अभी उपलब्ध नहीं है। कृपया नीचे दी गई लिखित गाइड देखें।","ఈ పథకానికి వీడియో ఇంకా అందుబాటులో లేదు. దయచేసి కింది లిఖిత గైడ్ చూడండి.","இந்தத் திட்டத்துக்கு வீடியோ இன்னும் இல்லை. கீழுள்ள எழுத்து வழிகாட்டியைப் பயன்படுத்துங்கள்."],
+vg_t1:["Open the official website","ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ","आधिकारिक वेबसाइट खोलें","అధికారిక వెబ్‌సైట్ తెరవండి","அதிகாரப்பூர்வ இணையதளத்தைத் திறக்கவும்"],
+vg_t2:["Find the application form","ಅರ್ಜಿ ಫಾರ್ಮ್ ಹುಡುಕಿ","आवेदन फ़ॉर्म ढूँढें","దరఖాస్తు ఫారమ్‌ను కనుగొనండి","விண்ணப்பப் படிவத்தைக் கண்டறியுங்கள்"],
+vg_t3:["Register or log in","ನೋಂದಣಿ ಮಾಡಿ ಅಥವಾ ಲಾಗಿನ್ ಆಗಿ","रजिस्टर या लॉगिन करें","నమోదు చేయండి లేదా లాగిన్ అవ్వండి","பதிவு செய்யுங்கள் அல்லது உள்நுழையுங்கள்"],
+vg_t4:["Fill in the application details","ಅರ್ಜಿ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ","आवेदन की जानकारी भरें","దరఖాస్తు వివరాలను నింపండి","விண்ணப்ப விவரங்களை நிரப்புங்கள்"],
+vg_t5:["Keep your documents ready","ದಾಖಲೆಗಳನ್ನು ಸಿದ್ಧವಾಗಿಡಿ","दस्तावेज़ तैयार रखें","పత్రాలను సిద్ధంగా ఉంచండి","ஆவணங்களைத் தயாராக வைத்திருங்கள்"],
+vg_t6:["Upload the documents","ದಾಖಲೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ","दस्तावेज़ अपलोड करें","పత్రాలను అప్‌లోడ్ చేయండి","ஆவணங்களைப் பதிவேற்றுங்கள்"],
+vg_t7:["Submit the application","ಅರ್ಜಿ ಸಲ್ಲಿಸಿ","आवेदन जमा करें","దరఖాస్తు సమర్పించండి","விண்ணப்பத்தைச் சமர்ப்பியுங்கள்"],
+vg_t8:["Check your application status","ಅರ್ಜಿ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ","आवेदन की स्थिति देखें","దరఖాస్తు స్థితిని తనిఖీ చేయండి","விண்ணப்ப நிலையைப் பாருங்கள்"],
+vg_b1:["Type this address exactly in your browser: {0}. Do not use links from messages or ads.","ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಈ ವಿಳಾಸವನ್ನು ಹಾಗೆಯೇ ಟೈಪ್ ಮಾಡಿ: {0}. ಸಂದೇಶ ಅಥವಾ ಜಾಹೀರಾತಿನ ಲಿಂಕ್‌ಗಳನ್ನು ಬಳಸಬೇಡಿ.","अपने ब्राउज़र में यह पता ठीक वैसा ही टाइप करें: {0}। संदेश या विज्ञापन के लिंक का उपयोग न करें।","మీ బ్రౌజర్‌లో ఈ చిరునామాను అలాగే టైప్ చేయండి: {0}. సందేశాలు లేదా ప్రకటనల లింక్‌లను ఉపయోగించకండి.","உங்கள் உலாவியில் இந்த முகவரியை அப்படியே தட்டச்சு செய்யுங்கள்: {0}. செய்திகள் அல்லது விளம்பரங்களில் உள்ள இணைப்புகளைப் பயன்படுத்த வேண்டாம்."],
+vg_b2:["On the home page, look for the apply, registration or login link for this scheme. Portals change their menus, so follow the names shown on the screen.","ಮುಖಪುಟದಲ್ಲಿ ಈ ಯೋಜನೆಯ ಅರ್ಜಿ, ನೋಂದಣಿ ಅಥವಾ ಲಾಗಿನ್ ಲಿಂಕ್ ಹುಡುಕಿ. ಪೋರ್ಟಲ್‌ಗಳು ಮೆನು ಬದಲಾಯಿಸಬಹುದು, ಆದ್ದರಿಂದ ಪರದೆಯಲ್ಲಿ ಕಾಣುವ ಹೆಸರುಗಳನ್ನು ಅನುಸರಿಸಿ.","होम पेज पर इस योजना का आवेदन, पंजीकरण या लॉगिन लिंक ढूँढें। पोर्टल मेनू बदलते रहते हैं, इसलिए स्क्रीन पर दिखने वाले नाम देखें।","హోమ్ పేజీలో ఈ పథకం దరఖాస్తు, నమోదు లేదా లాగిన్ లింక్‌ను చూడండి. పోర్టల్‌లు మెనూలను మార్చవచ్చు, కాబట్టి స్క్రీన్‌పై కనిపించే పేర్లను అనుసరించండి.","முகப்புப் பக்கத்தில் இந்தத் திட்டத்தின் விண்ணப்பம், பதிவு அல்லது உள்நுழைவு இணைப்பைத் தேடுங்கள். இணையதளங்கள் மெனுவை மாற்றலாம், எனவே திரையில் தெரியும் பெயர்களைப் பின்பற்றுங்கள்."],
+vg_b2_bank:["This scheme is applied for through a bank. Visit your bank branch and ask for the application form, or check whether the bank has an online option. The website lists the scheme details.","ಈ ಯೋಜನೆಗೆ ಬ್ಯಾಂಕ್ ಮೂಲಕ ಅರ್ಜಿ ಸಲ್ಲಿಸಬೇಕು. ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಶಾಖೆಗೆ ಹೋಗಿ ಅರ್ಜಿ ಫಾರ್ಮ್ ಕೇಳಿ, ಅಥವಾ ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಆನ್‌ಲೈನ್ ಆಯ್ಕೆ ಇದೆಯೇ ಎಂದು ನೋಡಿ. ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಯೋಜನೆಯ ವಿವರಗಳಿವೆ.","इस योजना के लिए आवेदन बैंक के माध्यम से होता है। अपनी बैंक शाखा में जाकर आवेदन फ़ॉर्म माँगें, या देखें कि बैंक में ऑनलाइन विकल्प है या नहीं। वेबसाइट पर योजना की जानकारी है।","ఈ పథకానికి బ్యాంక్ ద్వారా దరఖాస్తు చేయాలి. మీ బ్యాంక్ శాఖకు వెళ్లి దరఖాస్తు ఫారమ్ అడగండి, లేదా బ్యాంక్‌లో ఆన్‌లైన్ ఎంపిక ఉందేమో చూడండి. వెబ్‌సైట్‌లో పథకం వివరాలు ఉంటాయి.","இந்தத் திட்டத்துக்கு வங்கி மூலம் விண்ணப்பிக்க வேண்டும். உங்கள் வங்கிக் கிளைக்குச் சென்று விண்ணப்பப் படிவம் கேளுங்கள், அல்லது வங்கியில் ஆன்லைன் வசதி உள்ளதா எனப் பாருங்கள். இணையதளத்தில் திட்ட விவரங்கள் உள்ளன."],
+vg_b2_off:["Application is handled through your state. Ask your local agriculture office or Common Service Centre (CSC) where to apply, and check the website for your state's link.","ಅರ್ಜಿ ಪ್ರಕ್ರಿಯೆ ನಿಮ್ಮ ರಾಜ್ಯದ ಮೂಲಕ ನಡೆಯುತ್ತದೆ. ಎಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಬೇಕೆಂದು ಸ್ಥಳೀಯ ಕೃಷಿ ಕಚೇರಿ ಅಥವಾ ಸಾಮಾನ್ಯ ಸೇವಾ ಕೇಂದ್ರದಲ್ಲಿ (CSC) ಕೇಳಿ, ಮತ್ತು ನಿಮ್ಮ ರಾಜ್ಯದ ಲಿಂಕ್‌ಗಾಗಿ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ.","आवेदन आपके राज्य के माध्यम से होता है। स्थानीय कृषि कार्यालय या कॉमन सर्विस सेंटर (CSC) से पूछें कि कहाँ आवेदन करना है, और अपने राज्य के लिंक के लिए वेबसाइट देखें।","దరఖాస్తు మీ రాష్ట్రం ద్వారా జరుగుతుంది. ఎక్కడ దరఖాస్తు చేయాలో స్థానిక వ్యవసాయ కార్యాలయం లేదా కామన్ సర్వీస్ సెంటర్ (CSC)లో అడగండి, మీ రాష్ట్ర లింక్ కోసం వెబ్‌సైట్ చూడండి.","விண்ணப்பம் உங்கள் மாநிலம் வழியாக நடக்கிறது. எங்கு விண்ணப்பிக்க வேண்டும் என்று உள்ளூர் வேளாண் அலுவலகம் அல்லது பொது சேவை மையத்தில் (CSC) கேளுங்கள்; உங்கள் மாநில இணைப்புக்கு இணையதளத்தைப் பாருங்கள்."],
+vg_b3:["New users create an account with a mobile number or Aadhaar (OTP). Returning users log in with the ID and password they received. Write down your login details.","ಹೊಸ ಬಳಕೆದಾರರು ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಥವಾ ಆಧಾರ್ (OTP) ಮೂಲಕ ಖಾತೆ ರಚಿಸಿ. ಹಳೆಯ ಬಳಕೆದಾರರು ತಮಗೆ ಬಂದ ಐಡಿ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ಲಾಗಿನ್ ಆಗಿ. ನಿಮ್ಮ ಲಾಗಿನ್ ವಿವರಗಳನ್ನು ಬರೆದಿಟ್ಟುಕೊಳ್ಳಿ.","नए उपयोगकर्ता मोबाइल नंबर या आधार (OTP) से खाता बनाएँ। पुराने उपयोगकर्ता मिले हुए आईडी और पासवर्ड से लॉगिन करें। अपने लॉगिन विवरण लिख लें।","కొత్త వినియోగదారులు మొబైల్ నంబర్ లేదా ఆధార్ (OTP)తో ఖాతా సృష్టించండి. పాత వినియోగదారులు వారికి వచ్చిన ఐడి, పాస్‌వర్డ్‌తో లాగిన్ అవ్వండి. మీ లాగిన్ వివరాలను రాసి పెట్టుకోండి.","புதிய பயனர்கள் மொபைல் எண் அல்லது ஆதார் (OTP) மூலம் கணக்கு உருவாக்குங்கள். பழைய பயனர்கள் தங்களுக்குக் கிடைத்த ஐடி, கடவுச்சொல்லுடன் உள்நுழையுங்கள். உங்கள் உள்நுழைவு விவரங்களை எழுதி வைத்துக்கொள்ளுங்கள்."],
+vg_b4:["Enter your name, address, bank and other details exactly as they appear on your documents. Check every field before you go to the next page.","ನಿಮ್ಮ ಹೆಸರು, ವಿಳಾಸ, ಬ್ಯಾಂಕ್ ಮತ್ತು ಇತರ ವಿವರಗಳನ್ನು ದಾಖಲೆಗಳಲ್ಲಿರುವಂತೆಯೇ ಭರ್ತಿ ಮಾಡಿ. ಮುಂದಿನ ಪುಟಕ್ಕೆ ಹೋಗುವ ಮುನ್ನ ಪ್ರತಿ ಕ್ಷೇತ್ರವನ್ನು ಪರಿಶೀಲಿಸಿ.","अपना नाम, पता, बैंक और अन्य जानकारी वैसी ही भरें जैसी दस्तावेज़ों में है। अगले पेज पर जाने से पहले हर खाना जाँच लें।","మీ పేరు, చిరునామా, బ్యాంక్, ఇతర వివరాలను పత్రాల్లో ఉన్నట్లే నింపండి. తదుపరి పేజీకి వెళ్లే ముందు ప్రతి గడిని తనిఖీ చేయండి.","உங்கள் பெயர், முகவரி, வங்கி மற்றும் பிற விவரங்களை ஆவணங்களில் உள்ளபடியே நிரப்புங்கள். அடுத்த பக்கத்துக்குச் செல்லும் முன் ஒவ்வொரு புலத்தையும் சரிபாருங்கள்."],
+vg_b5:["These are the documents this scheme asks for. Keep clear scans or photos of each one.","ಈ ಯೋಜನೆಗೆ ಬೇಕಾದ ದಾಖಲೆಗಳು ಇವು. ಪ್ರತಿಯೊಂದರ ಸ್ಪಷ್ಟ ಸ್ಕ್ಯಾನ್ ಅಥವಾ ಫೋಟೋ ಇಟ್ಟುಕೊಳ್ಳಿ.","इस योजना में ये दस्तावेज़ माँगे जाते हैं। हर एक का साफ़ स्कैन या फ़ोटो रखें।","ఈ పథకానికి అవసరమైన పత్రాలు ఇవి. ప్రతిదాని స్పష్టమైన స్కాన్ లేదా ఫోటో ఉంచుకోండి.","இந்தத் திட்டத்துக்குத் தேவையான ஆவணங்கள் இவை. ஒவ்வொன்றின் தெளிவான ஸ்கேன் அல்லது புகைப்படம் வைத்துக்கொள்ளுங்கள்."],
+vg_b6:["If the portal asks for uploads, add each document in the file type and size it allows, and check that the text is readable. Some steps only ask you to type document numbers.","ಪೋರ್ಟಲ್ ಅಪ್‌ಲೋಡ್ ಕೇಳಿದರೆ, ಅದು ಅನುಮತಿಸುವ ಫೈಲ್ ಪ್ರಕಾರ ಮತ್ತು ಗಾತ್ರದಲ್ಲಿ ಪ್ರತಿ ದಾಖಲೆಯನ್ನು ಸೇರಿಸಿ, ಅಕ್ಷರಗಳು ಓದಲು ಸ್ಪಷ್ಟವಾಗಿವೆಯೇ ನೋಡಿ. ಕೆಲವು ಹಂತಗಳಲ್ಲಿ ದಾಖಲೆ ಸಂಖ್ಯೆಗಳನ್ನು ಟೈಪ್ ಮಾಡಿದರೆ ಸಾಕು.","अगर पोर्टल अपलोड माँगे, तो जिस फ़ाइल प्रकार और आकार की अनुमति हो उसमें हर दस्तावेज़ जोड़ें और देखें कि लिखावट साफ़ है। कुछ चरणों में केवल दस्तावेज़ के नंबर टाइप करने होते हैं।","పోర్టల్ అప్‌లోడ్ అడిగితే, అది అనుమతించే ఫైల్ రకం, పరిమాణంలో ప్రతి పత్రాన్ని జోడించి, అక్షరాలు స్పష్టంగా ఉన్నాయో చూడండి. కొన్ని దశల్లో పత్రాల నంబర్లు టైప్ చేస్తే చాలు.","இணையதளம் பதிவேற்றம் கேட்டால், அது அனுமதிக்கும் கோப்பு வகை, அளவில் ஒவ்வொரு ஆவணத்தையும் சேர்த்து, எழுத்துகள் தெளிவாக உள்ளனவா எனப் பாருங்கள். சில படிகளில் ஆவண எண்களை தட்டச்சு செய்தால் போதும்."],
+vg_b7:["Review everything, then submit. Note your application or registration number and keep a copy of the receipt.","ಎಲ್ಲವನ್ನೂ ಪರಿಶೀಲಿಸಿ, ನಂತರ ಸಲ್ಲಿಸಿ. ನಿಮ್ಮ ಅರ್ಜಿ ಅಥವಾ ನೋಂದಣಿ ಸಂಖ್ಯೆ ಬರೆದಿಟ್ಟುಕೊಳ್ಳಿ ಮತ್ತು ರಸೀದಿಯ ಪ್ರತಿ ಇಟ್ಟುಕೊಳ್ಳಿ.","सब कुछ जाँचें, फिर जमा करें। अपना आवेदन या पंजीकरण नंबर लिख लें और रसीद की प्रति रखें।","అన్నీ సరిచూసుకుని, తర్వాత సమర్పించండి. మీ దరఖాస్తు లేదా నమోదు నంబర్‌ను రాసి పెట్టుకోండి, రసీదు కాపీ ఉంచుకోండి.","அனைத்தையும் சரிபார்த்த பின் சமர்ப்பியுங்கள். உங்கள் விண்ணப்ப அல்லது பதிவு எண்ணை எழுதி வைத்து, ரசீதின் நகலை வைத்திருங்கள்."],
+vg_b8:["Return to the portal later and use its status option with your number. If anything is marked for correction, fix it before the last date.","ನಂತರ ಪೋರ್ಟಲ್‌ಗೆ ಮರಳಿ ಬಂದು ನಿಮ್ಮ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ಸ್ಥಿತಿ ಆಯ್ಕೆಯನ್ನು ಬಳಸಿ. ಯಾವುದಾದರೂ ತಿದ್ದುಪಡಿಗೆ ಗುರುತಿಸಿದ್ದರೆ ಕೊನೆಯ ದಿನಾಂಕದ ಮೊದಲು ಸರಿಪಡಿಸಿ.","बाद में पोर्टल पर लौटकर अपने नंबर से स्थिति का विकल्प इस्तेमाल करें। यदि कुछ सुधार के लिए चिह्नित हो, तो अंतिम तिथि से पहले ठीक करें।","తర్వాత పోర్టల్‌కు తిరిగి వచ్చి మీ నంబర్‌తో స్థితి ఎంపికను ఉపయోగించండి. ఏదైనా సరిదిద్దాలని గుర్తిస్తే చివరి తేదీ లోపు సరిచేయండి.","பிறகு இணையதளத்துக்குத் திரும்பி உங்கள் எண்ணுடன் நிலை வசதியைப் பயன்படுத்துங்கள். ஏதேனும் திருத்தத்துக்குக் குறிக்கப்பட்டிருந்தால் கடைசி தேதிக்கு முன் சரிசெய்யுங்கள்."]
+});
+/* vg_note: full translations (set separately so the array above stays readable) */
+S.vg_note=["Procedures can change. If the portal looks different from this guide, follow the portal and ask at a Common Service Centre or the helpline listed on it.","ಪ್ರಕ್ರಿಯೆಗಳು ಬದಲಾಗಬಹುದು. ಪೋರ್ಟಲ್ ಈ ಮಾರ್ಗದರ್ಶಿಗಿಂತ ಬೇರೆ ಕಂಡರೆ ಪೋರ್ಟಲ್ ಅನ್ನೇ ಅನುಸರಿಸಿ, ಮತ್ತು ಸಾಮಾನ್ಯ ಸೇವಾ ಕೇಂದ್ರ ಅಥವಾ ಅಲ್ಲಿ ನೀಡಿದ ಸಹಾಯವಾಣಿಯಲ್ಲಿ ಕೇಳಿ.","प्रक्रियाएँ बदल सकती हैं। अगर पोर्टल इस गाइड से अलग दिखे, तो पोर्टल का ही पालन करें और कॉमन सर्विस सेंटर या वहाँ दी गई हेल्पलाइन से पूछें।","ప్రక్రియలు మారవచ్చు. పోర్టల్ ఈ గైడ్‌కు భిన్నంగా కనిపిస్తే పోర్టల్‌నే అనుసరించండి, కామన్ సర్వీస్ సెంటర్ లేదా అక్కడ ఇచ్చిన హెల్ప్‌లైన్‌లో అడగండి.","நடைமுறைகள் மாறலாம். இணையதளம் இந்த வழிகாட்டியிலிருந்து வேறுபட்டால் இணையதளத்தையே பின்பற்றுங்கள்; பொது சேவை மையத்தில் அல்லது அங்கு தரப்பட்ட உதவி எண்ணில் கேளுங்கள்."];
+
+/* Mode of step 2: portal (default) | bank | off (state office / CSC) */
+const VG_MODE={kcc:'bank',maandhan:'off',kusum:'off',pmksy:'off',soilhealth:'off',smam:'off'};
+/* Portal-specific hints. Only labels confirmed from official portal pages / government service pages are listed.
+   Schemes not listed here get the general guide with a visible "confirm on the portal" label. */
+const VG_NSP={
+ 2:["Students section → ‘Apply For Scholarship’ → Login (OTR ID and password)"],
+ 3:["New students: first complete One Time Registration (OTR). OTR is a 14-digit number based on Aadhaar or Aadhaar Enrolment ID and is needed to apply from AY 2024-25 onwards."],
+ 8:["Log in with your OTR ID to see the status of your application. To follow the payment, use ‘Track Your Payment’ (PFMS)."]
+};
+const VG_HINTS={
+ pmkisan:{
+  2:["Farmers Corner → New Farmer Registration (choose Rural or Urban Farmer Registration)"],
+  3:["Enter your Aadhaar number, choose your state, enter the captcha and complete the Aadhaar verification."],
+  7:["Save your registration number. Then complete e-KYC: Farmers Corner → e-KYC (OTP on the portal, biometric at a CSC, or face authentication in the PMKISAN mobile app)."],
+  8:["Farmers Corner → Know Your Status (registration number and OTP)."]
+ },
+ csss:VG_NSP,pragati:VG_NSP,nmmss:VG_NSP,'nsp-sc':VG_NSP,'nsp-min':VG_NSP,
+ saksham:{2:VG_NSP[2],3:[VG_NSP[3][0],"Students with disabilities: first log in to the UDID portal and give consent to share your UDID details. Without this you cannot submit the application on NSP."],8:VG_NSP[8]},
+ ssp:{
+  2:["‘Student Login’ on the SSP website"],
+  3:["New students: create an SSP account with your Aadhaar number and the OTP sent to your Aadhaar-linked mobile. Forgot your Student ID? Use ‘Know Your Student ID’ (Aadhaar number and OTP)."],
+  5:["Caste and income certificates need an RD number in the student's own name."],
+  8:["Log in with ‘Student Login’ and open the application status / scholarship status section on your dashboard."]
+ }
+};
+/* Verified tutorial videos. Leave empty until a video has been checked against the official source.
+   Shape: VG_VIDEOS.pmkisan={en:{type:'mp4'|'youtube',src:'https://…mp4' | id:'YouTubeID',vtt:'https://…vtt',source:'Name of publisher'}} */
+const VG_VIDEOS={
+  /* Only videos whose scheme-specific application topic and publisher were verified are listed. */
+  pmfby:{en:{type:'youtube',id:'Xm6CBOlxiIU',source:'PMFBY (official scheme channel)',lang:'en',note:'Official self-enrolment tutorial for crop insurance through the National Crop Insurance Portal.'}}
+};
+S.vg_no_verified=['A verified YouTube application tutorial is not available for this scheme yet. Use the official scheme portal below.','ಈ ಯೋಜನೆಗೆ ಪರಿಶೀಲಿಸಿದ YouTube ಅರ್ಜಿ ಟ್ಯುಟೋರಿಯಲ್ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ. ಕೆಳಗಿನ ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ಬಳಸಿ.','इस योजना के लिए सत्यापित YouTube आवेदन ट्यूटोरियल अभी उपलब्ध नहीं है। नीचे दिए गए आधिकारिक पोर्टल का उपयोग करें।','ఈ పథకానికి ధృవీకరించిన YouTube దరఖాస్తు ట్యుటోరియల్ ఇంకా అందుబాటులో లేదు. క్రింది అధికారిక పోర్టల్‌ను ఉపయోగించండి.','இந்தத் திட்டத்திற்கான சரிபார்க்கப்பட்ட YouTube விண்ணப்ப வழிகாட்டி இன்னும் இல்லை. கீழே உள்ள அதிகாரப்பூர்வ இணையதளத்தைப் பயன்படுத்தவும்.'];
+S.vg_official_portal=['Open official scheme portal','ಅಧಿಕೃತ ಯೋಜನೆ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ','आधिकारिक योजना पोर्टल खोलें','అధికారిక పథకం పోర్టల్ తెరవండి','அதிகாரப்பூர்வ திட்ட இணையதளத்தைத் திறக்கவும்'];
+
+S.vg_watch_youtube=['Watch on YouTube','YouTube ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ','YouTube पर देखें','YouTubeలో చూడండి','YouTube இல் பார்க்கவும்'];
+const VG={pref:null,uiSeen:null,sid:null,steps:[],dur:[],total:1,idx:0,t:0,playing:false,ended:false,cc:true,voice:true,iv:null,tok:0,speaking:false,fsPseudo:false};
+const vtl=(k,lang,...a)=>{const r=S[k];let s=r?(r[LI[lang]]||r[0]):k;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
+const vgLang=()=>VG.pref||ST.lang;
+const vgHost=u=>u.replace(/^https?:\/\//,'').replace(/\/$/,'');
+function vgOfficial(u){try{const h=new URL(u);return h.protocol==='https:'&&(/\.gov\.in$/.test(h.hostname)||/\.nic\.in$/.test(h.hostname)||h.hostname==='maandhan.in')}catch(e){return false}}
+function vgDocName(k,lang){const r=S['dc_'+k];return r?(r[LI[lang]]||r[0]):k}
+/* Every scheme receives its own explainer sequence. Scheme description, benefit,
+   document list and the scheme's configured application steps are read from SCHEMES. */
+const VG_VIDEO_TEXT={
+ intro:["About this scheme","ಈ ಯೋಜನೆಯ ಬಗ್ಗೆ","इस योजना के बारे में","ఈ పథకం గురించి","இந்தத் திட்டத்தைப் பற்றி"],
+ benefit:["What you may receive","ನಿಮಗೆ ಸಿಗುವ ಪ್ರಯೋಜನ","आपको क्या लाभ मिल सकता है","మీకు లభించే ప్రయోజనం","உங்களுக்கு கிடைக்கக்கூடிய பயன்"],
+ eligibility:["Check eligibility first","ಮೊದಲು ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ","पहले पात्रता जाँचें","ముందుగా అర్హత తనిఖీ చేయండి","முதலில் தகுதியைச் சரிபாருங்கள்"],
+ documents:["Documents to keep ready","ಸಿದ್ಧವಾಗಿರಬೇಕಾದ ದಾಖಲೆಗಳು","तैयार रखने वाले दस्तावेज़","సిద్ధంగా ఉంచాల్సిన పత్రాలు","தயாராக வைத்திருக்க வேண்டிய ஆவணங்கள்"],
+ caution:["Before you finish","ಮುಕ್ತಾಯಿಸುವ ಮೊದಲು","पूरा करने से पहले","ముగించే ముందు","முடிப்பதற்கு முன்"],
+ label:["Scheme-specific animated video","ಯೋಜನೆಗೆ ತಕ್ಕ ಅನಿಮೇಟೆಡ್ ವೀಡಿಯೊ","योजना के अनुसार एनिमेटेड वीडियो","పథకానికి అనుగుణమైన యానిమేటెడ్ వీడియో","திட்டத்திற்கான அசைவூட்ட வீடியோ"],
+ eligibilityBody:[
+  "Use the Check Eligibility section on this page and answer truthfully. This is only a screening guide; the department makes the final decision.",
+  "ಈ ಪುಟದಲ್ಲಿರುವ ಅರ್ಹತೆ ಪರಿಶೀಲನೆ ವಿಭಾಗದಲ್ಲಿ ಎಲ್ಲ ಪ್ರಶ್ನೆಗಳಿಗೆ ಸರಿಯಾಗಿ ಉತ್ತರಿಸಿ. ಇದು ಪ್ರಾಥಮಿಕ ಮಾರ್ಗದರ್ಶಿ ಮಾತ್ರ; ಅಂತಿಮ ನಿರ್ಧಾರವನ್ನು ಸಂಬಂಧಿಸಿದ ಇಲಾಖೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.",
+  "इस पेज के पात्रता जाँच भाग में सभी प्रश्नों के सही उत्तर दें। यह केवल शुरुआती मार्गदर्शिका है; अंतिम निर्णय संबंधित विभाग लेता है।",
+  "ఈ పేజీలోని అర్హత తనిఖీ విభాగంలో ప్రశ్నలకు నిజాయితీగా సమాధానం ఇవ్వండి. ఇది ప్రాథమిక మార్గదర్శకం మాత్రమే; తుది నిర్ణయం సంబంధిత శాఖదే.",
+  "இந்தப் பக்கத்தின் தகுதி சரிபார்ப்பு பகுதியில் கேள்விகளுக்கு உண்மையாகப் பதிலளியுங்கள். இது ஆரம்ப வழிகாட்டி மட்டுமே; இறுதி முடிவை சம்பந்தப்பட்ட துறை எடுக்கும்."
+ ],
+ documentsBody:[
+  "Keep the documents listed for this scheme ready. The exact list and file rules can change, so check the official portal or office before submitting.",
+  "ಈ ಯೋಜನೆಗೆ ಪಟ್ಟಿ ಮಾಡಿರುವ ದಾಖಲೆಗಳನ್ನು ಸಿದ್ಧವಾಗಿಡಿ. ನಿಖರ ದಾಖಲೆ ಪಟ್ಟಿ ಮತ್ತು ಫೈಲ್ ನಿಯಮಗಳು ಬದಲಾಗಬಹುದು; ಸಲ್ಲಿಸುವ ಮೊದಲು ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ಅಥವಾ ಕಚೇರಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",
+  "इस योजना के लिए सूचीबद्ध दस्तावेज़ तैयार रखें। सही सूची और फ़ाइल नियम बदल सकते हैं, इसलिए जमा करने से पहले आधिकारिक पोर्टल या कार्यालय में जाँचें।",
+  "ఈ పథకానికి జాబితా చేసిన పత్రాలను సిద్ధంగా ఉంచండి. ఖచ్చితమైన జాబితా, ఫైల్ నియమాలు మారవచ్చు; సమర్పించే ముందు అధికారిక పోర్టల్ లేదా కార్యాలయంలో తనిఖీ చేయండి.",
+  "இந்தத் திட்டத்திற்குப் பட்டியலிடப்பட்ட ஆவணங்களைத் தயாராக வைத்திருங்கள். சரியான பட்டியல், கோப்பு விதிகள் மாறலாம்; சமர்ப்பிக்கும் முன் அதிகாரப்பூர்வ இணையதளம் அல்லது அலுவலகத்தில் சரிபாருங்கள்."
+ ],
+ cautionBody:[
+  "This is an animated guide made from the scheme information on this website. It is not an official government video or a live recording of the portal. Rules, dates and menus may change. Follow the official website or department if anything differs.",
+  "ಈ ವೆಬ್‌ಸೈಟ್‌ನ ಯೋಜನೆ ಮಾಹಿತಿಯಿಂದ ತಯಾರಿಸಿದ ಅನಿಮೇಟೆಡ್ ಮಾರ್ಗದರ್ಶಿ ಇದು. ಇದು ಸರ್ಕಾರಿ ಅಧಿಕೃತ ವೀಡಿಯೊ ಅಥವಾ ಪೋರ್ಟಲ್‌ನ ನೇರ ರೆಕಾರ್ಡಿಂಗ್ ಅಲ್ಲ. ನಿಯಮಗಳು, ದಿನಾಂಕಗಳು ಮತ್ತು ಮೆನುಗಳು ಬದಲಾಗಬಹುದು. ವ್ಯತ್ಯಾಸವಿದ್ದರೆ ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಇಲಾಖೆಯ ಸೂಚನೆ ಅನುಸರಿಸಿ.",
+  "यह इस वेबसाइट की योजना जानकारी से बना एनिमेटेड गाइड है। यह सरकारी आधिकारिक वीडियो या पोर्टल की लाइव रिकॉर्डिंग नहीं है। नियम, तारीखें और मेनू बदल सकते हैं। कोई अंतर हो तो आधिकारिक वेबसाइट या विभाग की बात मानें।",
+  "ఇది ఈ వెబ్‌సైట్‌లోని పథకం సమాచారంతో రూపొందించిన యానిమేటెడ్ గైడ్. ఇది ప్రభుత్వ అధికారిక వీడియో లేదా పోర్టల్ ప్రత్యక్ష రికార్డింగ్ కాదు. నియమాలు, తేదీలు, మెనూలు మారవచ్చు. తేడా ఉంటే అధికారిక వెబ్‌సైట్ లేదా శాఖ సూచనలను అనుసరించండి.",
+  "இது இந்த இணையதளத் திட்டத் தகவலிலிருந்து உருவாக்கப்பட்ட அசைவூட்ட வழிகாட்டி. இது அரசின் அதிகாரப்பூர்வ வீடியோவோ இணையதளத்தின் நேரடி பதிவோ அல்ல. விதிகள், தேதிகள், மெனுக்கள் மாறலாம். வேறுபாடு இருந்தால் அதிகாரப்பூர்வ இணையதளம் அல்லது துறையின் வழிமுறையைப் பின்பற்றுங்கள்."
+ ]
+};
+const VG_ACTION_TITLE={
+ sv:['Open the official website','ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ','आधिकारिक वेबसाइट खोलें','అధికారిక వెబ్‌సైట్ తెరవండి','அதிகாரப்பூர்வ இணையதளத்தைத் திறக்கவும்'],
+ sreg:['Register or log in','ನೋಂದಣಿ ಮಾಡಿ ಅಥವಾ ಲಾಗಿನ್ ಆಗಿ','रजिस्टर या लॉगिन करें','నమోదు చేయండి లేదా లాగిన్ అవ్వండి','பதிவு செய்யுங்கள் அல்லது உள்நுழையுங்கள்'],
+ sfill:['Fill in the details','ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ','विवरण भरें','వివరాలను నింపండి','விவரங்களை நிரப்புங்கள்'],
+ sup:['Upload documents','ದಾಖಲೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ','दस्तावेज़ अपलोड करें','పత్రాలను అప్‌లోడ్ చేయండి','ஆவணங்களைப் பதிவேற்றுங்கள்'],
+ ssub:['Submit and save the number','ಸಲ್ಲಿಸಿ ಸಂಖ್ಯೆಯನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ','जमा करें और नंबर सुरक्षित रखें','సమర్పించి నంబర్‌ను భద్రపరచండి','சமர்ப்பித்து எண்ணைச் சேமியுங்கள்'],
+ strack:['Check application status','ಅರ್ಜಿ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ','आवेदन की स्थिति देखें','దరఖాస్తు స్థితిని తనిఖీ చేయండి','விண்ணப்ப நிலையைச் சரிபாருங்கள்'],
+ stech:['Confirm the latest process','ಇತ್ತೀಚಿನ ಪ್ರಕ್ರಿಯೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ','नवीनतम प्रक्रिया की पुष्टि करें','తాజా విధానాన్ని నిర్ధారించండి','சமீபத்திய நடைமுறையை உறுதிசெய்யுங்கள்'],
+ scsc:['Get help at a CSC','CSC ಕೇಂದ್ರದಲ್ಲಿ ಸಹಾಯ ಪಡೆಯಿರಿ','CSC केंद्र से मदद लें','CSC కేంద్రంలో సహాయం పొందండి','CSC மையத்தில் உதவி பெறுங்கள்'],
+ sbank:['Apply through your bank','ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಮೂಲಕ ಅರ್ಜಿ ಹಾಕಿ','अपने बैंक के माध्यम से आवेदन करें','మీ బ్యాంక్ ద్వారా దరఖాస్తు చేయండి','உங்கள் வங்கி மூலம் விண்ணப்பியுங்கள்'],
+ soff:['Ask your local department','ಸ್ಥಳೀಯ ಇಲಾಖೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ','स्थानीय विभाग से पूछें','స్థానిక శాఖను సంప్రదించండి','உள்ளூர் துறையைக் கேளுங்கள்']
+};
+const vgLocal=(arr,lang)=>arr[LI[lang]]||arr[0];
+function vgSteps(s,lang){
+  const ix=LI[lang],H=VG_HINTS[s.id]||{},out=[];
+  const add=(title,body,spoken=body)=>out.push({n:out.length+1,title,body,spoken});
+  add(s.name+' · '+vgLocal(VG_VIDEO_TEXT.intro,lang),s.name+'. '+(s.desc[ix]||s.desc[0]));
+  add(vgLocal(VG_VIDEO_TEXT.benefit,lang),s.benefit[ix]||s.benefit[0]);
+  add(vgLocal(VG_VIDEO_TEXT.eligibility,lang),vgLocal(VG_VIDEO_TEXT.eligibilityBody,lang));
+  const docLines=s.docs.map(([k,r])=>vgDocName(k,lang)+' ('+vtl(r?'vg_req':'vg_opt',lang)+')');
+  add(vgLocal(VG_VIDEO_TEXT.documents,lang),vgLocal(VG_VIDEO_TEXT.documentsBody,lang)+' '+docLines.join('. ')+'.',vgLocal(VG_VIDEO_TEXT.documentsBody,lang)+' '+docLines.join('. ')+'.');
+  for(const key of s.steps){
+    const body=vtl(key,lang,vgHost(s.url));
+    add(vgLocal(VG_ACTION_TITLE[key]||VG_ACTION_TITLE.stech,lang),body);
+  }
+  add(vgLocal(VG_VIDEO_TEXT.caution,lang),vgLocal(VG_VIDEO_TEXT.cautionBody,lang));
+  return out;
+}
+function vgIll(n,s){
+  const host=esc(vgHost(s.url)),W='#fff',G='#2E7D5B',L='#DDE3EA',N='#0B2545',M='#B7C3D2';
+  const win=(inner,head)=>`<rect x="36" y="14" width="248" height="152" rx="9" fill="${W}"/><rect x="36" y="14" width="248" height="26" rx="9" fill="${L}"/><rect x="36" y="30" width="248" height="10" fill="${L}"/><circle cx="50" cy="27" r="3.5" fill="${M}"/><circle cx="62" cy="27" r="3.5" fill="${M}"/><circle cx="74" cy="27" r="3.5" fill="${M}"/>${head||''}${inner}`;
+  const ln=(x,y,w,c)=>`<rect x="${x}" y="${y}" width="${w}" height="7" rx="3.5" fill="${c||L}"/>`;
+  const pic={
+  1:win(`<circle cx="160" cy="88" r="16" fill="${N}"/><path d="M152 88l6 6 11-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${ln(100,116,120)}${ln(120,130,80)}`,`<rect x="86" y="21" width="190" height="14" rx="7" fill="${W}" stroke="${M}"/><circle cx="97" cy="28" r="3.5" fill="${G}"/><text x="106" y="31.5" font-size="9.5" fill="${N}" font-family="Inter,system-ui,sans-serif">${host}</text>`),
+  2:win(`<rect x="36" y="40" width="248" height="22" fill="${N}"/>${ln(50,48,60,'#5E7AA3')}${ln(120,48,40,'#5E7AA3')}${ln(60,78,200)}${ln(60,92,160)}<rect x="104" y="112" width="112" height="30" rx="8" fill="${G}"/>${ln(130,123,60,'#fff')}<path d="M206 130l16 12-8 2 4 9-5 2-4-9-6 6z" fill="${N}" stroke="#fff" stroke-width="1.5"/>`),
+  3:win(`<circle cx="160" cy="64" r="12" fill="${L}"/><circle cx="160" cy="61" r="4.5" fill="${M}"/><rect x="100" y="82" width="120" height="14" rx="5" fill="#fff" stroke="${M}"/><rect x="100" y="102" width="120" height="14" rx="5" fill="#fff" stroke="${M}"/><circle cx="110" cy="109" r="3" fill="${M}"/><circle cx="121" cy="109" r="3" fill="${M}"/><circle cx="132" cy="109" r="3" fill="${M}"/><rect x="120" y="126" width="80" height="26" rx="8" fill="${G}"/>`),
+  4:win(`${ln(60,52,50,M)}<rect x="60" y="62" width="200" height="14" rx="4" fill="#fff" stroke="${M}"/>${ln(66,66,90,G)}${ln(60,86,40,M)}<rect x="60" y="96" width="200" height="14" rx="4" fill="#fff" stroke="${M}"/>${ln(66,100,120,G)}${ln(60,120,60,M)}<rect x="60" y="130" width="200" height="14" rx="4" fill="#fff" stroke="${M}"/>`),
+  5:`<rect x="84" y="30" width="110" height="128" rx="8" fill="#C9D5E6"/><rect x="104" y="22" width="110" height="128" rx="8" fill="#E8EEF7"/><rect x="124" y="14" width="110" height="128" rx="8" fill="${W}"/>${ln(140,34,60,N)}${ln(140,52,78)}${ln(140,66,70)}${ln(140,80,78)}<circle cx="214" cy="126" r="20" fill="${G}"/><path d="M205 126l7 7 12-14" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  6:`<rect x="120" y="22" width="80" height="62" rx="8" fill="${W}"/>${ln(132,34,40,N)}${ln(132,48,56)}${ln(132,62,48)}<path d="M160 118V92M148 104l12-14 12 14" stroke="${G}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 126v22h136v-22" stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  7:win(`<circle cx="160" cy="84" r="26" fill="${G}"/><path d="M147 84l9 10 18-20" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${ln(110,126,100,L)}${ln(130,140,60,L)}`),
+  8:win(`${ln(60,56,200)}<circle cx="82" cy="94" r="7" fill="${G}"/><rect x="89" y="92" width="52" height="4" fill="${G}"/><circle cx="148" cy="94" r="7" fill="${G}"/><rect x="155" y="92" width="52" height="4" fill="${M}"/><circle cx="214" cy="94" r="7" fill="${M}"/><circle cx="196" cy="128" r="14" fill="none" stroke="${N}" stroke-width="4"/><path d="M206 138l14 14" stroke="${N}" stroke-width="5" stroke-linecap="round"/>`)
+  };
+  return `<svg viewBox="0 0 320 180" role="img" aria-label="${esc(vtl('vg_t'+n,vgLang()))}" preserveAspectRatio="xMidYMid meet">${pic[n]}</svg>`;
+}
+const VGI={
+ play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>',
+ replay:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>',
+ cc:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/></svg>',
+ vol:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"/></svg>',
+ fs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
+};
+function vgExtVideo(s,lang){
+  const choices=(VG_VIDEOS[s.id]||{}),v=choices[lang]||Object.values(choices)[0];
+  if(!v){const msg=vtl('vg_no_verified',lang);const portal=vtl('vg_official_portal',lang);return `<div class="vg-player" style="padding:16px;text-align:center"><p>${esc(msg)}</p><a class="vg-watch-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(portal)} ↗</a></div>`;}
+  const videoLang=v.lang||lang;
+  const languageName=(LANGS.find(l=>l[0]===videoLang)||LANGS[0])[1];
+  const sourceText=(v.source||'')+' · '+languageName+(v.note?' · '+v.note:'');
+  const tag=`<span class="vg-tag ok">${esc(vtl('vg_vtag',lang,sourceText))}</span>`;
+  let media='';
+  if(v.type==='mp4'&&/^https:\/\//.test(v.src||'')){
+    media=`<video controls playsinline preload="metadata" controlsList="nodownload"><source src="${esc(v.src)}" type="video/mp4">${/^https:\/\//.test(v.vtt||'')?`<track kind="subtitles" src="${esc(v.vtt)}" srclang="${videoLang}" label="${esc(languageName)}" default>`:''}</video>`;
+  }else if(v.type==='youtube'&&/^[\w-]{6,20}$/.test(v.id||'')){
+    media=`<iframe src="https://www.youtube.com/embed/${esc(v.id)}?cc_load_policy=1&hl=${videoLang}&cc_lang_pref=${videoLang}" title="${esc(s.name)} application tutorial (${languageName})" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`;
+    media+=`<a class="vg-watch-link" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener noreferrer">▶ ${esc(vtl('vg_watch_youtube',lang))}</a>`;
+  }
+  return media?`<div class="vg-player" id="vgExt">${media}</div><p class="hint" style="margin:6px 0 0">${tag}</p>`:'';
+}
+function vgPlayerHTML(lang){
+  return `<div class="vg-player" id="vgPlayer" aria-label="Animated scheme explainer">
+   <div class="vg-stage">
+    <div class="vg-badge" id="vgBadge"></div><div class="vg-ttl" id="vgTtl"></div>
+    <div class="vg-art" id="vgArt"></div>
+    <div class="vg-cap" id="vgCap" aria-live="off"></div>
+    <button class="vg-big" id="vgBig" data-vg="pp" aria-label="${esc(vtl('vg_play',lang))}"><span>${VGI.play}</span></button>
+   </div>
+   <div class="vg-ctl">
+    <div class="vg-prog"><input type="range" id="vgSeek" min="0" max="1000" value="0" aria-label="${esc(vtl('vg_prog',lang))}"><time id="vgTime">0:00 / 0:00</time></div>
+    <button class="pp" id="vgPP" data-vg="pp" aria-label="${esc(vtl('vg_play',lang))}">${VGI.play}<span class="lb">${esc(vtl('vg_play',lang))}</span></button>
+    <button data-vg="replay" aria-label="${esc(vtl('vg_replay',lang))}">${VGI.replay}<span class="lb">${esc(vtl('vg_replay',lang))}</span></button>
+    <span class="vg-sp"></span>
+    <button class="tg" data-vg="cc" id="vgCC" aria-pressed="${VG.cc}" aria-label="${esc(vtl('vg_cc',lang))}">${VGI.cc}<span class="lb">${esc(vtl('vg_cc',lang))}</span></button>
+    <button class="tg" data-vg="voice" id="vgVoice" aria-pressed="${VG.voice}" aria-label="${esc(vtl('vg_voice',lang))}">${VGI.vol}<span class="lb">${esc(vtl('vg_voice',lang))}</span></button>
+    <button data-vg="fs" id="vgFS" aria-label="${esc(vtl('vg_fs',lang))}">${VGI.fs}</button>
+   </div>
+   <div class="vg-note" id="vgNote" role="status" hidden></div>
+  </div>`;
+}
+function vgInner(s){
+  const lang=vgLang(),spec=!!VG_HINTS[s.id],steps=vgSteps(s,lang);
+  const ok=vgOfficial(s.url);
+  const stepsHTML=steps.map(st=>`<li data-vgstep="${st.n}"><span class="vg-n" aria-hidden="true">${st.n}</span>
+    <div class="vg-st"><h3>${esc(st.title)}</h3><p>${esc(st.body)}</p></div><div class="vg-ill">${vgIll(((st.n-1)%8)+1,s)}</div></li>`).join('');
+  return `<div class="vg-top"><h2>${esc(vtl('vg_title',lang))}</h2><span class="vg-tag ok">${esc(vgLocal(VG_VIDEO_TEXT.label,lang))}</span></div>
+   <div class="vg-langs" role="group" aria-label="${esc(vtl('vg_lang',lang))}">${LANGS.map(l=>`<button type="button" data-vg="lang" data-l="${l[0]}" aria-pressed="${l[0]===lang}" lang="${l[0]}">${esc(l[1])}</button>`).join('')}</div>
+   ${vgPlayerHTML(lang)}
+   <div class="vg-demo" style="margin-top:10px">${ic('info')}<span>${esc(vgLocal(VG_VIDEO_TEXT.cautionBody,lang))}</span></div>
+   ${spec?'':`<p class="hint" style="margin-top:10px">${esc(vtl('vg_gennote',lang))}</p>`}
+   <h3 class="vg-sub">${esc(vtl('vg_written',lang))}</h3>
+   <p class="hint" style="margin:0 0 10px">${esc(vtl('vg_ill',lang))}</p>
+   <ol class="vg-steps">${stepsHTML}</ol>
+   <div class="vg-apply">${ok?`<a class="btn grn" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${ic('link')}${esc(vtl('vg_apply',lang))}</a>
+     <span class="hint" style="margin:0">${esc(vtl('vg_applynote',lang))}</span><span class="vg-url">${esc(s.url)}</span>`:`<span class="hint">${esc(s.url)}</span>`}
+     <p class="hint" style="margin:6px 0 0">${esc(vtl('vg_note',lang))}</p></div>`;
+}
+function vgSection(s){
+  if(VG.uiSeen!==ST.lang){VG.pref=null;VG.uiSeen=ST.lang}
+  return `<div class="card sec vg" id="vgRoot" data-sid="${esc(s.id)}">${vgInner(s)}</div>`;
+}
+/* ---- player engine ---- */
+const vgFmt=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+let vgAudio=null,vgAudioReq=0;
+function vgStop(){
+  clearInterval(VG.iv);VG.iv=null;VG.playing=false;VG.tok++;VG.speaking=false;vgAudioReq++;
+  if(vgAudio){try{vgAudio.pause();vgAudio.currentTime=0;URL.revokeObjectURL(vgAudio.src)}catch(e){}vgAudio=null}
+  try{speechSynthesis.cancel()}catch(e){}
+  document.querySelectorAll('.vg-fs').forEach(e=>e.classList.remove('vg-fs'));
+}
+function vgInit(){
+  const root=$('#vgRoot');if(!root)return;
+  const s=byId(root.dataset.sid);if(!s)return;
+  VG.sid=s.id;VG.steps=vgSteps(s,vgLang());VG.s=s;
+  VG.dur=VG.steps.map(x=>Math.max(5,x.spoken.length/13+1.5));
+  VG.total=VG.dur.reduce((a,b)=>a+b,0);
+  VG.idx=0;VG.t=0;VG.playing=false;VG.ended=false;
+  vgShow();
+}
+function vgPos(){return VG.dur.slice(0,VG.idx).reduce((a,b)=>a+b,0)+Math.min(VG.t,VG.dur[VG.idx])}
+function vgShow(){
+  const p=$('#vgPlayer');if(!p||!VG.steps.length)return;
+  const st=VG.steps[VG.idx],lang=vgLang();
+  $('#vgBadge').textContent=vtl('vg_step',lang,st.n,VG.steps.length);
+  $('#vgTtl').textContent=st.title;
+  $('#vgArt').innerHTML=vgIll(((st.n-1)%8)+1,VG.s);
+  $('#vgCap').textContent=VG.cc?st.spoken:'';
+  document.querySelectorAll('[data-vgstep]').forEach(li=>li.classList.toggle('cur',+li.dataset.vgstep===st.n&&(VG.playing||VG.idx>0||VG.t>0)));
+  vgTick(true);
+  const pp=$('#vgPP');
+  const lbl=VG.playing?'vg_pause':(VG.ended?'vg_replay':'vg_play');
+  pp.innerHTML=(VG.playing?VGI.pause:VGI.play)+`<span class="lb">${esc(vtl(lbl,lang))}</span>`;
+  pp.setAttribute('aria-label',vtl(lbl,lang));
+  const big=$('#vgBig');big.hidden=VG.playing||VG.idx>0||VG.t>0;
+  big.setAttribute('aria-label',vtl('vg_play',lang));
+}
+function vgTick(){
+  const sk=$('#vgSeek'),tm=$('#vgTime');if(!sk)return;
+  const pos=VG.ended?VG.total:vgPos();
+  if(document.activeElement!==sk)sk.value=Math.round(pos/VG.total*1000);
+  tm.textContent=vgFmt(pos)+' / '+vgFmt(VG.total);
+}
+function vgVoiceFor(lang){
+  if(!('speechSynthesis' in window))return null;
+  loadVoices();
+  const code=(LANGS[LI[lang]][2]||'en-IN').replace('_','-').toLowerCase();
+  const base=code.split('-')[0];
+  /* Prefer an exact locale, then any voice in the selected language. Never
+     deliberately choose an English voice for a Kannada/Hindi/etc. narration. */
+  return voices.find(v=>v.lang.replace('_','-').toLowerCase()===code)
+    || voices.find(v=>v.lang.replace('_','-').toLowerCase().startsWith(base+'-'))
+    || null;
+}
+function vgHasVoice(lang){return !!vgVoiceFor(lang)}
+async function vgSpeak(){
+  const lang=vgLang(),note=$('#vgNote');
+  VG.speaking=false;VG.tok++;const my=VG.tok;const req=++vgAudioReq;
+  try{speechSynthesis.cancel()}catch(e){}
+  if(vgAudio){try{vgAudio.pause();URL.revokeObjectURL(vgAudio.src)}catch(e){}vgAudio=null}
+  if(!VG.voice)return;
+  const langCode=LANGS[LI[lang]][2];
+  note.hidden=true;
+  /* Keep the visual explainer running while the AI voice is requested. */
+  VG.speaking=true;
+  try{
+    const response=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:VG.steps[VG.idx].spoken,languageCode:langCode})});
+    if(my!==VG.tok||req!==vgAudioReq||!VG.playing)return;
+    if(!response.ok){let detail='';try{detail=(await response.json()).error||''}catch(e){}throw new Error(detail||'Voice service unavailable');}
+    const data=await response.json();
+    if(!data.audioContent)throw new Error('No audio returned');
+    const raw=atob(data.audioContent),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    const blob=new Blob([bytes],{type:'audio/mpeg'}),url=URL.createObjectURL(blob),audio=new Audio(url);vgAudio=audio;
+    audio.onloadedmetadata=()=>{if(my!==VG.tok)return;const actual=Math.max(4,audio.duration||VG.dur[VG.idx]);const old=VG.dur[VG.idx];VG.dur[VG.idx]=actual;VG.total+=actual-old;vgTick()};
+    audio.onplay=()=>{if(my===VG.tok)VG.speaking=true};
+    audio.onended=()=>{if(my===VG.tok&&req===vgAudioReq){VG.speaking=false;URL.revokeObjectURL(url);vgAudio=null;vgNext()}};
+    audio.onerror=()=>{if(my===VG.tok){VG.speaking=false;note.hidden=false;note.textContent=vtl('vg_tts_error',lang)+' '+vtl('vg_voice_off',lang);}};
+    await audio.play();
+  }catch(err){
+    if(my!==VG.tok||req!==vgAudioReq)return;
+    /* TTS/API failure must not stop the animated guide. Continue with subtitles. */
+    VG.speaking=false;note.hidden=false;
+    note.textContent=vtl('vg_tts_error',lang)+' '+vtl('vg_voice_off',lang);
+    vgShow();
+  }
+}
+function vgNext(){
+  if(!VG.playing)return;
+  if(VG.idx<VG.steps.length-1){VG.idx++;VG.t=0;vgShow();vgSpeak()}
+  else{VG.playing=false;VG.ended=true;VG.tok++;clearInterval(VG.iv);VG.iv=null;VG.speaking=false;VG.t=VG.dur[VG.idx];vgShow()}
+}
+function vgPlay(){
+  if(VG.ended){VG.idx=0;VG.t=0;VG.ended=false}
+  VG.playing=true;VG.t=0;
+  clearInterval(VG.iv);
+  VG.iv=setInterval(()=>{
+    if(!VG.playing)return;
+    VG.t+=.1;
+    if(VG.speaking){ if(VG.t>VG.dur[VG.idx]*3){VG.speaking=false;vgNext()} }
+    else if(VG.t>=VG.dur[VG.idx])vgNext();
+    vgTick();
+  },100);
+  vgShow();vgSpeak();
+}
+function vgPause(){
+  VG.playing=false;VG.tok++;VG.speaking=false;
+  try{speechSynthesis.cancel()}catch(e){}
+  if(vgAudio){try{vgAudio.pause()}catch(e){}}
+  clearInterval(VG.iv);VG.iv=null;vgShow();
+}
+function vgSeek(v){
+  const target=v/1000*VG.total;let acc=0,i=0;
+  for(;i<VG.dur.length-1;i++){if(acc+VG.dur[i]>target)break;acc+=VG.dur[i]}
+  VG.idx=i;VG.t=Math.max(0,target-acc);VG.ended=false;
+  if(vgAudio){try{vgAudio.pause()}catch(e){}vgAudio=null;vgAudioReq++}
+  vgShow();
+  if(VG.playing)vgSpeak();
+}
+function vgFS(){
+  const p=$('#vgPlayer');if(!p)return;
+  const fsEl=document.fullscreenElement||document.webkitFullscreenElement;
+  if(fsEl||p.classList.contains('vg-fs')){
+    if(fsEl){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+    p.classList.remove('vg-fs');
+  }else if(p.requestFullscreen||p.webkitRequestFullscreen){
+    try{const r=(p.requestFullscreen||p.webkitRequestFullscreen).call(p);if(r&&r.catch)r.catch(()=>p.classList.add('vg-fs'))}catch(e){p.classList.add('vg-fs')}
+  }else p.classList.add('vg-fs');
+  setTimeout(vgFSLabel,120);
+}
+function vgFSLabel(){
+  const b=$('#vgFS'),p=$('#vgPlayer');if(!b||!p)return;
+  const on=!!(document.fullscreenElement||document.webkitFullscreenElement)||p.classList.contains('vg-fs');
+  b.setAttribute('aria-label',vtl(on?'vg_fsx':'vg_fs',vgLang()));
+}
+document.addEventListener('fullscreenchange',vgFSLabel);
+document.addEventListener('webkitfullscreenchange',vgFSLabel);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const p=$('#vgPlayer');if(p&&p.classList.contains('vg-fs')){p.classList.remove('vg-fs');vgFSLabel()}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&VG.playing)vgPause()});
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-vg]');if(!el)return;
+  const a=el.dataset.vg;
+  if(a==='lang'){
+    const root=$('#vgRoot');if(!root||el.dataset.l===vgLang())return;
+    vgStop();VG.pref=el.dataset.l;VG.cc=VG.cc;
+    root.innerHTML=vgInner(byId(root.dataset.sid));vgInit();
+    const b=root.querySelector('[data-vg="lang"][aria-pressed="true"]');if(b)b.focus();
+  }
+  else if(a==='pp'){VG.playing?vgPause():vgPlay()}
+  else if(a==='replay'){vgStop();VG.ended=false;vgInit();vgPlay()}
+  else if(a==='cc'){VG.cc=!VG.cc;el.setAttribute('aria-pressed',VG.cc);$('#vgCap').textContent=VG.cc?VG.steps[VG.idx].spoken:''}
+  else if(a==='voice'){
+    VG.voice=!VG.voice;el.setAttribute('aria-pressed',VG.voice);
+    const n=$('#vgNote');if(!VG.voice){n.hidden=true;VG.tok++;vgAudioReq++;VG.speaking=false;if(vgAudio){try{vgAudio.pause()}catch(x){}vgAudio=null}try{speechSynthesis.cancel()}catch(x){}}
+    else if(VG.playing)vgSpeak();
+  }
+  else if(a==='fs')vgFS();
+});
+document.addEventListener('input',e=>{if(e.target.id==='vgSeek')vgSeek(+e.target.value)});
+
 /* ============ Start ============ */
 if(!LANGS.some(l=>l[0]===ST.lang))ST.lang='en';
+applyAppearance();
 render();
-checkReminders();
-setInterval(checkReminders,60000);
+checkReminders();checkCert();
+setInterval(checkReminders,60000);setInterval(checkCert,60000);
 </script>
 </body>
 </html>
